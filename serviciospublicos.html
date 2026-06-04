@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas y Servicios Públicos — Trabajo Social</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f4;
+    --cream: #f0ebe1;
+    --rust: #c0392b;
+    --gold: #d4a017;
+    --teal: #1a7a6e;
+    --teal-light: #e8f5f3;
+    --mid: #6b7280;
+    --border: #d6cfc4;
+    --easy-bg: #e8f5f0;
+    --easy: #1e7a52;
+    --med-bg: #fff8e1;
+    --med: #b07800;
+    --hard-bg: #fdecea;
+    --hard: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg, transparent, transparent 30px,
+      rgba(255,255,255,.03) 30px, rgba(255,255,255,.03) 31px
+    );
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p {
+    margin-top: .6rem;
+    font-size: .95rem;
+    color: rgba(255,255,255,.6);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .header-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--rust), var(--gold), var(--teal));
+  }
+
+  /* ── NAV TABS ── */
+  nav.tabs {
+    display: flex;
+    background: var(--cream);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  nav.tabs button {
+    flex: 1;
+    padding: 1rem .5rem;
+    background: none;
+    border: none;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--mid);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all .25s;
+  }
+  nav.tabs button:hover { color: var(--ink); background: rgba(0,0,0,.03); }
+  nav.tabs button.active { color: var(--teal); border-bottom-color: var(--teal); background: #fff; }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 2rem 1.2rem 4rem; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeUp .35s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+
+  /* ── RESUMEN ── */
+  .tema-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .tema-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tema-header:hover { background: #2d2d4a; }
+  .tema-num {
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .tema-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; flex: 1; }
+  .tema-arrow { transition: transform .3s; font-size: 1.2rem; }
+  .tema-body { padding: 1.4rem; display: none; }
+  .tema-body.open { display: block; }
+  .tema-body h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--teal);
+    margin: 1rem 0 .4rem;
+    border-left: 3px solid var(--teal);
+    padding-left: .6rem;
+  }
+  .tema-body h4:first-child { margin-top: 0; }
+  .tema-body p { font-size: .95rem; color: #3a3a4a; margin-bottom: .5rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+  .tag {
+    background: var(--teal-light);
+    color: var(--teal);
+    border: 1px solid rgba(26,122,110,.2);
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .law-box {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    padding: .7rem 1rem;
+    margin: .7rem 0;
+    border-radius: 0 6px 6px 0;
+    font-size: .88rem;
+  }
+  .law-box strong { color: var(--rust); }
+
+  /* ── TEST ── */
+  .test-intro {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .test-intro-text { flex: 1; min-width: 200px; }
+  .test-intro h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .test-intro p { font-size: .88rem; color: rgba(255,255,255,.7); margin-top: .3rem; }
+  .stat-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: .75rem; color: rgba(255,255,255,.6); text-transform: uppercase; }
+
+  .difficulty-section { margin-bottom: 3rem; }
+  .difficulty-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .8rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1.2rem;
+  }
+  .difficulty-header.easy { background: var(--easy-bg); }
+  .difficulty-header.medium { background: var(--med-bg); }
+  .difficulty-header.hard { background: var(--hard-bg); }
+  .diff-badge {
+    padding: .3rem .9rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .easy .diff-badge { background: var(--easy); color: #fff; }
+  .medium .diff-badge { background: var(--med); color: #fff; }
+  .hard .diff-badge { background: var(--hard); color: #fff; }
+  .diff-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .diff-count { margin-left: auto; font-size: .85rem; color: var(--mid); }
+
+  .question-block {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    transition: box-shadow .2s;
+  }
+  .question-block:hover { box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .q-num { font-size: .78rem; color: var(--mid); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: .4rem; }
+  .q-text { font-size: .97rem; font-weight: 600; color: var(--ink); margin-bottom: .8rem; }
+  .options { display: flex; flex-direction: column; gap: .45rem; }
+  .option label {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    cursor: pointer;
+    padding: .5rem .8rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    font-size: .9rem;
+    transition: all .15s;
+    background: var(--paper);
+  }
+  .option label:hover { border-color: var(--teal); background: var(--teal-light); }
+  .option input[type="radio"] { margin-top: .2rem; accent-color: var(--teal); flex-shrink: 0; }
+  .option.correct label { border-color: var(--easy); background: var(--easy-bg); font-weight: 600; }
+  .option.wrong label { border-color: var(--rust); background: var(--hard-bg); }
+  .option.missed label { border-color: var(--easy); background: var(--easy-bg); opacity: .7; }
+  .q-feedback { font-size: .85rem; margin-top: .6rem; padding: .5rem .8rem; border-radius: 5px; display: none; }
+  .q-feedback.show { display: block; }
+  .q-feedback.ok { background: var(--easy-bg); color: var(--easy); border-left: 3px solid var(--easy); }
+  .q-feedback.fail { background: var(--hard-bg); color: var(--rust); border-left: 3px solid var(--rust); }
+
+  /* ── BOTTOM BUTTON ── */
+  .btn-submit {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 0;
+    padding: 1rem 2rem;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    box-shadow: 0 4px 14px rgba(26,122,110,.35);
+  }
+  .btn-submit:hover { background: #145f55; transform: translateY(-1px); }
+  .btn-submit:active { transform: none; }
+
+  /* ── RESULTS ── */
+  #results-banner {
+    display: none;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+    animation: fadeUp .4s ease;
+  }
+  #results-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: .5rem; }
+  #results-banner .score-big { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; color: var(--gold); }
+  #results-banner p { color: rgba(255,255,255,.7); }
+  .section-scores { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.2rem; }
+  .section-score-item {
+    background: rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: .7rem 1.2rem;
+    min-width: 120px;
+  }
+  .section-score-item .s-num { font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+  .section-score-item .s-label { font-size: .8rem; color: rgba(255,255,255,.6); }
+  .btn-reset {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: .7rem 1.8rem;
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,.4);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    transition: background .2s;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,.1); }
+
+  /* ── SCROLL TOP ── */
+  #scrolltop {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 42px; height: 42px;
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: none;
+    z-index: 200;
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+  }
+
+  @media(max-width:600px) {
+    .tema-title { font-size: .95rem; }
+    .diff-title { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-stripe"></div>
+<header>
+  <h1>Sistemas y Servicios Públicos Sociales</h1>
+  <p>Trabajo Social · 2.º Curso · Resumen + Test de 105 preguntas</p>
+</header>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab('resumen',this)">📖 Resumen</button>
+  <button onclick="showTab('test',this)">📝 Test</button>
+</nav>
+
+<!-- ══════════════ RESUMEN ══════════════ -->
+<div id="resumen" class="section active">
+
+  <!-- TEMA 1 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">1</div>
+      <div class="tema-title">Aproximación conceptual al Sistema Público de Servicios Sociales</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body open">
+      <h4>Bienestar Social</h4>
+      <p>El bienestar social es un <strong>constructo social e histórico</strong> con múltiples significados: puede referirse al bienestar personal, a políticas de bienestar, al Estado del bienestar o a los propios servicios de bienestar. Desde el Trabajo Social se entiende como un valor y como la situación en la que las personas disponen objetivamente de condiciones de vida necesarias y se sienten personalmente bien <em>(Martínez, 2005)</em>.</p>
+      <p>Se estudia como <strong>estructura funcional</strong> con tres niveles: institucional (normativa), praxeológico (prácticas directas e indirectas) y semántico (generalizaciones y conceptos).</p>
+
+      <h4>Política Social y Servicios Sociales</h4>
+      <p><strong>Política Social</strong>: política gubernamental encaminada al bienestar ciudadano, regula el funcionamiento social y garantiza igualdad de oportunidades.</p>
+      <p><strong>Estado del Bienestar</strong>: conjunto de intervenciones públicas que protegen a los ciudadanos frente a riesgos sociales. Sus pilares son: sanidad, educación, sistema de pensiones/prestaciones económicas y servicios sociales.</p>
+
+      <h4>Necesidades Sociales</h4>
+      <div class="tag-list">
+        <span class="tag">Convivencia personal</span>
+        <span class="tag">Integración social</span>
+        <span class="tag">Solidaridad</span>
+        <span class="tag">Autonomía personal</span>
+        <span class="tag">Participación social</span>
+      </div>
+      <p>El sistema público de servicios sociales cubre necesidades relacionadas con carencias en el acceso a recursos que garanticen condiciones de vida dignas (art. 2.2 LSS Andalucía).</p>
+
+      <h4>Trabajo Social e interdisciplinariedad</h4>
+      <p>Definición FITS/AIETS (Melbourne, 2014): profesión basada en la práctica que promueve el cambio social, la cohesión, el fortalecimiento y la liberación de las personas. Se apoya en justicia social, derechos humanos, responsabilidad colectiva y respeto a la diversidad.</p>
+      <p>Los servicios sociales requieren <strong>interdisciplinariedad</strong> con Ciencias Políticas, Derecho, Economía, Sociología, Psicología y Educación Social.</p>
+    </div>
+  </div>
+
+  <!-- TEMA 3 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">3</div>
+      <div class="tema-title">Marco básico legislativo y competencial</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body">
+      <h4>Evolución histórica de modelos</h4>
+      <p><strong>Modelo benéfico-asistencial</strong>: ayuda puntual, paliativa, sin efectos duraderos, función de control social. Referente: Ley General de Beneficencia (1849), vigente hasta 1994.</p>
+      <p><strong>Modelo de previsión social</strong>: servicios en el marco de la Seguridad Social, contributivo (población trabajadora y familiares). Referente: Ley de Bases de la Seguridad Social (1963).</p>
+      <p><strong>Modelo actual</strong>: desde 1978 con el INSERSO (luego IMSERSO) y la Constitución Española.</p>
+
+      <h4>Marco constitucional (CE 1978)</h4>
+      <div class="law-box"><strong>Art. 41:</strong> Seguridad Social para todos los ciudadanos.<br><strong>Art. 43:</strong> Derecho a la protección de la salud.<br><strong>Art. 49:</strong> Atención a personas con discapacidad.<br><strong>Art. 50:</strong> Servicios sociales para personas mayores.</div>
+
+      <h4>Distribución de competencias</h4>
+      <p><strong>Estado</strong> (Art. 149.1): igualdad de todos los españoles, inmigración, legislación básica de Seguridad Social.</p>
+      <p><strong>CCAA</strong> (Art. 148.1.20): asistencia social = servicios sociales. Las 17 CCAA han desarrollado sus propias leyes autonómicas.</p>
+      <p><strong>Administración Local</strong>: municipios (Art. 140) y provincias (Art. 141). Ley de Bases de Régimen Local 7/1985.</p>
+
+      <h4>Administración central — evolución ministerial</h4>
+      <div class="tag-list">
+        <span class="tag">1988: Ministerio Asuntos Sociales</span>
+        <span class="tag">1996: Ministerio Trabajo y Asuntos Sociales</span>
+        <span class="tag">2020: Ministerio Derechos Sociales y Agenda 2030</span>
+        <span class="tag">2020: Ministerio Inclusión, SS e Migraciones</span>
+      </div>
+
+      <h4>Ingreso Mínimo Vital</h4>
+      <div class="law-box"><strong>Ley 19/2021</strong> de 20 de diciembre: derecho subjetivo a prestación económica que garantiza nivel mínimo de renta a personas en vulnerabilidad económica. Gestionado por el INSS.</div>
+
+      <h4>Pensiones No Contributivas (PNC)</h4>
+      <p>Dos tipos: <strong>PNC de invalidez</strong> (18-65 años, discapacidad ≥65%) y <strong>PNC de jubilación</strong> (≥65 años). Requieren carecer de ingresos suficientes y residencia legal en España. Cuantía íntegra 2026: <strong>628,80 €/mes</strong>. Gestionadas por las CCAA (o IMSERSO en Ceuta y Melilla).</p>
+    </div>
+  </div>
+
+  <!-- TEMA 4 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">4</div>
+      <div class="tema-title">Los Servicios Sociales en las CCAA y en Andalucía</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body">
+      <h4>Elementos definitorios del sistema autonómico</h4>
+      <p><strong>Financiación</strong>: presupuestos públicos (Estado, CCAA, corporaciones locales) + participación de usuarios + colaboración privada (subvención, convenio, contratación, concierto social).</p>
+      <p><strong>Distribución de competencias</strong>: la CA reserva planificación, coordinación, inspección, investigación y control. Las corporaciones locales gestionan y ejecutan según número de habitantes.</p>
+      <p><strong>Derechos de usuarios</strong>: información suficiente, atención sin discriminación, atención individualizada, profesional de referencia, confidencialidad, continuidad de prestaciones…</p>
+
+      <h4>Ley 9/2016, de Servicios Sociales de Andalucía</h4>
+      <div class="law-box">141 artículos en VI títulos. Establece el derecho subjetivo a los servicios sociales. Titulares: toda persona en el territorio de Andalucía.</div>
+      <p><strong>Estructura funcional</strong> (art. 26): dos niveles coordinados: a) nivel primario (SS comunitarios) y b) nivel especializado.</p>
+      <p><strong>Proceso de intervención</strong>: modelo centrado en la persona. Instrumentos: PRISO (Proyecto de Intervención Social), Historia Social, SIUSS/SEGISS.</p>
+      <p><strong>Zonas Básicas de SS</strong>: estructura territorial de mayor proximidad. El <em>Área de SS</em> es el ámbito donde se estructuran los servicios especializados. Ambas se ordenan mediante el <strong>Mapa de Servicios Sociales de Andalucía</strong>.</p>
+      <p><strong>Catálogo de Prestaciones</strong>: aprobado por Decreto 48/2025, de 24 de febrero.</p>
+
+      <h4>Consejería de Inclusión Social, Juventud, Familias e Igualdad (Decreto 161/2022)</h4>
+      <div class="tag-list">
+        <span class="tag">Planificación y coordinación SS</span>
+        <span class="tag">Políticas de personas mayores</span>
+        <span class="tag">Autonomía personal y dependencia</span>
+        <span class="tag">SS Comunitarios</span>
+        <span class="tag">Infancia y familias</span>
+        <span class="tag">Igualdad y violencia de género</span>
+        <span class="tag">Políticas de juventud</span>
+        <span class="tag">Voluntariado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMA 5 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">5</div>
+      <div class="tema-title">La Administración Local y los Servicios Sociales</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body">
+      <h4>Concepto de Administración Local</h4>
+      <p>Ámbito limitado a una porción del territorio, independencia administrativa, intereses peculiares propios y fines totales. Principios: garantía de autonomía, proximidad y descentralización.</p>
+
+      <h4>Obligaciones según tamaño de municipio (LBRL Art. 26)</h4>
+      <div class="law-box">
+        <strong>Todos:</strong> alumbrado, cementerio, recogida de residuos, agua, alcantarillado, vías públicas.<br>
+        <strong>&gt;5.000 hab.:</strong> parque público, biblioteca, tratamiento de residuos.<br>
+        <strong>&gt;20.000 hab.:</strong> protección civil, evaluación de situaciones de necesidad social, prevención de incendios, instalaciones deportivas.<br>
+        <strong>&gt;50.000 hab.:</strong> transporte colectivo urbano, medio ambiente urbano.
+      </div>
+
+      <h4>Competencias locales en SS (art. 51 Ley 9/2016)</h4>
+      <div class="tag-list">
+        <span class="tag">Gestionar prestaciones SS comunitarios</span>
+        <span class="tag">Proporcionar espacios y personal</span>
+        <span class="tag">Participación ciudadana</span>
+        <span class="tag">Planes locales de actuación</span>
+        <span class="tag">Aportación financiera</span>
+        <span class="tag">Colaboración en inspección</span>
+        <span class="tag">Coordinación entidades locales</span>
+        <span class="tag">Detección precoz situaciones de riesgo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMA 6 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">6</div>
+      <div class="tema-title">Servicios Sociales Comunitarios (Nivel Primario)</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body">
+      <h4>Definición y finalidad</h4>
+      <p>Nivel primario del sistema, <strong>"puerta de entrada"</strong>. Estructura básica del Sistema Público de SS de Andalucía. Titularidad y gestión pública, a cargo de las entidades locales de cada territorio.</p>
+
+      <h4>Funciones (art. 28 Ley 9/2016) — 12 funciones</h4>
+      <div class="tag-list">
+        <span class="tag">1. Información, orientación y asesoramiento</span>
+        <span class="tag">2. Actuaciones preventivas y terapéuticas</span>
+        <span class="tag">3. Promoción de autonomía y calidad de vida</span>
+        <span class="tag">4. Identificación e intervención en exclusión social</span>
+        <span class="tag">5. Análisis y valoración integral de demandas</span>
+        <span class="tag">6. Atención a urgencias o emergencias sociales</span>
+        <span class="tag">7. Elaboración del PRISO</span>
+        <span class="tag">8. Seguimiento y evaluación del PRISO</span>
+        <span class="tag">9. Derivación al nivel especializado</span>
+        <span class="tag">10. Sensibilización y participación comunitaria</span>
+        <span class="tag">11. Animación comunitaria y voluntariado</span>
+        <span class="tag">12. Coordinación con servicios sanitarios</span>
+      </div>
+
+      <h4>Equipos profesionales</h4>
+      <p>Interdisciplinares: trabajadores sociales, educadores sociales, psicólogos y otros técnicos. El <strong>profesional de referencia = trabajador/a social</strong>, para garantizar la integralidad de los itinerarios.</p>
+
+      <h4>Instrumentos de trabajo</h4>
+      <p><strong>PRISO</strong>: diagnóstico, objetivos, prestaciones previstas, planificación con plazos, indicadores de seguimiento, compromisos persona/familia/equipo.</p>
+      <p><strong>Historia Social</strong>: instrumento básico de relación entre SS comunitarios y especializados, y con el sistema sanitario. Accesible electrónicamente por la persona usuaria.</p>
+      <p><strong>SIUSS → SEGISS</strong> (gestión diaria) y <strong>SIESS</strong> (explotación estadística).</p>
+    </div>
+  </div>
+
+  <!-- TEMA 7 -->
+  <div class="tema-card">
+    <div class="tema-header" onclick="toggleTema(this)">
+      <div class="tema-num">7</div>
+      <div class="tema-title">Servicios Sociales Especializados (Nivel Especializado)</div>
+      <span class="tema-arrow">▾</span>
+    </div>
+    <div class="tema-body">
+      <h4>Fundamento</h4>
+      <p>De la conjunción del principio de <strong>universalidad</strong> y el derecho a la <strong>diferenciación</strong> surge la necesidad de servicios especializados para dar respuesta a necesidades de mayor complejidad.</p>
+
+      <h4>Definición (art. 32 LSS)</h4>
+      <p>Centros y servicios que configuran el nivel de intervención específico para actuaciones de <strong>mayor complejidad</strong> que requieren especialización técnica concreta o recursos determinados. El acceso es por <strong>derivación de SS comunitarios</strong>, salvo urgencia social.</p>
+
+      <h4>Funciones (art. 33 LSS) — 12 funciones</h4>
+      <div class="tag-list">
+        <span class="tag">a) Valoración y diagnóstico especializado</span>
+        <span class="tag">b) Gestión de centros especializados</span>
+        <span class="tag">c) Asesoramiento técnico a SS comunitarios</span>
+        <span class="tag">d) Coordinación con SS comunitarios y otros sistemas</span>
+        <span class="tag">e) Actuaciones preventivas especializadas</span>
+        <span class="tag">f) Valoración del acceso a prestaciones</span>
+        <span class="tag">g) Seguimiento y evaluación conjunta</span>
+        <span class="tag">h) Estudio de la realidad social</span>
+        <span class="tag">i) Determinación de prestaciones necesarias</span>
+        <span class="tag">j) Evaluación de resultados</span>
+        <span class="tag">k) Perspectiva de género</span>
+        <span class="tag">l) Otras atribuidas por normativa</span>
+      </div>
+
+      <h4>Equipos profesionales (art. 34)</h4>
+      <p>Interdisciplinares, ajustados a necesidades de atención e innovaciones técnicas. Protocolos de coordinación con SS comunitarios y con otros sistemas: salud, educación, vivienda, justicia, empleo y fuerzas de seguridad.</p>
+
+      <h4>Referencia territorial</h4>
+      <p>Las prestaciones tienen referencia en las <strong>Áreas de Servicios Sociales</strong> y en ámbitos territoriales superiores (autonómico). Las AAPP pueden contratar, concertar o convenir con la iniciativa privada. El seguimiento y evaluación es siempre competencia de la Consejería.</p>
+    </div>
+  </div>
+
+</div><!-- /resumen -->
+
+<!-- ══════════════ TEST ══════════════ -->
+<div id="test" class="section">
+
+  <div class="test-intro">
+    <div class="test-intro-text">
+      <h3>Test tipo examen</h3>
+      <p>105 preguntas ordenadas por dificultad. Responde todas y pulsa «Corregir» al final.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">35</div><div class="stat-label">Básicas</div></div>
+      <div class="stat"><div class="stat-num">40</div><div class="stat-label">Medias</div></div>
+      <div class="stat"><div class="stat-num">30</div><div class="stat-label">Difíciles</div></div>
+    </div>
+  </div>
+
+  <div id="results-banner">
+    <h3>Resultado final</h3>
+    <div class="score-big" id="score-pct">—</div>
+    <p id="score-detail">— correctas de 105</p>
+    <div class="section-scores" id="section-scores"></div>
+    <button class="btn-reset" onclick="resetTest()">Volver a intentar</button>
+  </div>
+
+  <!-- ════ NIVEL BÁSICO ════ -->
+  <div class="difficulty-section">
+    <div class="difficulty-header easy">
+      <span class="diff-badge">Básico</span>
+      <span class="diff-title">Conceptos fundamentales y marco general</span>
+      <span class="diff-count">35 preguntas</span>
+    </div>
+    <div id="easy-questions"></div>
+  </div>
+
+  <!-- ════ NIVEL MEDIO ════ -->
+  <div class="difficulty-section">
+    <div class="difficulty-header medium">
+      <span class="diff-badge">Medio</span>
+      <span class="diff-title">Legislación, competencias y estructura</span>
+      <span class="diff-count">40 preguntas</span>
+    </div>
+    <div id="medium-questions"></div>
+  </div>
+
+  <!-- ════ NIVEL DIFÍCIL ════ -->
+  <div class="difficulty-section">
+    <div class="difficulty-header hard">
+      <span class="diff-badge">Difícil</span>
+      <span class="diff-title">Aplicación normativa, funciones específicas y detalles</span>
+      <span class="diff-count">30 preguntas</span>
+    </div>
+    <div id="hard-questions"></div>
+  </div>
+
+  <button class="btn-submit" onclick="correctTest()">✓ Corregir todas las preguntas</button>
+</div>
+
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── TAB LOGIC ──
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── TEMA ACCORDION ──
+function toggleTema(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.tema-arrow');
+  const open = body.classList.toggle('open');
+  arrow.textContent = open ? '▾' : '▸';
+}
+
+// ── SCROLL TOP BUTTON ──
+window.addEventListener('scroll', () => {
+  document.getElementById('scrolltop').style.display = window.scrollY > 400 ? 'block' : 'none';
+});
+
+// ══════════════════════════════════════════
+// PREGUNTAS
+// ══════════════════════════════════════════
+const EASY = [
+  { q:"¿Cómo se define el bienestar social desde la perspectiva del Trabajo Social según Martínez (2005)?", opts:["Solo la percepción subjetiva de sentirse bien","La situación en que las personas disponen objetivamente de condiciones de vida necesarias y se sienten personalmente bien","El conjunto de leyes sociales de un país","El nivel de PIB per cápita de la población"], ans:1, exp:"Martínez (2005) define el bienestar social combinando valoración objetiva (condiciones de vida) y subjetiva (sentirse bien)." },
+  { q:"¿Qué es el bienestar social como constructo?", opts:["Un indicador económico fijo","Una realidad biológica universal","Un constructo social e histórico con múltiples significados","Una norma jurídica de la UE"], ans:2, exp:"El bienestar social es un constructo social e histórico, por tanto varía según el contexto cultural y temporal." },
+  { q:"¿Cuáles son los tres niveles de la estructura funcional del bienestar social?", opts:["Político, económico y cultural","Institucional, praxeológico y semántico","Preventivo, terapéutico y rehabilitador","Local, autonómico y estatal"], ans:1, exp:"La estructura funcional se compone del nivel institucional (normativa), praxeológico (prácticas) y semántico (conceptos)." },
+  { q:"¿Cuáles son los pilares clásicos del Estado del Bienestar?", opts:["Vivienda, empleo, ocio y transporte","Sanidad, educación, pensiones/prestaciones económicas y servicios sociales","Ejército, justicia, hacienda y diplomacia","Policía, bomberos, sanidad y educación"], ans:1, exp:"Los pilares del Estado del Bienestar son: sanidad, educación, prestaciones/pensiones y servicios sociales." },
+  { q:"¿En qué año y ciudad se adoptó la definición global del Trabajo Social (FITS/AIETS)?", opts:["2000, Nueva York","2010, Londres","2014, Melbourne","2018, Madrid"], ans:2, exp:"La definición fue adoptada en Melbourne en 2014 por la Federación Internacional de Trabajadores Sociales y la Asociación Internacional de Escuelas de Trabajo Social." },
+  { q:"Según la definición FITS 2014, ¿cuál NO es un principio fundamental del Trabajo Social?", opts:["Justicia social","Derechos humanos","Rentabilidad económica","Responsabilidad colectiva"], ans:2, exp:"Los principios fundamentales son: justicia social, derechos humanos, responsabilidad colectiva y respeto a la diversidad." },
+  { q:"¿Qué modelo histórico de servicios sociales se caracterizaba por su carácter eminentemente paliativo y función de control social?", opts:["Modelo de previsión social","Modelo benéfico-asistencial","Modelo de bienestar universal","Modelo de acción comunitaria"], ans:1, exp:"El modelo benéfico-asistencial ofrecía ayuda puntual, paliativa, sin efectos duraderos y ejercía control social." },
+  { q:"¿Cuál fue el referente normativo del modelo benéfico-asistencial en España?", opts:["Ley de Bases de la Seguridad Social (1963)","Constitución Española (1978)","Ley General de Beneficencia (1849)","Ley de Bases de Régimen Local (1985)"], ans:2, exp:"La Ley General de Beneficencia de 1849 fue el referente del modelo benéfico-asistencial, vigente hasta 1994." },
+  { q:"¿Hasta qué año estuvo vigente la Ley General de Beneficencia de 1849?", opts:["1975","1985","1994","2000"], ans:2, exp:"Fue derogada en 1994 por la Ley 30/1994 de Fundaciones e incentivos fiscales a la participación privada en actividades de interés general." },
+  { q:"¿Qué modelo de servicios sociales era contributivo y estaba ligado a la Seguridad Social?", opts:["Modelo benéfico-asistencial","Modelo de previsión social","Modelo de bienestar residual","Modelo liberal"], ans:1, exp:"El modelo de previsión social atendía a la población trabajadora afiliada y sus familiares en el marco de la Seguridad Social." },
+  { q:"¿En qué año se creó el INSERSO?", opts:["1963","1978","1988","2000"], ans:1, exp:"El INSERSO (Instituto Nacional de Servicios Sociales) fue creado en 1978 como entidad gestora de la Seguridad Social." },
+  { q:"¿Por qué denominación es conocido actualmente el INSERSO?", opts:["INSALUD","IMSERSO","INSS","SEPE"], ans:1, exp:"Posteriormente pasó a denominarse IMSERSO: Instituto de Mayores y Servicios Sociales." },
+  { q:"¿En qué artículo de la Constitución Española se reconoce el derecho a la protección de la salud?", opts:["Art. 41","Art. 43","Art. 49","Art. 50"], ans:1, exp:"El Art. 43 CE reconoce el derecho a la protección de la salud." },
+  { q:"¿Qué artículo de la CE recoge las obligaciones respecto a las personas mayores?", opts:["Art. 41","Art. 43","Art. 49","Art. 50"], ans:3, exp:"El Art. 50 CE establece las obligaciones de los poderes públicos respecto a las personas mayores." },
+  { q:"¿A qué nivel de la administración corresponden las competencias en materia de asistencia social según el Art. 148.1.20 CE?", opts:["Administración del Estado","Comunidades Autónomas","Entidades Locales","Unión Europea"], ans:1, exp:"El Art. 148.1.20 atribuye a las CCAA la competencia en asistencia social, que han equiparado a servicios sociales." },
+  { q:"¿Cuántas Comunidades Autónomas existen en España?", opts:["15","17","19","21"], ans:1, exp:"España cuenta con 17 Comunidades Autónomas, cada una con su propia ley de servicios sociales." },
+  { q:"¿Cuál es la norma estatal que regula el régimen de las entidades locales?", opts:["Constitución Española (1978)","Ley General de Beneficencia (1849)","Ley de Bases de Régimen Local 7/1985","Ley 19/2021 del IMV"], ans:2, exp:"La Ley de Bases de Régimen Local 7/1985 regula la organización y competencias de las entidades locales." },
+  { q:"¿Qué son los municipios según la LBRL?", opts:["Delegaciones del Estado central","Entidades básicas de la organización territorial del Estado","Sucursales de las CCAA","Divisiones administrativas provinciales"], ans:1, exp:"Los municipios son las entidades básicas de la organización territorial del Estado (Art. 1 LBRL 7/1985)." },
+  { q:"¿Cuál es la ley que regula los Servicios Sociales en Andalucía?", opts:["Ley 7/2001","Ley 2/2009","Ley 9/2016","Ley 13/2007"], ans:2, exp:"La Ley 9/2016, de 27 de diciembre, de Servicios Sociales de Andalucía, regula el sistema en esta comunidad." },
+  { q:"¿En cuántos títulos se estructura la Ley 9/2016 de SS de Andalucía?", opts:["IV","VI","VIII","X"], ans:1, exp:"La Ley 9/2016 se estructura en VI títulos (141 artículos) más disposiciones adicionales, transitorias, derogatoria y finales." },
+  { q:"¿Cuántos artículos tiene la Ley 9/2016 de SS de Andalucía?", opts:["97","120","141","160"], ans:2, exp:"La ley tiene 141 artículos agrupados en VI títulos." },
+  { q:"¿Quiénes son titulares del derecho a los servicios sociales según la Ley 9/2016 de Andalucía?", opts:["Solo ciudadanos españoles","Solo residentes empadronados","Toda persona en el territorio de Andalucía","Solo quienes estén en situación de necesidad acreditada"], ans:2, exp:"La ley reconoce el derecho a los servicios sociales a toda persona en el territorio de Andalucía." },
+  { q:"¿Cuál es el primer nivel de atención del Sistema Público de SS de Andalucía según el art. 26 de la Ley 9/2016?", opts:["Nivel especializado","Nivel primario (SS comunitarios)","Nivel hospitalario","Nivel de urgencia"], ans:1, exp:"El art. 26 establece una estructura en dos niveles: a) nivel primario (SS comunitarios) y b) nivel especializado." },
+  { q:"¿Cómo se denomina a los Servicios Sociales Comunitarios en términos de acceso al sistema?", opts:["Puerta de salida","Red de apoyo","Puerta de entrada","Nivel de resolución"], ans:2, exp:"Los SS Comunitarios son la 'puerta de entrada' al Sistema Público de SS, el primer nivel de intervención." },
+  { q:"¿Quién tiene la titularidad y gestión de los Servicios Sociales Comunitarios?", opts:["La Consejería autonómica directamente","Las entidades locales de cada territorio","El Estado central","Las ONG acreditadas"], ans:1, exp:"La organización y gestión de los SS comunitarios corresponde a las entidades locales de cada territorio." },
+  { q:"¿Cuál es el profesional de referencia en los Servicios Sociales Comunitarios?", opts:["El psicólogo","El educador social","El trabajador/a social","El médico de atención primaria"], ans:2, exp:"El profesional de referencia en los SS comunitarios es el trabajador/a social, para garantizar la integralidad de los itinerarios de atención." },
+  { q:"¿Cómo se produce normalmente el acceso a los Servicios Sociales Especializados?", opts:["Acceso directo por parte del usuario","Por derivación de los SS comunitarios","Mediante solicitud en el ayuntamiento","A través de la Seguridad Social"], ans:1, exp:"El acceso a los SS especializados se produce por derivación de los SS comunitarios, salvo urgencia social que requiera atención inmediata." },
+  { q:"¿Cuál es la finalidad del Sistema Público de SS de Andalucía según la Ley 9/2016?", opts:["Reducir el gasto público social","Favorecer la integración social, igualdad de oportunidades, autonomía personal, convivencia y bienestar social","Sustituir a la familia en sus funciones","Controlar la población en riesgo"], ans:1, exp:"El sistema tiene una función promotora, preventiva, protectora y asistencial para el bienestar de todas las personas, familias y grupos." },
+  { q:"¿Qué principio junto al de universalidad justifica la existencia de SS especializados?", opts:["Principio de subsidiariedad","Derecho a la diferenciación","Principio de gratuidad","Principio de descentralización"], ans:1, exp:"De la conjunción entre el principio de universalidad y el derecho a la diferenciación surge la obligación de articular SS comunitarios y especializados." },
+  { q:"¿Qué instrumento recoge los datos significativos de las personas usuarias de los SS y de la intervención profesional?", opts:["La Tarjeta Social","El PRISO","El SIUSS/SEGISS","La Historia Clínica"], ans:2, exp:"El SIUSS (ahora en transición hacia SEGISS) es la aplicación informática que recoge datos de usuarios y de la intervención en SS." },
+  { q:"¿Qué instrumento técnico permite la relación entre SS comunitarios y especializados?", opts:["El PRISO","La Historia Social","El SIUSS","La Tarjeta Social"], ans:1, exp:"La Historia Social es el instrumento básico que permite la relación entre ambos niveles y la coordinación con el sistema sanitario." },
+  { q:"¿Qué es el PRISO?", opts:["Un programa informático de gestión","Un proyecto de intervención social diseñado para garantizar la atención integral y su continuidad","Un presupuesto anual de servicios sociales","Un protocolo de inspección de centros"], ans:1, exp:"El PRISO es la actuación diseñada para garantizar el carácter integral de la atención y su continuidad según valoración diagnóstica." },
+  { q:"¿Qué tipo de equipos profesionales tienen los SS comunitarios?", opts:["Equipos uniprofesionales de trabajadores sociales","Equipos interdisciplinares","Equipos exclusivamente voluntarios","Equipos de médicos y enfermeros"], ans:1, exp:"Los equipos de SS comunitarios son interdisciplinares: trabajadores sociales, educadores sociales, psicólogos y otros técnicos." },
+  { q:"¿Cuál fue el primer ministerio específico de asuntos sociales en España?", opts:["Ministerio de Trabajo (1920)","Ministerio de Asuntos Sociales (1988)","Ministerio de Sanidad y Consumo (1977)","Ministerio de Bienestar Social (1979)"], ans:1, exp:"El Ministerio de Asuntos Sociales se creó por Real Decreto 727/88, de 11 de julio de 1988." },
+  { q:"¿Qué ministerio asumió en 1988 las competencias en acción social del Ministerio de Trabajo?", opts:["Ministerio de Sanidad","Ministerio de Asuntos Sociales","Ministerio de Educación","Ministerio de Interior"], ans:1, exp:"El Ministerio de Asuntos Sociales, creado en 1988, asumió las competencias en acción social que hasta entonces tenía el Ministerio de Trabajo y Seguridad Social." },
+];
+
+const MEDIUM = [
+  { q:"¿Qué artículo de la CE garantiza la autonomía de los municipios?", opts:["Art. 137","Art. 139","Art. 140","Art. 141"], ans:2, exp:"El Art. 140 CE establece que la Constitución garantiza la autonomía de los municipios, cuyo gobierno corresponde a los ayuntamientos." },
+  { q:"¿Qué artículo de la CE establece que la provincia tiene personalidad jurídica propia?", opts:["Art. 137","Art. 140","Art. 141","Art. 148"], ans:2, exp:"El Art. 141 CE define la provincia como entidad local con personalidad jurídica propia, cuyo gobierno corresponde a las Diputaciones." },
+  { q:"¿Cuál es el principio de organización territorial recogido en el Art. 103.1 CE?", opts:["Principio de centralización","Principio de descentralización","Principio de federalización","Principio de subsidiariedad"], ans:1, exp:"El Art. 103.1 CE recoge el principio de descentralización como uno de los principios de organización de la administración." },
+  { q:"Según el Art. 149.1.17 CE, ¿cuál es la competencia del Estado en materia de Seguridad Social?", opts:["La gestión completa de todos los servicios","La legislación básica y régimen económico de la Seguridad Social","La gestión de los servicios de atención directa","La inspección de los centros de servicios sociales"], ans:1, exp:"El Art. 149.1.17 CE reserva al Estado la legislación básica y el régimen económico de la Seguridad Social." },
+  { q:"Según el Art. 149.1.2 CE, ¿qué materia es competencia exclusiva del Estado?", opts:["Asistencia social","Educación","Inmigración y extranjería","Sanidad"], ans:2, exp:"El Art. 149.1.2 CE atribuye al Estado la competencia exclusiva en materia de inmigración y extranjería." },
+  { q:"¿Qué servicios deben prestar TODOS los municipios independientemente de su tamaño según la LBRL art. 26?", opts:["Biblioteca pública y parque público","Alumbrado, cementerio, recogida de residuos, agua potable y alcantarillado","Protección civil y extinción de incendios","Transporte colectivo urbano"], ans:1, exp:"Todos los municipios deben prestar: alumbrado público, cementerio, recogida de residuos, agua potable, alcantarillado, acceso a núcleos de población y pavimentación." },
+  { q:"¿A partir de cuántos habitantes un municipio debe prestar parque público, biblioteca y tratamiento de residuos?", opts:["2.000","5.000","10.000","20.000"], ans:1, exp:"Los municipios con más de 5.000 habitantes deben prestar también parque público, biblioteca pública y tratamiento de residuos." },
+  { q:"¿A partir de qué número de habitantes un municipio debe prestar servicios de evaluación e información de situaciones de necesidad social?", opts:["5.000","10.000","20.000","50.000"], ans:2, exp:"En los municipios con más de 20.000 habitantes se añaden: protección civil, evaluación e información de situaciones de necesidad social, prevención y extinción de incendios e instalaciones deportivas." },
+  { q:"¿A partir de qué número de habitantes se exige transporte colectivo urbano de viajeros?", opts:["10.000","20.000","50.000","100.000"], ans:2, exp:"Los municipios con más de 50.000 habitantes deben prestar transporte colectivo urbano de viajeros y medio ambiente urbano." },
+  { q:"¿Qué ley aprobó el Ingreso Mínimo Vital?", opts:["Ley 14/2012","Ley 23/2018","Ley 19/2021","Ley 9/2022"], ans:2, exp:"El Ingreso Mínimo Vital fue establecido por la Ley 19/2021, de 20 de diciembre." },
+  { q:"¿Qué organismo es competente para el reconocimiento y control del Ingreso Mínimo Vital?", opts:["Las Comunidades Autónomas","El IMSERSO","El Instituto Nacional de la Seguridad Social (INSS)","Los ayuntamientos"], ans:2, exp:"Según la Ley 19/2021, el INSS es el competente para el reconocimiento y control de la prestación del IMV." },
+  { q:"¿Cuál es la cuantía mensual íntegra de la PNC en 2026?", opts:["512,50 €","628,80 €","743,20 €","850,00 €"], ans:1, exp:"La cuantía íntegra mensual de la PNC en 2026 es de 628,80 € (8.803,20 € anuales en 14 pagas)." },
+  { q:"¿Cuál es el grado mínimo de discapacidad para acceder a la PNC de invalidez?", opts:["33%","45%","65%","75%"], ans:2, exp:"Para acceder a la PNC de invalidez se requiere un grado de discapacidad igual o superior al 65%." },
+  { q:"¿Qué grado de discapacidad da derecho al complemento por necesidad de otra persona en la PNC?", opts:["65%","70%","75%","80%"], ans:2, exp:"El grado de discapacidad del 75% o superior da derecho al complemento por necesidad de otra persona." },
+  { q:"¿Cuántos años de residencia en España se exigen para la PNC de invalidez?", opts:["2 años consecutivos","5 años (2 consecutivos inmediatamente anteriores a la solicitud)","10 años","15 años"], ans:1, exp:"Para la PNC de invalidez se requiere residencia en España durante 5 años, de los cuales 2 deben ser consecutivos e inmediatamente anteriores a la solicitud." },
+  { q:"¿Cuántos años de residencia se exigen para la PNC de jubilación?", opts:["5 años","7 años","10 años (2 consecutivos e inmediatamente anteriores)","15 años"], ans:2, exp:"La PNC de jubilación requiere residencia en España durante 10 años entre los 16 años y la solicitud, 2 de ellos consecutivos e inmediatos." },
+  { q:"¿Quién gestiona las PNC en Ceuta y Melilla?", opts:["Las propias ciudades autónomas","El IMSERSO directamente","El INSS","La Seguridad Social estatal"], ans:1, exp:"En Ceuta y Melilla, al no tener transferidas las funciones del IMSERSO, las PNC se gestionan directamente por el IMSERSO." },
+  { q:"¿Qué decreto establece la estructura orgánica de la Consejería de Inclusión Social, Juventud, Familias e Igualdad?", opts:["Decreto 82/2019","Decreto 156/2022","Decreto 161/2022","Decreto 48/2025"], ans:2, exp:"El Decreto 161/2022, de 9 de agosto, establece la estructura orgánica de la Consejería de Inclusión Social, Juventud, Familias e Igualdad." },
+  { q:"¿Qué consejería tiene competencias sobre adicciones en Andalucía según el Decreto 156/2022?", opts:["Consejería de Inclusión Social","Consejería de Salud y Consumo","Consejería de Educación","Consejería de Empleo"], ans:1, exp:"El Decreto 156/2022 atribuye las competencias en adicciones a la Dirección General de Atención Sociosanitaria, Salud Mental y Adicciones, dependiente de la Consejería de Salud y Consumo." },
+  { q:"¿Qué estructura territorial del sistema andaluz de SS tiene mayor proximidad para la población?", opts:["Área de Servicios Sociales","Distrito Municipal","Zona Básica de Servicios Sociales","Comarca Social"], ans:2, exp:"La Zona Básica de Servicios Sociales es la estructura territorial de mayor proximidad, delimitada según criterios demográficos, geográficos, organizativos y sociales." },
+  { q:"¿Para qué sirve el Área de Servicios Sociales?", opts:["Para estructurar los SS comunitarios","Para estructurar las prestaciones y recursos de los SS especializados","Para delimitar las zonas básicas","Para calcular las PNC"], ans:1, exp:"El Área de Servicios Sociales es el ámbito territorial donde se estructuran las prestaciones de los servicios sociales especializados." },
+  { q:"¿Mediante qué instrumento se ordena las zonas básicas y áreas de SS en Andalucía?", opts:["El Plan Estratégico autonómico","El Decreto de planificación anual","El Mapa de Servicios Sociales de Andalucía","El Catálogo de Prestaciones"], ans:2, exp:"La ordenación de las zonas básicas y áreas de SS se establece a través del Mapa de Servicios Sociales de Andalucía." },
+  { q:"¿Qué decreto aprueba el Catálogo de Prestaciones del Sistema Público de SS de Andalucía vigente?", opts:["Decreto 82/2019","Decreto 161/2022","Decreto 48/2025, de 24 de febrero","Decreto 156/2022"], ans:2, exp:"El Catálogo de Prestaciones fue aprobado por el Decreto 48/2025, de 24 de febrero." },
+  { q:"¿Cuál es el criterio general de distribución de competencias entre CCAA y corporaciones locales en SS?", opts:["Las CCAA ejecutan, las corporaciones locales planifican","Las CCAA planifican, coordinan e inspeccionan; las corporaciones locales gestionan y ejecutan","Todas las competencias corresponden a las CCAA","Todo se decide a nivel estatal"], ans:1, exp:"El criterio general es que el gobierno autonómico se reserva planificación, coordinación, inspección y control; las corporaciones locales tienen la gestión, ejecución y desarrollo." },
+  { q:"¿Qué modalidades de colaboración con la iniciativa privada se reconocen en los SS autonómicos?", opts:["Solo contratos mercantiles","Solo subvenciones","Subvención, convenio, contratación y concierto social","Únicamente privatización"], ans:2, exp:"Las leyes autonómicas reconocen la colaboración con la iniciativa privada mediante subvención, convenio, contratación y concierto social." },
+  { q:"¿En qué Consejo participan ciudadanos en el sistema de SS de Andalucía?", opts:["Solo a nivel estatal","Solo en el ayuntamiento","Consejos a nivel de CCAA y de Ayuntamientos","Solo en el Consejo de Gobierno"], ans:2, exp:"Todas las leyes autonómicas de SS recogen la creación de Consejos de participación a nivel de CCAA y de Ayuntamientos." },
+  { q:"¿Qué ley autonómica regula la Autonomía Local de Andalucía?", opts:["Ley 5/2010, de 11 de junio","Ley 9/2016, de 27 de diciembre","Ley 7/1985, de 2 de abril","Ley 2/1998, de 15 de junio"], ans:0, exp:"La Ley 5/2010, de 11 de junio, de Autonomía Local de Andalucía regula las competencias de las entidades locales en esta CCAA." },
+  { q:"¿Qué reforma afectó a la legislación sobre administración local en 2013?", opts:["Ley Orgánica 1/2013","Ley de Racionalización y Sostenibilidad de la Administración Local 27/2013","Real Decreto-Ley 5/2013","Ley de Régimen Local 30/2013"], ans:1, exp:"La Ley 27/2013 de Racionalización y Sostenibilidad de la Administración Local afectó a las competencias locales en SS, con recursos de inconstitucionalidad resueltos en 2016." },
+  { q:"Según el art. 51.5 de la Ley 9/2016, ¿qué pueden hacer los ayuntamientos una vez garantizados los SS comunitarios?", opts:["Deben privatizarlos","Pueden prestar SS especializados según su capacidad financiera","No tienen más obligaciones","Deben transferirlos a la Junta de Andalucía"], ans:1, exp:"Una vez garantizados los SS comunitarios, los ayuntamientos pueden prestar SS especializados de acuerdo con su capacidad financiera y en el marco de la planificación autonómica." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula el PRISO?", opts:["Art. 28","Art. 32","Art. 46","Art. 51"], ans:2, exp:"El artículo 46 de la Ley 9/2016 regula el Proyecto de Intervención Social (PRISO)." },
+  { q:"¿Qué artículo de la Ley 9/2016 reconoce el derecho de los usuarios a acceder a su historia social electrónica?", opts:["Art. 28","Art. 32","Art. 46","Art. 47.2"], ans:3, exp:"El Art. 47.2 de la Ley 9/2016 reconoce el derecho de las personas usuarias a acceder a la información contenida en su historia social electrónica." },
+  { q:"¿Qué sistema reemplaza al SIUSS para la gestión diaria en los SS de atención primaria?", opts:["SIESS","SEGISS","PRISO Digital","HistoriaSSe"], ans:1, exp:"El SEGISS (Sistema Estatal de Gestión de la Información de Servicios Sociales) reemplaza al SIUSS para la gestión diaria de los profesionales." },
+  { q:"¿Para qué sirve el SIESS?", opts:["Para la gestión diaria de expedientes","Para la explotación estadística de información sobre SS","Para la formación de los profesionales","Para la inspección de centros"], ans:1, exp:"El SIESS (Sistema de Información Estatal de los Servicios Sociales) está destinado a la explotación estadística de la información, integrando datos de los distintos sistemas de información sobre SS." },
+  { q:"¿Qué función tienen los SS comunitarios en relación a los SS especializados según el art. 28.9 de la Ley 9/2016?", opts:["Sustituirlos cuando no existan","Derivar, acorde con el PRISO, al recurso o servicio más idóneo del nivel especializado","Financiarlos directamente","Controlarlos mediante inspección"], ans:1, exp:"La función 9.ª del art. 28 establece la derivación al nivel especializado, acorde con el PRISO, al recurso o servicio más idóneo." },
+  { q:"¿Qué recoge el Título Preliminar de la Ley 9/2016 de SS de Andalucía?", opts:["Los derechos y obligaciones de las personas usuarias","El objeto, definiciones, objetivos, titularidad y ámbito de aplicación","La estructura funcional del sistema","Las prestaciones del catálogo"], ans:1, exp:"El Título Preliminar recoge el objeto de la ley, principales definiciones, objetivos de la política de SS en Andalucía, titularidad y ámbito de aplicación." },
+  { q:"¿Qué capítulo del Título I de la Ley 9/2016 regula los derechos y obligaciones de las personas usuarias?", opts:["Capítulo I","Capítulo II","Capítulo III","Capítulo IV"], ans:1, exp:"El Capítulo II del Título I regula los derechos y obligaciones de las personas usuarias y su participación ciudadana." },
+  { q:"¿Qué orientación de modelo de intervención adopta la Ley 9/2016 según el Título II Cap. V?", opts:["Modelo centrado en el diagnóstico clínico","Atención integral centrada en la persona o unidad de convivencia","Modelo residencial de institucionalización","Modelo de control social"] , ans:1, exp:"El modelo básico de intervención recogido en el Cap. V del Título II es la atención integral centrada en la persona o en la unidad de convivencia, con participación efectiva." },
+  { q:"¿Qué función tiene el Capítulo IX del Título II de la Ley 9/2016?", opts:["Régimen sancionador","Investigación e innovación en servicios sociales","Financiación del sistema","Catálogo de prestaciones"], ans:1, exp:"El Capítulo IX del Título II aborda la investigación e innovación en SS, promoviendo la investigación científica y las innovaciones sociales." },
+  { q:"¿Qué orden aprueba la Estrategia de Ética de los Servicios Sociales de Andalucía?", opts:["Orden de 15 de marzo de 2019","Orden de 22 de diciembre de 2020","Decreto 48/2025","Ley 9/2016"], ans:1, exp:"La Orden de la Consejería de Igualdad, Políticas Sociales y Conciliación, de 22 de diciembre de 2020, aprueba la Estrategia de Ética de los SS de Andalucía." },
+];
+
+const HARD = [
+  { q:"¿Cuál es la cuantía anual de la PNC íntegra en 2026?", opts:["7.200,00 €","8.200,60 €","8.803,20 €","9.500,00 €"], ans:2, exp:"La cuantía anual íntegra de la PNC en 2026 es de 8.803,20 € (14 pagas de 628,80 €)." },
+  { q:"¿Cuánto es la cuantía mensual mínima al 25% de la PNC en 2026?", opts:["100,50 €","157,20 €","200,00 €","250,80 €"], ans:1, exp:"La cuantía mínima (25%) es de 157,20 € al mes (2.200,80 € anuales)." },
+  { q:"¿Cuál es la cuantía mensual de la PNC íntegra con incremento del 50% (para discapacidad ≥75%) en 2026?", opts:["810,20 €","943,20 €","1.100,00 €","1.257,60 €"], ans:1, exp:"La PNC íntegra más el incremento del 50% (para personas con discapacidad ≥75%) es de 943,20 €/mes (13.204,80 €/año)." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula las funciones de los SS comunitarios?", opts:["Art. 25","Art. 26","Art. 28","Art. 32"], ans:2, exp:"El artículo 28 de la Ley 9/2016 regula las 12 funciones de los SS comunitarios." },
+  { q:"¿Cuántas funciones recoge el art. 28 de la Ley 9/2016 para los SS comunitarios?", opts:["8","10","12","14"], ans:2, exp:"El art. 28 de la Ley 9/2016 establece 12 funciones para los Servicios Sociales Comunitarios." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula los Servicios Sociales Especializados?", opts:["Art. 28","Art. 30","Art. 32","Art. 36"], ans:2, exp:"El art. 32 de la Ley 9/2016 define y regula los Servicios Sociales Especializados." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula las funciones de los SS especializados?", opts:["Art. 32","Art. 33","Art. 34","Art. 35"], ans:1, exp:"El artículo 33 de la Ley 9/2016 establece las 12 funciones de los SS especializados." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula los equipos profesionales de los SS especializados?", opts:["Art. 32","Art. 33","Art. 34","Art. 35"], ans:2, exp:"El artículo 34 regula la composición y características de los equipos profesionales de los SS especializados." },
+  { q:"¿Qué artículo de la Ley 9/2016 regula el Área de Servicios Sociales?", opts:["Art. 26","Art. 28","Art. 32","No se especifica artículo, se regula por decreto"], ans:0, exp:"El art. 26 de la Ley 9/2016 establece la estructura básica del sistema y distingue entre Zona Básica y Área de Servicios Sociales." },
+  { q:"¿Qué competencias recoge expresamente el art. 1 del Decreto 161/2022 de la Consejería de Inclusión Social?", opts:["Solo las de personas mayores","Solo las relacionadas con el voluntariado","Las de planificación, coordinación, seguimiento, inspección y evaluación de los SS de Andalucía, entre otras","Solo las de violencia de género"], ans:2, exp:"El Decreto 161/2022 recoge un amplio elenco de competencias: planificación de SS, personas mayores, discapacidad, dependencia, SS comunitarios, migraciones, juventud, infancia, igualdad, violencia de género, entre otras." },
+  { q:"¿Qué apartado del Decreto 161/2022 atribuye a la Consejería la competencia sobre políticas de igualdad entre hombres y mujeres?", opts:["Apartado d)","Apartado h)","Apartado l)","Apartado n)"], ans:2, exp:"El apartado l) del art. 1 del Decreto 161/2022 atribuye a la Consejería la coordinación de las políticas de igualdad de la Junta y la determinación de las políticas de igualdad entre hombres y mujeres." },
+  { q:"Según el art. 33 letra k) de la Ley 9/2016, ¿qué perspectiva deben incorporar los SS especializados?", opts:["Perspectiva intercultural","Perspectiva de género","Perspectiva comunitaria","Perspectiva económica"], ans:1, exp:"El art. 33 k) establece que en el seguimiento, determinación de prestaciones y evaluación se tendrá en cuenta el diferente impacto entre mujeres y hombres y se aplicará la perspectiva de género." },
+  { q:"¿Qué criterios se tienen en cuenta para delimitar la Zona Básica de Servicios Sociales?", opts:["Solo criterios demográficos","Criterios demográficos, geográficos, organizativos, de comunicación y sociales","Solo criterios geográficos y de transporte","Criterios económicos y presupuestarios"], ans:1, exp:"La delimitación de la Zona Básica de SS se hace teniendo en cuenta criterios demográficos, geográficos, de organización, de comunicación y sociales." },
+  { q:"¿Qué principios incorpora el Capítulo II del Título II de la Ley 9/2016 entre los rectores del sistema?", opts:["Solo universalidad y gratuidad","Emprendimiento e innovación social, prevención, atención centrada en la persona, empoderamiento digital, desarrollo comunitario…","Solo igualdad y no discriminación","Solo descentralización y proximidad"], ans:1, exp:"Entre los principios rectores del Cap. II Título II se incluyen: emprendimiento e innovación social, prevención, atención centrada en la persona, carácter integral, empoderamiento digital, desarrollo comunitario, entre otros." },
+  { q:"¿Qué debe contener al menos el PRISO según el art. 46 Ley 9/2016?", opts:["Solo el diagnóstico y los objetivos","Diagnóstico, objetivos, prestaciones previstas, planificación con plazos, indicadores de seguimiento y compromisos","Solo el diagnóstico y las prestaciones","Solo los objetivos y el plazo de intervención"], ans:1, exp:"El art. 46 establece que el PRISO recogerá diagnóstico, objetivos, prestaciones, planificación de actuaciones con plazos, indicadores de seguimiento y acuerdos/compromisos entre la persona y los equipos." },
+  { q:"¿Con qué servicio deben coordinarse especialmente los SS comunitarios según la función 12.ª del art. 28?", opts:["Con los servicios de empleo","Con los servicios sanitarios de atención primaria y especializada, con especial atención a salud mental","Con los servicios educativos","Con los servicios de vivienda"], ans:1, exp:"La función 12.ª del art. 28 establece la coordinación con servicios sanitarios de atención primaria y especializada, con especial atención al área de salud mental." },
+  { q:"¿Qué establece el art. 34 sobre los protocolos de coordinación de los SS especializados?", opts:["Solo coordinación interna entre equipos especializados","Protocolos con SS comunitarios y con otros sistemas: salud, educación, vivienda, justicia, empleo y fuerzas de seguridad","Solo coordinación con el sistema sanitario","Protocolos únicamente con los SS comunitarios de la zona"], ans:1, exp:"El art. 34 establece protocolos de coordinación entre los equipos especializados y los SS comunitarios, y también con profesionales de salud, educación, vivienda, justicia, empleo y fuerzas y cuerpos de seguridad." },
+  { q:"¿Qué sucede si un usuario es derivado a SS especializados? ¿Qué obligación tiene el profesional del nivel especializado?", opts:["Asumir totalmente el caso sin contacto con el nivel anterior","Coordinarse con el profesional responsable de SS comunitarios a efectos de información, intervención y seguimiento","Cerrar el expediente en el nivel comunitario","Devolver el caso al nivel comunitario en 6 meses"], ans:1, exp:"Cuando una persona es derivada a SS especializados, el profesional del nivel especializado debe coordinarse con el profesional de SS comunitarios a efectos de información, intervención y seguimiento." },
+  { q:"¿Qué tipo de entidades pueden contratar prestaciones de SS especializados según el art. 32 Ley 9/2016?", opts:["Solo las administraciones públicas entre sí","Las AAPP entre sí, o con la iniciativa privada titular de dichos servicios","Solo entidades del tercer sector sin ánimo de lucro","Solo empresas con concierto social aprobado por el Estado"], ans:1, exp:"El art. 32 establece que las AAPP podrán contratar, concertar o convenir con otras AAPP o con la iniciativa privada titular de los servicios, siguiendo la normativa establecida." },
+  { q:"¿Quién tiene la competencia del seguimiento y evaluación de los SS especializados en todo caso?", opts:["Los SS comunitarios","La Consejería competente","El propio centro prestador","El IMSERSO"], ans:1, exp:"El art. 32 LSS establece que, en todo caso, el seguimiento y evaluación será competencia de la Consejería competente." },
+  { q:"¿Qué función tiene el apartado b) del art. 33 de la Ley 9/2016 (funciones SS especializados)?", opts:["Valoración y diagnóstico especializado","Gestión de servicios y centros de atención especializada","Asesoramiento a SS comunitarios","Coordinación con SS comunitarios"], ans:1, exp:"El apartado b) del art. 33 recoge la función de gestión de servicios y centros de atención especializada en los distintos ámbitos de intervención." },
+  { q:"¿Qué función tiene el apartado c) del art. 33 de la Ley 9/2016?", opts:["Gestión de centros especializados","Evaluación de resultados","Provisión de servicios, colaboración y asesoramiento técnico a los SS comunitarios","Coordinación con los equipos de otros sistemas de protección social"], ans:2, exp:"El apartado c) del art. 33 establece la provisión de servicios, colaboración y asesoramiento técnico a los SS comunitarios en las materias de su competencia." },
+  { q:"¿Qué tres niveles conforman la estructura funcional del bienestar social como objeto de estudio?", opts:["Individual, grupal y comunitario","Institucional, praxeológico y semántico","Preventivo, curativo y rehabilitador","Normativo, ejecutivo y evaluativo"], ans:1, exp:"La estructura funcional del bienestar social se compone del nivel institucional (soporte normativo), praxeológico (prácticas directas e indirectas) y semántico (generalizaciones y conceptos)." },
+  { q:"¿A qué hace referencia el nivel semántico de la estructura funcional del bienestar social?", opts:["A la normativa que regula las políticas sociales","A las prácticas directas e indirectas de bienestar","A las generalizaciones y conceptos relacionados con el bienestar social","A los recursos institucionales disponibles"], ans:2, exp:"El nivel semántico hace referencia a las generalizaciones y conceptos en torno al bienestar social." },
+  { q:"¿Qué diferencia a la PNC de la pensión contributiva de la Seguridad Social?", opts:["La PNC no requiere residencia en España","La PNC no requiere haber cotizado y está destinada a quienes carecen de ingresos suficientes","La PNC la gestiona el ayuntamiento directamente","La PNC tiene mayor cuantía que la contributiva"], ans:1, exp:"La PNC es una prestación no contributiva que no exige cotización previa; se dirige a quienes carecen de ingresos suficientes y cumplen requisitos de residencia y, en el caso de invalidez, de discapacidad." },
+  { q:"¿Qué principios guían la Administración Local según la Ley 7/1985 de Bases de Régimen Local?", opts:["Centralización y jerarquía","Garantía de autonomía, proximidad y descentralización","Solo la subsidiariedad","Eficiencia y control presupuestario"], ans:1, exp:"La Administración Local se rige por los principios de garantía de autonomía, proximidad y descentralización." },
+  { q:"¿Cuál es la diferencia entre la interdisciplinariedad y la multidisciplinariedad en los SS?", opts:["Son sinónimos","La interdisciplinariedad implica colaboración e integración entre disciplinas; la multidisciplinariedad es solo la suma de ellas","La multidisciplinariedad es más intensa que la interdisciplinariedad","Solo la multidisciplinariedad está reconocida en la Ley 9/2016"], ans:1, exp:"La interdisciplinariedad implica una verdadera integración y colaboración entre disciplinas con enfoques compartidos, mientras que la multidisciplinariedad es la actuación paralela de varias disciplinas sin integración." },
+  { q:"Según el art. 51 de la Ley 9/2016, ¿qué competencia tienen las entidades locales en relación a la participación ciudadana?", opts:["Solo promover el asociacionismo","Fomentar la participación ciudadana en la prevención y resolución de los problemas sociales detectados en su territorio","Solo ejecutar programas de voluntariado","Solo coordinar con ONG locales"], ans:1, exp:"El art. 51 apartado f) atribuye a las entidades locales la competencia de fomentar la participación ciudadana en la prevención y resolución de los problemas sociales detectados en su territorio." },
+  { q:"¿Cuál es la función de la 10.ª del art. 28 de la Ley 9/2016 (SS comunitarios)?", opts:["Elaboración del PRISO","Seguimiento y evaluación del PRISO","La sensibilización y fomento de la participación activa de la comunidad en la búsqueda de respuestas a las situaciones de necesidad social","La coordinación con servicios sanitarios"], ans:2, exp:"La función 10.ª del art. 28 es la sensibilización y fomento de la participación activa de la comunidad en la búsqueda de respuestas y en la mejora de las condiciones de vida y convivencia social." },
+  { q:"Según el art. 51 de la Ley 9/2016, ¿qué deben elaborar las entidades locales en materia de SS?", opts:["El Catálogo de Prestaciones autonómico","El Mapa de Servicios Sociales de Andalucía","Planes de actuación local en materia de SS, de acuerdo con la planificación estratégica de la Consejería","El Plan de Investigación e Innovación en SS de Andalucía"], ans:2, exp:"El art. 51 apartado g) establece que las entidades locales deben elaborar planes de actuación local en materia de SS, de acuerdo con la planificación estratégica de la Consejería competente." },
+];
+
+// ── RENDER QUESTIONS ──
+function renderQuestions(data, containerId, prefix) {
+  const container = document.getElementById(containerId);
+  data.forEach((item, i) => {
+    const globalNum = prefix + i + 1;
+    const div = document.createElement('div');
+    div.className = 'question-block';
+    div.dataset.correct = item.ans;
+    div.dataset.exp = item.exp;
+    let optsHTML = item.opts.map((o, j) => `
+      <div class="option" id="opt-${globalNum}-${j}">
+        <label>
+          <input type="radio" name="q${globalNum}" value="${j}">
+          <span>${o}</span>
+        </label>
+      </div>`).join('');
+    div.innerHTML = `
+      <div class="q-num">Pregunta ${globalNum}</div>
+      <div class="q-text">${item.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="q-feedback" id="fb-${globalNum}"></div>`;
+    container.appendChild(div);
+  });
+}
+
+renderQuestions(EASY, 'easy-questions', 0);
+renderQuestions(MEDIUM, 'medium-questions', EASY.length);
+renderQuestions(HARD, 'hard-questions', EASY.length + MEDIUM.length);
+
+// ── CORRECT TEST ──
+function correctTest() {
+  const allBlocks = document.querySelectorAll('.question-block');
+  let total = 0, correct = 0;
+  let easyC=0, medC=0, hardC=0;
+
+  allBlocks.forEach((block, idx) => {
+    const correctAns = parseInt(block.dataset.correct);
+    const exp = block.dataset.exp;
+    const selected = block.querySelector('input[type="radio"]:checked');
+    const opts = block.querySelectorAll('.option');
+    const fb = block.querySelector('.q-feedback');
+
+    total++;
+    opts.forEach(o => {
+      o.classList.remove('correct','wrong','missed');
+    });
+
+    if (selected) {
+      const userAns = parseInt(selected.value);
+      if (userAns === correctAns) {
+        opts[userAns].classList.add('correct');
+        fb.className = 'q-feedback show ok';
+        fb.textContent = '✓ Correcto. ' + exp;
+        correct++;
+        if (idx < EASY.length) easyC++;
+        else if (idx < EASY.length + MEDIUM.length) medC++;
+        else hardC++;
+      } else {
+        opts[userAns].classList.add('wrong');
+        opts[correctAns].classList.add('missed');
+        fb.className = 'q-feedback show fail';
+        fb.textContent = '✗ Incorrecto. ' + exp;
+      }
+    } else {
+      opts[correctAns].classList.add('missed');
+      fb.className = 'q-feedback show fail';
+      fb.textContent = '⚠ Sin respuesta. ' + exp;
+    }
+  });
+
+  const pct = Math.round(correct / total * 100);
+  const banner = document.getElementById('results-banner');
+  banner.style.display = 'block';
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('score-detail').textContent = `${correct} correctas de ${total} preguntas`;
+  document.getElementById('section-scores').innerHTML = `
+    <div class="section-score-item"><div class="s-num">${easyC}/${EASY.length}</div><div class="s-label">Básicas</div></div>
+    <div class="section-score-item"><div class="s-num">${medC}/${MEDIUM.length}</div><div class="s-label">Medias</div></div>
+    <div class="section-score-item"><div class="s-num">${hardC}/${HARD.length}</div><div class="s-label">Difíciles</div></div>`;
+  banner.scrollIntoView({behavior:'smooth'});
+}
+
+// ── RESET ──
+function resetTest() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong','missed'));
+  document.querySelectorAll('.q-feedback').forEach(f => { f.className='q-feedback'; f.textContent=''; });
+  document.getElementById('results-banner').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

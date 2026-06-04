@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabajo Social — Sistemas de Protección Social</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf8f3;
+    --rust: #c0392b;
+    --gold: #d4a017;
+    --sage: #4a7c59;
+    --steel: #2c3e50;
+    --mist: #ecf0f1;
+    --correct: #27ae60;
+    --wrong: #e74c3c;
+    --neutral: #7f8c8d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; top: -40px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(212,160,23,0.12);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(192,57,43,0.1);
+    pointer-events: none;
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--rust);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 14px;
+  }
+  header p {
+    font-size: 16px;
+    color: rgba(250,248,243,0.65);
+    max-width: 500px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--steel);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    background: none; border: none; color: rgba(255,255,255,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 14px 22px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+  }
+  nav button:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  nav button.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* SECTIONS */
+  section { display: none; padding: 0; }
+  section.visible { display: block; }
+
+  /* SUMMARY */
+  .summary-wrap { max-width: 860px; margin: 0 auto; padding: 50px 30px 70px; }
+  .summary-wrap h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .summary-wrap .subtitle {
+    color: var(--neutral); font-size: 14px;
+    margin-bottom: 40px; border-bottom: 1px solid #ddd; padding-bottom: 20px;
+  }
+  .topic {
+    margin-bottom: 44px;
+    padding: 30px 32px;
+    background: #fff;
+    border-left: 5px solid var(--rust);
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .topic.sage { border-left-color: var(--sage); }
+  .topic.gold { border-left-color: var(--gold); }
+  .topic.steel { border-left-color: var(--steel); }
+  .topic h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 12px; color: var(--ink);
+  }
+  .topic p { margin-bottom: 10px; color: #333; }
+  .key-concepts {
+    margin-top: 16px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tag {
+    background: var(--mist);
+    color: var(--steel);
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: .3px;
+  }
+
+  /* TEST */
+  .test-wrap { max-width: 860px; margin: 0 auto; padding: 40px 30px 80px; }
+  .level-block { margin-bottom: 60px; }
+  .level-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--mist);
+  }
+  .level-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 5px 14px; border-radius: 3px;
+    color: #fff;
+  }
+  .lb-easy { background: var(--sage); }
+  .lb-medium { background: var(--gold); color: var(--ink); }
+  .lb-hard { background: var(--rust); }
+  .level-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+  }
+  .level-header .count { color: var(--neutral); font-size: 13px; margin-left: auto; }
+
+  .question {
+    margin-bottom: 28px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: box-shadow .2s;
+  }
+  .question:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .question .q-num {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--neutral); margin-bottom: 8px;
+  }
+  .question .q-text { font-weight: 500; font-size: 15px; margin-bottom: 16px; color: var(--ink); }
+  .options { display: flex; flex-direction: column; gap: 9px; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .15s;
+    position: relative;
+  }
+  .option:hover { border-color: var(--steel); background: #f7f7f7; }
+  .option input[type=radio] { margin-top: 2px; accent-color: var(--steel); flex-shrink: 0; }
+  .option label { cursor: pointer; font-size: 14px; line-height: 1.5; }
+  .option.correct { border-color: var(--correct); background: rgba(39,174,96,0.07); }
+  .option.wrong { border-color: var(--wrong); background: rgba(231,76,60,0.07); }
+  .option.correct label { color: var(--correct); font-weight: 600; }
+  .option.wrong label { color: var(--wrong); }
+  .explanation {
+    display: none; margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(44,62,80,0.05);
+    border-left: 3px solid var(--steel);
+    border-radius: 0 6px 6px 0;
+    font-size: 13px; color: var(--steel);
+  }
+  .explanation.show { display: block; }
+
+  /* SUBMIT */
+  .submit-area {
+    position: sticky; bottom: 0;
+    background: rgba(250,248,243,0.95);
+    backdrop-filter: blur(10px);
+    padding: 16px 30px;
+    border-top: 1px solid #ddd;
+    display: flex; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-correct {
+    background: var(--ink); color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 12px 28px; border: none;
+    border-radius: 4px; cursor: pointer;
+    letter-spacing: .5px;
+    transition: transform .1s, background .2s;
+  }
+  .btn-correct:hover { background: var(--rust); transform: translateY(-1px); }
+  .btn-reset {
+    background: none; color: var(--neutral);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 10px 18px; border: 1px solid #ccc;
+    border-radius: 4px; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-reset:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* RESULTS */
+  .results-box {
+    display: none;
+    background: var(--ink); color: var(--cream);
+    border-radius: 10px; padding: 30px 32px;
+    margin-bottom: 30px;
+    position: relative; overflow: hidden;
+  }
+  .results-box.show { display: block; }
+  .results-box::before {
+    content: ''; position: absolute;
+    top: -50px; right: -50px; width: 200px; height: 200px;
+    border-radius: 50%; background: rgba(212,160,23,0.1);
+  }
+  .results-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; margin-bottom: 6px;
+  }
+  .results-box .score-big {
+    font-size: 3.5rem; font-weight: 700; color: var(--gold);
+    line-height: 1; margin: 16px 0 8px;
+  }
+  .results-box .score-detail {
+    color: rgba(250,248,243,0.65); font-size: 14px; margin-bottom: 16px;
+  }
+  .level-scores { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; }
+  .ls {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px; padding: 14px 20px; flex: 1; min-width: 120px;
+  }
+  .ls .ls-name { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(250,248,243,0.5); }
+  .ls .ls-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .ls.easy .ls-val { color: #6fcf97; }
+  .ls.med .ls-val { color: var(--gold); }
+  .ls.hard .ls-val { color: #eb5757; }
+
+  .progress-bar {
+    height: 6px; background: rgba(255,255,255,0.15);
+    border-radius: 3px; margin: 20px 0 8px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px; background: var(--gold);
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+    width: 0;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 20px 36px; }
+    .summary-wrap, .test-wrap { padding: 30px 16px 60px; }
+    .topic, .question { padding: 18px; }
+    .level-scores { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">2.º Grado · Trabajo Social</div>
+  <h1>Sistemas de Protección Social</h1>
+  <p>Resumen completo + 110 preguntas tipo test — organizadas por nivel de dificultad</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('resumen', this)">📚 Resumen</button>
+  <button onclick="showSection('test', this)">✏️ Test completo</button>
+</nav>
+
+<!-- ===================== RESUMEN ===================== -->
+<section id="resumen" class="visible">
+<div class="summary-wrap">
+  <h2>Resumen de los contenidos</h2>
+  <p class="subtitle">7 bloques temáticos · Asignatura Trabajo y Sistemas de Protección Social</p>
+
+  <div class="topic">
+    <h3>1. El Estado del Bienestar y sus pilares</h3>
+    <p>El Estado del Bienestar es el conjunto de instituciones públicas que garantizan protección social frente a riesgos como la enfermedad, la vejez, el desempleo o la dependencia. Históricamente, sus pilares clásicos son la <strong>sanidad, la educación y las pensiones</strong>. Más recientemente, la atención a la dependencia se propone como un <strong>cuarto pilar</strong>.</p>
+    <p>La evolución del bienestar implica pasar de una lógica asistencial-benéfica (ayuda discrecional) a una lógica de derechos subjetivos garantizados por el Estado. El modelo europeo combina principios de universalidad, solidaridad y sostenibilidad financiera.</p>
+    <div class="key-concepts">
+      <span class="tag">Keynesianismo</span><span class="tag">Pacto de Toledo</span><span class="tag">Cuarto pilar</span><span class="tag">Derecho subjetivo</span><span class="tag">Universalidad</span>
+    </div>
+  </div>
+
+  <div class="topic sage">
+    <h3>2. Sistema de Pensiones en España y la UE</h3>
+    <p>España tiene uno de los índices de reemplazo más altos de Europa. El sistema se organiza en un esquema general y varios especiales (autónomos, trabajadores del mar, mineros, funcionarios). El <strong>Pacto de Toledo (1995)</strong> establece la gobernanza por consenso político.</p>
+    <p>Existen pensiones <strong>contributivas</strong> (vejez, invalidez, supervivencia) y <strong>no contributivas</strong> (para quienes no cotizan y están en situación de necesidad). El Estado puede complementar pensiones mínimas. El gasto en pensiones supone el 12,1% del PIB (2016), con 8,1% destinado a vejez.</p>
+    <p>Retos: sostenibilidad ante el envejecimiento demográfico, brecha de género en las pensiones, retraso de la edad efectiva de jubilación y equilibrio entre adecuación y sostenibilidad.</p>
+    <div class="key-concepts">
+      <span class="tag">Pacto de Toledo</span><span class="tag">Tasa de reemplazo</span><span class="tag">Pensión contributiva</span><span class="tag">Pensión no contributiva</span><span class="tag">Brecha de género</span><span class="tag">INSS</span>
+    </div>
+  </div>
+
+  <div class="topic gold">
+    <h3>3. Welfare, Workfare y Estado Habilitante (Enabling)</h3>
+    <p>La transformación del Estado del Bienestar clásico (keynesiano) hacia un modelo más activo se describe con los conceptos de <strong>workfare</strong> y <strong>enabling state</strong>. Según Jessop, el Estado pasa de ser keynesiano a "Schumpeteriano".</p>
+    <p><strong>Workfare</strong>: enfatiza la condicionalidad, la obligatoriedad de participar en el mercado laboral como requisito para recibir prestaciones; foco en la responsabilidad individual. <strong>Estado habilitante</strong>: subraya los aspectos positivos de la activación: servicios para mejorar la empleabilidad y la equidad social.</p>
+    <p>Las <strong>Políticas de Empleo de Activación</strong> combinan: (1) aplicación de condicionalidad y obligaciones crecientes; (2) expansión de servicios de empleabilidad. El análisis comparado (Dinamarca, Alemania, Reino Unido) muestra tres tipos de Estados de bienestar según Esping-Andersen: socialdemócrata, conservador y liberal.</p>
+    <div class="key-concepts">
+      <span class="tag">Workfare</span><span class="tag">Enabling state</span><span class="tag">Activación</span><span class="tag">Condicionalidad</span><span class="tag">Esping-Andersen</span><span class="tag">Jessop</span>
+    </div>
+  </div>
+
+  <div class="topic steel">
+    <h3>4. El Empleo en la Era Digital</h3>
+    <p>El mercado de trabajo actual forma parte de una economía globalizada. Las empresas buscan reducir costos, lo que genera deslocalizaciones. La <strong>digitalización</strong> está transformando el empleo: mientras Rifkin (1995) predijo el "fin del trabajo", Schumpeter propuso la "<strong>destrucción creativa</strong>": el trabajo no se destruye, se transforma.</p>
+    <p>Frey y Osborne ("El futuro del empleo", 2017) estimaron que muchos puestos están en riesgo de automatización, especialmente los de baja cualificación. El contrato social y el salario, que organizaron la sociedad industrial del siglo XX, están siendo cuestionados.</p>
+    <p>Retos para el Trabajo Social: exclusión laboral, nuevas formas de precariedad, economía de plataformas, necesidad de repensar la protección social ante empleos no tradicionales.</p>
+    <div class="key-concepts">
+      <span class="tag">Destrucción creativa</span><span class="tag">Rifkin</span><span class="tag">Schumpeter</span><span class="tag">Frey y Osborne</span><span class="tag">Digitalización</span><span class="tag">Precariedad</span>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3>5. La Dependencia como Problema Social</h3>
+    <p>La dependencia no es solo una condición individual: es una <strong>realidad socialmente construida</strong>. El modelo médico-asistencial es insuficiente; el <strong>modelo social y de derechos</strong> destaca la accesibilidad, participación y vida independiente.</p>
+    <p>Factores que convirtieron la dependencia en problema público: envejecimiento de la población, enfermedades crónicas, reducción del tamaño de hogares, incorporación de la mujer al mercado laboral y expansión de los derechos sociales.</p>
+    <p>La <strong>LAPAD</strong> (Ley de Promoción de la Autonomía Personal) creó el <strong>SAAD</strong> (Sistema para la Autonomía y Atención a la Dependencia), reconociendo la dependencia como derecho subjetivo. El SAAD combina servicios (teleasistencia, ayuda a domicilio, centros de día/noche, residencias) y prestaciones económicas (vinculada al servicio, cuidados en entorno familiar, asistencia personal).</p>
+    <p>Problemas del sistema: listas de espera, financiación insuficiente, desigualdad territorial, feminización del cuidado, débil coordinación sociosanitaria. La COVID-19 evidenció la vulnerabilidad del modelo residencial.</p>
+    <div class="key-concepts">
+      <span class="tag">LAPAD</span><span class="tag">SAAD</span><span class="tag">PIA</span><span class="tag">Teleasistencia</span><span class="tag">Grados de dependencia</span><span class="tag">Cuidados no profesionales</span><span class="tag">COVID-19</span>
+    </div>
+  </div>
+
+  <div class="topic sage">
+    <h3>6. Trabajo Social en los Sistemas de Protección (Salud, Educación, Vivienda, Pensiones)</h3>
+    <p><strong>Salud:</strong> La salud pública es pilar del bienestar. El Trabajo Social sanitario es herramienta de equidad e intervención integral. La enfermedad tiene dimensiones sociales, familiares y económicas. La UE coordina (no sustituye) los sistemas nacionales.</p>
+    <p><strong>Educación:</strong> La educación es derecho social y mecanismo de justicia social. Pasó de control religioso-elitista a derecho universal público. El TS interviene en detección temprana de vulnerabilidad, inclusión, prevención del fracaso escolar. Retos en España: desigualdad socioeconómica, brecha digital, abandono escolar.</p>
+    <p><strong>Vivienda:</strong> La vivienda es derecho humano fundamental (Constitución Española art. 47, Ley 12/2023). Cumple funciones sociales, relacionales e identitarias. El TS interviene en exclusión residencial, sin hogar, acceso a VPO. Europa Norte tiene alquiler social fuerte; el sur es más familiarista.</p>
+    <p><strong>Pensiones y Seguridad Social:</strong> La Seguridad Social tiene origen bismarckiano (1883-1889). La OIT (1919) y la Declaración de Filadelfia (1944) consolidaron los derechos. La Constitución española (art. 41) garantiza el sistema público. El TS actúa como puerta de acceso a prestaciones y apoya a personas en situación de vulnerabilidad.</p>
+    <div class="key-concepts">
+      <span class="tag">Bismarck</span><span class="tag">OIT 1919</span><span class="tag">Art. 41 CE</span><span class="tag">Art. 47 CE</span><span class="tag">VPO</span><span class="tag">TS sanitario</span><span class="tag">Exclusión residencial</span>
+    </div>
+  </div>
+
+  <div class="topic gold">
+    <h3>7. Servicios Sociales: Sistema, Catálogo y Gobernanza</h3>
+    <p>Los Servicios Sociales son el quinto pilar del bienestar junto a sanidad, educación, pensiones y dependencia. Sus <strong>valores estructurales</strong> incluyen universalidad, equidad, proximidad, participación, prevención, interdisciplinariedad, perspectiva de género y accesibilidad universal.</p>
+    <p>El modelo evoluciona de asistencial a <strong>preventivo y capacitador</strong>, centrado en la persona como sujeto activo de derechos (no usuario pasivo). La gobernanza es colaborativa: Administración autonómica, entidades locales, profesionales, personas usuarias y tercer sector.</p>
+    <p>El <strong>Catálogo de Prestaciones (Andalucía 2025)</strong> organiza las prestaciones en 6 áreas: (1) Acceso a recursos, (2) Inclusión social, (3) Convivencia familiar, (4) Autonomía personal, (5) Protección e integridad, (6) Participación comunitaria. Debate central: exceso de prestaciones económicas puede reforzar el modelo familiarista frente a servicios profesionales.</p>
+    <p>Tendencias demográficas: envejecimiento acelerado, hogares unipersonales, feminización del envejecimiento. En 2040 se prevé fuerte desequilibrio entre población activa y dependiente.</p>
+    <div class="key-concepts">
+      <span class="tag">Atención centrada en la persona</span><span class="tag">Prevención</span><span class="tag">Empoderamiento</span><span class="tag">Catálogo prestaciones</span><span class="tag">Coordinación sociosanitaria</span><span class="tag">Historia Social Única</span>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ===================== TEST ===================== -->
+<section id="test">
+<div class="test-wrap">
+
+  <div class="results-box" id="resultsBox">
+    <h2>Resultado del test</h2>
+    <div class="score-big" id="scoreBig">—</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="level-scores">
+      <div class="ls easy"><div class="ls-name">Básico</div><div class="ls-val" id="scoreEasy">—</div></div>
+      <div class="ls med"><div class="ls-name">Intermedio</div><div class="ls-val" id="scoreMed">—</div></div>
+      <div class="ls hard"><div class="ls-name">Avanzado</div><div class="ls-val" id="scoreHard">—</div></div>
+    </div>
+  </div>
+
+  <!-- ====== NIVEL BÁSICO ====== -->
+  <div class="level-block" id="block-easy">
+    <div class="level-header">
+      <span class="level-badge lb-easy">Nivel básico</span>
+      <h3>Conceptos fundamentales</h3>
+      <span class="count">Preguntas 1–40</span>
+    </div>
+    <div id="questions-easy"></div>
+  </div>
+
+  <!-- ====== NIVEL INTERMEDIO ====== -->
+  <div class="level-block" id="block-medium">
+    <div class="level-header">
+      <span class="level-badge lb-medium">Nivel intermedio</span>
+      <h3>Aplicación y análisis</h3>
+      <span class="count">Preguntas 41–80</span>
+    </div>
+    <div id="questions-medium"></div>
+  </div>
+
+  <!-- ====== NIVEL AVANZADO ====== -->
+  <div class="level-block" id="block-hard">
+    <div class="level-header">
+      <span class="level-badge lb-hard">Nivel avanzado</span>
+      <h3>Reflexión crítica y casos complejos</h3>
+      <span class="count">Preguntas 81–110</span>
+    </div>
+    <div id="questions-hard"></div>
+  </div>
+
+</div>
+
+<div class="submit-area">
+  <button class="btn-correct" onclick="checkAll()">Corregir test completo</button>
+  <button class="btn-reset" onclick="resetAll()">Reiniciar</button>
+  <span id="ansCount" style="font-size:13px;color:var(--neutral)">0 de 110 respondidas</span>
+</div>
+</section>
+
+<script>
+// ==========================================
+//  DATA: preguntas
+// ==========================================
+const questions = {
+  easy: [
+    {q:"¿Cuáles son los tres pilares clásicos del Estado del Bienestar?", opts:["Sanidad, educación y pensiones","Trabajo, vivienda y educación","Pensiones, ejército y policía","Educación, justicia y sanidad"], ans:0, exp:"Los tres pilares clásicos son sanidad, educación y pensiones. La dependencia se propone como cuarto pilar."},
+    {q:"¿Qué ley creó el Sistema para la Autonomía y Atención a la Dependencia (SAAD) en España?", opts:["Ley Orgánica 3/2007","Ley 12/2023 de vivienda","Ley de Promoción de la Autonomía Personal y Atención a la Dependencia (LAPAD)","Ley General de Sanidad"], ans:2, exp:"La LAPAD reconoció la dependencia como derecho subjetivo y creó el SAAD."},
+    {q:"¿En qué año se estableció el Pacto de Toledo para la gobernanza de las pensiones en España?", opts:["1978","1995","2003","2011"], ans:1, exp:"El Pacto de Toledo fue un acuerdo de gobernanza por consenso político establecido en 1995."},
+    {q:"¿Qué porcentaje del PIB representaba el gasto español en pensiones según el documento de referencia (2016)?", opts:["8,1%","10,5%","12,1%","15,3%"], ans:2, exp:"El gasto en pensiones representaba el 12,1% del PIB, del cual 8,1% correspondía a pensiones de vejez."},
+    {q:"¿Cuál es la función principal del Programa Individual de Atención (PIA)?", opts:["Determinar la cotización de la persona","Concretar los recursos adecuados para cada persona dependiente","Calcular la cuantía de la pensión de jubilación","Registrar los datos históricos del trabajador social"], ans:1, exp:"El PIA permite una atención personalizada, concretando los servicios o prestaciones económicas para cada persona."},
+    {q:"¿Qué artículo de la Constitución Española garantiza el derecho a la vivienda?", opts:["Art. 27","Art. 41","Art. 47","Art. 50"], ans:2, exp:"El artículo 47 de la Constitución española reconoce el derecho de todos los españoles a disfrutar de una vivienda digna."},
+    {q:"¿Qué artículo de la Constitución Española establece el sistema público de Seguridad Social?", opts:["Art. 41","Art. 47","Art. 14","Art. 27"], ans:0, exp:"El artículo 41 de la CE obliga a los poderes públicos a mantener un régimen público de Seguridad Social."},
+    {q:"¿En qué año se fundó la Organización Internacional del Trabajo (OIT)?", opts:["1919","1945","1944","1952"], ans:0, exp:"La OIT fue creada en 1919, tras la Primera Guerra Mundial, con estructura tripartita (gobierno, empleadores, sindicatos)."},
+    {q:"¿Cuál de los siguientes NO es un valor estructural de los Servicios Sociales?", opts:["Universalidad","Rentabilidad económica","Equidad","Perspectiva de género"], ans:1, exp:"La rentabilidad económica no es un valor del sistema. Los valores son universalidad, equidad, proximidad, prevención, interdisciplinariedad, perspectiva de género, etc."},
+    {q:"¿Quién fue el pionero en implantar seguros sociales obligatorios en Europa en el siglo XIX?", opts:["William Beveridge","John Maynard Keynes","Otto von Bismarck","Franklin D. Roosevelt"], ans:2, exp:"Bismarck implantó entre 1883 y 1889 seguros sociales obligatorios en Alemania, antecedente directo de los sistemas modernos."},
+    {q:"¿Qué concepto de Schumpeter indica que el trabajo no se destruye sino que se transforma?", opts:["Fin del trabajo","Destrucción creativa","Desindustrialización","Precarización"], ans:1, exp:"Schumpeter popularizó el principio de la destrucción creativa: el trabajo se transforma, no desaparece."},
+    {q:"¿A qué se refiere la 'tasa de reemplazo' en el sistema de pensiones?", opts:["Porcentaje de trabajadores que sustituyen a jubilados","Proporción de la pensión respecto al último salario","Número de años cotizados","Tipo de interés aplicado a las pensiones"], ans:1, exp:"La tasa de reemplazo indica qué porcentaje del último salario representa la pensión recibida."},
+    {q:"¿Cuál es la principal crítica al modelo médico-asistencial de la dependencia?", opts:["No incluye profesionales sanitarios","Localiza el problema exclusivamente en el individuo","No contempla la atención residencial","Es demasiado caro para el Estado"], ans:1, exp:"El modelo médico-asistencial es insuficiente porque tiende a localizar el problema en el individuo, ignorando el entorno y las barreras sociales."},
+    {q:"¿Cuántos millones de pensiones contributivas tenía España en 2016?", opts:["6,2 millones","9,46 millones","11 millones","7,8 millones"], ans:1, exp:"En 2016 había 9,46 millones de pensiones contributivas, de las cuales el 61,1% eran de jubilación."},
+    {q:"Según el documento, ¿qué porcentaje de las personas prefieren recibir cuidados en su domicilio?", opts:["Más del 85%","Alrededor del 60%","Menos del 50%","El 75%"], ans:0, exp:"Más del 85% de las personas prefieren el modelo de cuidado en el domicilio frente a la institucionalización."},
+    {q:"¿Qué eje filosófico organizó la sociedad industrial según Castel (1997)?", opts:["La religión y la moral","La división del trabajo, el empleo y el salario","El Estado y el mercado","La familia y la comunidad"], ans:1, exp:"Castel planteó que el orden social en la Sociedad Industrial se construyó sobre la base de la división del trabajo, el empleo y el salario."},
+    {q:"¿Cuál de estos es un servicio del SAAD, no una prestación económica?", opts:["Prestación vinculada al servicio","Prestación por cuidados en entorno familiar","Teleasistencia","Asistencia personal económica"], ans:2, exp:"La teleasistencia es un servicio del catálogo del SAAD. Las prestaciones económicas son: vinculada al servicio, cuidados familiares y asistencia personal."},
+    {q:"¿A qué se refiere la 'feminización del cuidado'?", opts:["Las mujeres reciben más pensiones","Las mujeres son las principales cuidadoras familiares de personas dependientes","Las políticas de cuidado están diseñadas por mujeres","Los centros de día están orientados a mujeres"], ans:1, exp:"La feminización del cuidado se refiere al hecho de que son las mujeres (hijas, esposas, madres) quienes asumen mayoritariamente el cuidado familiar de personas dependientes."},
+    {q:"¿Cuáles son los tres tipos de Estados de bienestar según Esping-Andersen?", opts:["Keynesiano, bismarckiano y beveridgiano","Socialdemócrata, conservador-corporativista y liberal","Familiarista, universalista y residual","Central, federal y unitario"], ans:1, exp:"Esping-Andersen identificó tres mundos del Estado del bienestar: socialdemócrata (países nórdicos), conservador-corporativista (Alemania) y liberal (Reino Unido)."},
+    {q:"¿Qué instrumento permite registrar toda la trayectoria del usuario en los Servicios Sociales?", opts:["PIA","Historia Social Única Electrónica","Catálogo de prestaciones","Mapa de Servicios Sociales"], ans:1, exp:"La Historia Social Única Electrónica permite un sistema integrado, trazable y evaluable de la intervención con cada persona."},
+    {q:"¿Qué función cumple la 'puerta de entrada' al SAAD?", opts:["La Administración General del Estado","Las Comunidades Autónomas directamente","Los Servicios Sociales","Los hospitales"], ans:2, exp:"Los Servicios Sociales actúan como puerta de entrada al SAAD: orientan, participan en la valoración y elaboran el PIA."},
+    {q:"¿Cuál es la premisa de la Declaración de Filadelfia de 1944?", opts:["Creación de la ONU","Todas las personas tienen derecho a una vida digna en libertad y bienestar","Acuerdo de paz tras la Segunda Guerra Mundial","Establecimiento de la OIT"], ans:1, exp:"La Declaración de Filadelfia (1944) proclamó que todas las personas tienen derecho a desarrollar una vida digna en condiciones de libertad y bienestar."},
+    {q:"¿Qué modelo de gobernanza adoptan los Servicios Sociales actuales?", opts:["Jerárquico y centralizado","Colaborativo y participativo","Exclusivamente público-estatal","Privatizado y competitivo"], ans:1, exp:"El modelo de gobernanza de los Servicios Sociales abandona la jerarquía y se orienta a la participación, cooperación, transparencia y rendición de cuentas."},
+    {q:"¿Cuál es el 'cuarto pilar' que se propone añadir al Estado del Bienestar?", opts:["El empleo","La vivienda","La atención a la dependencia","La educación infantil"], ans:2, exp:"La atención a la dependencia se plantea como el cuarto pilar del Estado del bienestar, junto a sanidad, educación y pensiones."},
+    {q:"¿Qué tipo de pensión cubre la vejez sin requisito de cotización previa?", opts:["Pensión contributiva","Pensión de supervivencia","Pensión no contributiva","Pensión complementaria"], ans:2, exp:"Las pensiones no contributivas cubren vejez e invalidez de personas que no tienen derecho a las contributivas y se encuentran en situación de necesidad."},
+    {q:"¿En qué consiste el 'copago' en el sistema de dependencia?", opts:["Pago del servicio por parte de empresas privadas","Participación económica del usuario según su capacidad económica","Financiación entre Estado y CCAA","Aportación del tercer sector"], ans:1, exp:"El copago es la participación económica de las personas usuarias calculada según su capacidad económica, como mecanismo de sostenibilidad."},
+    {q:"¿Qué informe de Frey y Osborne (2017) analizaba el impacto de la automatización?", opts:["El fin del trabajo","El futuro del empleo","La destrucción creativa","El trabajo en la era digital"], ans:1, exp:"Frey y Osborne publicaron 'El futuro del empleo' (2017), estimando qué porcentaje de empleos estaban en riesgo de automatización."},
+    {q:"¿Cuál de estos países forma parte del modelo socialdemócrata de bienestar según Esping-Andersen?", opts:["Alemania","España","Dinamarca","Reino Unido"], ans:2, exp:"Dinamarca representa el modelo socialdemócrata (nórdico) de bienestar, con mayor universalismo y gasto social."},
+    {q:"¿Cuál fue la reforma clave del Estado de bienestar inglés tras la WWII, basada en el Informe Beveridge?", opts:["El Seguro de Desempleo de 1911","La creación del NHS y la seguridad social universal","El establecimiento del workfare","La privatización de pensiones"], ans:1, exp:"El Informe Beveridge (1942) fue la base del Estado del Bienestar británico de posguerra: NHS y cobertura universal frente a la 'pobreza, la ignorancia, la suciedad, la ociosidad y la enfermedad'."},
+    {q:"¿Qué se entiende por 'autonomía personal' en el contexto del SAAD?", opts:["Autosuficiencia económica absoluta","Capacidad de decisión sobre el propio proyecto vital con los apoyos necesarios","No necesitar ningún tipo de cuidado","Independencia respecto a la familia"], ans:1, exp:"Autonomía personal no significa autosuficiencia absoluta; una persona puede necesitar apoyos y aun así conservar capacidad de decisión sobre su vida."},
+    {q:"¿Cuál de las siguientes es una prestación económica del SAAD?", opts:["Centro de día","Ayuda a domicilio","Prestación vinculada al servicio","Teleasistencia"], ans:2, exp:"La prestación vinculada al servicio es una prestación económica. El centro de día, la ayuda a domicilio y la teleasistencia son servicios."},
+    {q:"¿Qué concepto indica el paso de una política social pasiva a una que exige participación laboral?", opts:["Estado habilitante","Workfare","Keynesianismo","Asistencialismo"], ans:1, exp:"El workfare es el modelo que exige participar en el mercado laboral como condición para recibir prestaciones sociales."},
+    {q:"¿Qué artículo de la CE garantiza la educación como derecho fundamental?", opts:["Art. 27","Art. 41","Art. 47","Art. 15"], ans:0, exp:"El artículo 27 de la Constitución Española reconoce el derecho a la educación."},
+    {q:"¿Qué función ejercía la Iglesia en la educación durante la Edad Media?", opts:["Laica y pública","Control casi absoluto y educación doctrinal","Educación técnica y científica","Educación universal e igualitaria"], ans:1, exp:"Durante la Edad Media, las instituciones religiosas ejercían control casi absoluto: educación orientada a formación doctrinal, restringida al clero y aristocracia."},
+    {q:"¿Cuál de estos autores predijo en 1995 el 'fin del trabajo'?", opts:["Schumpeter","Castel","Rifkin","Frey"], ans:2, exp:"Jeremy Rifkin, en su obra 'El fin del trabajo' (1995), predijo que en el futuro no habría trabajo para todos."},
+    {q:"¿Qué tipo de actores forman parte del modelo mixto de cuidados que está emergiendo?", opts:["Solo públicos y privados","Solo familiares e informales","Públicos, privados e informales","Solo el tercer sector"], ans:2, exp:"El modelo mixto de cuidados combina actores públicos, privados e informales, alejándose del modelo exclusivamente familiar."},
+    {q:"¿Cuál es la principal función de la teleasistencia como servicio del SAAD?", opts:["Hospitalización a domicilio","Apoyo a la permanencia en el domicilio y prevención de riesgos","Gestión de pensiones","Control del copago"], ans:1, exp:"La teleasistencia permite la permanencia en el domicilio, apoya a cuidadores y previene riesgos, siendo un recurso básico de los Servicios Sociales."},
+    {q:"¿Qué significa que el derecho a la dependencia es 'formalmente universal pero materialmente desigual'?", opts:["Hay diferentes leyes en cada país europeo","El reconocimiento legal existe pero su aplicación varía según la CCAA","Solo acceden personas con recursos económicos","Las mujeres tienen más dificultades de acceso"], ans:1, exp:"El derecho está reconocido a nivel estatal, pero su aplicación concreta (tiempos, prestaciones, calidad) varía enormemente según la Comunidad Autónoma."},
+    {q:"¿Cuándo incorporó España a los nuevos funcionarios estatales al esquema general de la Seguridad Social?", opts:["Desde siempre","Desde enero de 2011","Desde 2003","Desde 1995"], ans:1, exp:"Desde enero de 2011, los nuevos funcionarios estatales deben adherirse al esquema general del sistema de Seguridad Social."},
+    {q:"¿Cuál es el porcentaje del PIB español gestionado en el segundo y tercer pilar de pensiones (2015)?", opts:["8,1%","12,1%","16,34%","5,2%"], ans:2, exp:"El ahorro gestionado en el segundo y tercer pilar de pensiones ascendía al 16,34% del PIB en 2015."},
+    {q:"¿Qué se entiende por 'intervención comunitaria' en Servicios Sociales?", opts:["Atención hospitalaria","Acción en el entorno natural de la persona, con implicación de la comunidad","Trabajo en centros especializados","Intervención solo con familias"], ans:1, exp:"La intervención comunitaria implica actuar en el entorno natural de las personas, promoviendo la participación de la propia comunidad y favoreciendo la inclusión."},
+  ],
+
+  medium: [
+    {q:"¿Cuál es la principal diferencia entre el enfoque 'workfare' y el 'enabling state' en las políticas de activación?", opts:["El workfare promueve la formación y el enabling el empleo obligatorio","El workfare enfatiza la condicionalidad y el enabling los aspectos positivos de la empleabilidad","Ambos son idénticos en la práctica","El enabling es más restrictivo que el workfare"], ans:1, exp:"El workfare destaca la condicionalidad y obligación de trabajar; el enabling state subraya los servicios y apoyos positivos para la empleabilidad."},
+    {q:"¿Qué implica el carácter 'relacional' de la dependencia según el modelo social?", opts:["Que la dependencia depende solo de la edad","Que surge de la interacción entre limitaciones personales, barreras del entorno y disponibilidad de cuidados","Que es siempre consecuencia de una enfermedad","Que solo afecta a las relaciones familiares"], ans:1, exp:"La dependencia es relacional porque emerge de la interacción entre la persona, el entorno (barreras) y la disponibilidad de apoyos, no solo de factores individuales."},
+    {q:"¿Qué crítica central se hace a la prestación económica por cuidados en el entorno familiar dentro del SAAD?", opts:["Que es muy costosa para el Estado","Que puede reforzar el modelo familiarista y retrasar el desarrollo de servicios profesionales","Que excluye a las personas más vulnerables","Que solo la pueden cobrar las mujeres"], ans:1, exp:"La prestación para cuidados familiares, aunque visibiliza el cuidado, puede reforzar la lógica familiarista y desincentiva el desarrollo de servicios profesionales."},
+    {q:"¿Cuál de las siguientes opciones refleja mejor el paso 'de asistencia a derechos' en la atención a la dependencia?", opts:["El cuidado familiar es suficiente y no necesita regulación","La persona dependiente pasa de objeto de caridad a sujeto de derechos","El Estado financia pero no interviene en la atención","Las ONGs son los principales proveedores"], ans:1, exp:"El cambio fundamental es pasar de ver a la persona dependiente como receptora de caridad a reconocerla como sujeto de derechos ciudadanos."},
+    {q:"En el modelo de Estados de bienestar de Esping-Andersen, ¿cómo se clasifica España?", opts:["Modelo socialdemócrata","Modelo liberal","Modelo conservador-corporativista/familiarista","Modelo mediterráneo o del sur de Europa"], ans:3, exp:"España se encuadra en el modelo mediterráneo o del sur de Europa, caracterizado por familiarismo fuerte y menor desarrollo de servicios públicos."},
+    {q:"¿Qué riesgo ético plantea el uso de tecnologías de apoyo en la dependencia?", opts:["Mejorar demasiado la calidad de vida","Tecnificar la dependencia sin humanizarla y perder el contacto humano","Hacer innecesaria la intervención social","Reducir el coste del sistema"], ans:1, exp:"El riesgo central es 'tecnificar la dependencia sin humanizarla': las tecnologías pueden sustituir el contacto humano y generar deshumanización."},
+    {q:"¿Cuál fue el impacto más visible de la COVID-19 sobre el sistema de atención a la dependencia en España?", opts:["La expansión del SAAD a nuevos colectivos","La evidencia de la vulnerabilidad del modelo residencial y la falta de coordinación sociosanitaria","La mejora de la financiación pública","La reducción de listas de espera"], ans:1, exp:"La pandemia evidenció la vulnerabilidad del modelo residencial, la escasez de recursos y la débil coordinación sociosanitaria."},
+    {q:"¿Qué tipo de conflicto surge cuando la persona dependiente y su familia discrepan sobre la institucionalización?", opts:["Conflicto intrapersonal","Conflicto interpersonal o familiar","Conflicto institucional","Conflicto profesional"], ans:1, exp:"Cuando la persona dependiente y su familia discrepan sobre el ingreso en residencia, se produce un conflicto familiar o interpersonal."},
+    {q:"¿Qué ventaja principal tiene la descentralización del SAAD en las CCAA?", opts:["Unifica los criterios de acceso en todo el territorio","Permite adaptar servicios a la realidad territorial y fortalece la proximidad","Reduce el coste del sistema","Elimina las listas de espera"], ans:1, exp:"La descentralización permite adaptar los servicios a cada territorio y concede protagonismo a los Servicios Sociales comunitarios, aunque genera riesgos de desigualdad."},
+    {q:"¿Cuál es el objetivo principal de las Políticas de Empleo de Activación?", opts:["Reducir el número de desempleados mediante subsidios","Combinar la exigencia de participación laboral con servicios para mejorar la empleabilidad","Privatizar el mercado de trabajo","Garantizar empleo para todos los ciudadanos"], ans:1, exp:"Las Políticas de Empleo de Activación combinan condicionalidad (obligación) y expansión de servicios de empleabilidad y reintegración."},
+    {q:"¿Qué transformación refleja el paso de 'usuario pasivo' a 'sujeto activo de derechos' en los SS.SS.?", opts:["Mayor control institucional sobre la persona","Participación de la persona en las decisiones sobre su propia atención","Que la persona paga por los servicios","Mayor burocracia en el acceso"], ans:1, exp:"La atención centrada en la persona implica que el usuario participa activamente en las decisiones sobre su intervención, no solo las recibe."},
+    {q:"¿En qué consiste el 'debate real' sobre las prestaciones del SAAD según el Catálogo de Andalucía 2025?", opts:["Demasiados servicios profesionales frente a pocas prestaciones económicas","El exceso de prestaciones económicas puede reforzar el modelo familiarista","Las prestaciones son demasiado caras para las familias","El catálogo no incluye servicios de salud"], ans:1, exp:"El debate real es que el peso excesivo de prestaciones económicas (vs. servicios) tiende a reforzar la lógica familiarista del cuidado."},
+    {q:"¿Cuál es la diferencia entre la 'construcción social' de la dependencia y el modelo médico?", opts:["El modelo médico reconoce el entorno; el social solo el diagnóstico","El modelo social reconoce la interacción persona-entorno; el médico localiza el problema en el individuo","No existe diferencia práctica entre ambos modelos","El modelo social es anterior al médico"], ans:1, exp:"El modelo social analiza la dependencia como resultado de la interacción entre la persona y las barreras del entorno, mientras que el médico la localiza solo en el individuo."},
+    {q:"¿Cuál es el principal problema de equidad del copago en el sistema de dependencia?", opts:["Beneficia a los más ricos","Si es excesivo puede limitar el acceso de las personas con menos recursos","Financia exclusivamente los servicios residenciales","Es igual para todos sin considerar ingresos"], ans:1, exp:"El copago puede limitar el acceso de personas con menos recursos y desincentivar el uso de servicios, lo que plantea serias preocupaciones de equidad."},
+    {q:"¿Qué factor NO fue determinante para que la dependencia emergiera como problema público?", opts:["Envejecimiento de la población","Incorporación de la mujer al mercado laboral","La expansión de los derechos sociales","La reducción de la inmigración"], ans:3, exp:"Los factores que hicieron pública la dependencia fueron: envejecimiento, enfermedades crónicas, reducción del hogar, incorporación de la mujer al trabajo y expansión de derechos. La inmigración no se menciona como factor."},
+    {q:"¿Qué elemento diferencia el modelo español de pensiones del bismarckiano original?", opts:["España no tiene pensiones contributivas","España incluye pensiones no contributivas para personas sin cotización suficiente","España no tiene tope máximo de pensión","Alemania tiene mayor tasa de reemplazo"], ans:1, exp:"El sistema español combina pensiones contributivas (modelo bismarckiano) con pensiones no contributivas para personas en situación de necesidad sin cotización suficiente."},
+    {q:"¿Cuál es la función de los Servicios Sociales como 'puerta de entrada' en el procedimiento de dependencia?", opts:["Realizar la resolución administrativa final","Orientar, valorar, elaborar el PIA y hacer seguimiento","Financiar directamente los servicios","Coordinar con la sanidad privada"], ans:1, exp:"Los Servicios Sociales orientan a las personas, participan en la valoración, elaboran el PIA y realizan el seguimiento de los casos."},
+    {q:"¿Por qué se considera que la dependencia es un 'nuevo riesgo social' comparable a la enfermedad o el desempleo?", opts:["Porque afecta solo a personas mayores","Porque exige respuesta pública, derechos, servicios, financiación y profesionales especializados","Porque es inevitable para toda la población","Porque es exclusivamente de naturaleza sanitaria"], ans:1, exp:"La dependencia se incorpora como riesgo social porque, como la enfermedad o el desempleo, exige respuesta pública sistemática y protección de derechos."},
+    {q:"¿Qué tensión ética expuso la pandemia entre los principios de protección y autonomía en las residencias?", opts:["Hubo total acuerdo entre los principios","Las restricciones de seguridad sanitaria limitaron derechos y autonomía de las personas residentes","La autonomía siempre prevaleció sobre la protección","Las restricciones solo afectaron al personal"], ans:1, exp:"La pandemia evidenció la tensión entre proteger la salud (restricciones) y respetar la autonomía y derechos de las personas en residencias, generando decisiones paternalistas."},
+    {q:"¿Cuál es la principal crítica que hace el Trabajo Social al exceso de prestaciones económicas frente a servicios?", opts:["Que son demasiado costosas","Refuerzan el modelo familiarista y el cuidado informal no profesionalizado","Generan dependencia del Estado","No llegan a los colectivos más vulnerables"], ans:1, exp:"El exceso de prestaciones económicas (sobre todo la de cuidados familiares) puede reforzar la lógica familiarista, feminizando el cuidado informal sin profesionalizarlo."},
+    {q:"¿En qué se diferencia la 'atención centrada en la persona' de los modelos tradicionales?", opts:["Pone el diagnóstico clínico en el centro","Coloca a la persona con sus necesidades, deseos y contexto vital como eje de la intervención","Es más eficiente económicamente","Reduce la participación del profesional"], ans:1, exp:"La atención centrada en la persona sitúa a la persona (con su historia, deseos y contexto) como protagonista de la intervención, no solo como destinataria."},
+    {q:"¿Qué impacto tiene la desigualdad territorial en el SAAD en la práctica?", opts:["Ninguno, dado que es un derecho universal","La CCAA donde resides puede condicionar decisivamente tu acceso real a servicios y prestaciones","Solo afecta a las prestaciones económicas","Afecta únicamente a las listas de espera en Madrid"], ans:1, exp:"La aplicación del SAAD varía enormemente por CCAA: tiempos de espera, intensidad de prestaciones, acceso a recursos y calidad difieren considerablemente."},
+    {q:"¿Qué diferencia al 'modelo familiarista' de España de los modelos nórdicos de dependencia?", opts:["España tiene mayor gasto público en dependencia","Los modelos nórdicos tienen mayor desarrollo de servicios profesionales y menor peso de la familia","En España hay más centros de día","Los modelos nórdicos son más baratos"], ans:1, exp:"El modelo familiarista (sur de Europa) descansa en la familia como principal proveedora de cuidados, mientras los modelos nórdicos tienen servicios públicos más desarrollados."},
+    {q:"¿Qué fenómeno describe la transición del 'modelo familiar' al 'modelo mixto complejo' en los cuidados?", opts:["La privatización de los servicios sociales","El incremento de actores públicos, privados e informales que coexisten en la provisión de cuidados","La desaparición del cuidado informal","El aumento de la institucionalización"], ans:1, exp:"La transición al modelo mixto complejo implica que junto a la familia tradicional coexisten actores públicos, empresas privadas y redes informales de cuidado."},
+    {q:"¿Cuál es la principal ventaja de la mediación como herramienta en el ámbito de la dependencia?", opts:["Es más barata que el sistema judicial","Permite que la persona dependiente participe en decisiones que afectan a su vida, reforzando la autonomía","Resuelve conflictos más rápidamente","Evita la intervención del Trabajo Social"], ans:1, exp:"La mediación refuerza la autonomía personal al permitir que la persona dependiente participe en las decisiones que afectan a su vida, desde un proceso voluntario y dialogado."},
+    {q:"¿Qué reforma del Estado de bienestar describe Jessop con el concepto de 'Estado Schumpeteriano de trabajo'?", opts:["Expansión de las prestaciones pasivas de desempleo","Transformación del modelo keynesiano hacia la competitividad, la activación laboral y la gobernanza multinivel","Creación de un sistema de pensiones universal","Privatización total de los servicios sociales"], ans:1, exp:"Jessop describe la transformación del welfare state keynesiano hacia un modelo que prioriza la competitividad, la activación laboral y opera en múltiples niveles de gobernanza."},
+    {q:"¿Por qué es importante el 'Convenio 102 de la OIT' (1952) para la Seguridad Social?", opts:["Reguló la jornada laboral de 8 horas","Estableció estándares mínimos de Seguridad Social internacionales","Creó el sistema de pensiones europeo","Suprimió el trabajo infantil"], ans:1, exp:"El Convenio 102 de la OIT estableció los estándares mínimos de Seguridad Social que los países deben garantizar a sus ciudadanos."},
+    {q:"¿Cuál de estas situaciones ilustra mejor un conflicto 'institucional' en dependencia?", opts:["Discusión entre hermanos sobre quién cuida a la madre","Una persona que no acepta su situación de dependencia","Retrasos administrativos, denegaciones o falta de recursos del sistema","Desacuerdo entre profesionales sobre el PIA"], ans:2, exp:"Los conflictos institucionales en dependencia son los que surgen de retrasos, denegaciones o insuficiencia de recursos por parte de la administración."},
+    {q:"¿Cuál es la diferencia entre 'prevención de la dependencia' y 'atención a la dependencia'?", opts:["Son conceptos equivalentes","La prevención actúa antes de que se consolide la situación; la atención responde una vez que ya existe","La prevención solo aplica a personas mayores","La atención incluye la prevención siempre"], ans:1, exp:"La prevención busca evitar o retrasar la aparición de la dependencia; la atención responde a situaciones ya consolidadas. El sistema actual es más reactivo que preventivo."},
+    {q:"¿Cuál de las siguientes afirmaciones sobre la brecha de género en las pensiones es CORRECTA?", opts:["Las mujeres tienen pensiones más altas por mayor esperanza de vida","Las mujeres están más expuestas al riesgo de pobreza por las brechas de ingresos de género durante la vida laboral","La brecha de género en pensiones ha desaparecido","Las mujeres reciben más pensiones no contributivas que contributivas"], ans:1, exp:"Las mujeres están más expuestas al riesgo de pobreza en la vejez porque acumulan menos cotizaciones debido a las brechas salariales y las interrupciones laborales por cuidados."},
+    {q:"¿Cuál es el rol del 'tercer sector' en la gobernanza de los Servicios Sociales?", opts:["Sustituye a la Administración Pública en la provisión de servicios","Participa como actor en la gobernanza colaborativa junto a la Administración, profesionales y personas usuarias","No tiene papel reconocido en el sistema","Solo actúa en situaciones de emergencia"], ans:1, exp:"El tercer sector (ONGs, entidades sociales) forma parte del modelo de gobernanza colaborativa de los Servicios Sociales, junto a Administraciones, profesionales y personas usuarias."},
+    {q:"¿Qué implicación tiene la 'intersectorialidad' en la intervención de los Servicios Sociales?", opts:["Que solo un sector profesional interviene","Que la intervención implica la colaboración entre distintos sectores (salud, educación, empleo, vivienda)","Que los servicios se prestan solo en el sector privado","Que hay duplicidad de prestaciones"], ans:1, exp:"La intersectorialidad implica que la intervención eficaz requiere la colaboración entre diferentes sectores del bienestar: salud, educación, empleo, vivienda, etc."},
+    {q:"¿Cuál de estas opciones NO es un principio europeo para la atención a la dependencia?", opts:["Permanencia en el entorno habitual","Prevención de la institucionalización","Centralización estatal de la gestión","Atención centrada en la persona"], ans:2, exp:"Las instituciones europeas impulsan: autonomía, atención centrada en la persona, permanencia en el entorno habitual, prevención de la institucionalización. La centralización estatal no es un principio compartido."},
+    {q:"¿Qué transformación histórica en la educación supuso la Ilustración?", opts:["El control de la Iglesia sobre la enseñanza","La educación como privilegio aristocrático","La educación como derecho laico y universal orientado al desarrollo racional","La privatización de la enseñanza"], ans:2, exp:"La Ilustración fue punto de inflexión: la educación dejó de ser privilegio y empezó a concebirse como derecho orientado al desarrollo racional y al progreso social."},
+    {q:"¿Cuál es la principal tensión que identifica el Trabajo Social en el modelo de cuidados español?", opts:["Exceso de servicios públicos frente a la demanda","Persistencia del modelo familiarista con feminización del cuidado frente a la necesidad de profesionalización","Falta de personas dependientes para justificar el sistema","Exceso de financiación pública"], ans:1, exp:"La tensión central es entre la persistencia del modelo familiarista (cuidado informal feminizado) y la necesidad de profesionalizar y publicizar los cuidados."},
+    {q:"¿Qué riesgo asociado a la digitalización identifican Frey y Osborne especialmente?", opts:["Los trabajos manuales artesanales","Los empleos de alta cualificación","Los empleos de baja cualificación y rutinarios son los más susceptibles de automatización","Los empleos del sector público"], ans:2, exp:"Frey y Osborne identificaron que los empleos de baja cualificación, repetitivos y rutinarios son los más expuestos a la automatización."},
+    {q:"¿Por qué el Trabajo Social sanitario se considera una 'herramienta de equidad'?", opts:["Porque gestiona los recursos económicos del hospital","Porque aborda las dimensiones sociales, familiares y económicas de la enfermedad, reduciendo desigualdades","Porque atiende exclusivamente a personas sin recursos","Porque realiza diagnósticos clínicos"], ans:1, exp:"El TS sanitario es herramienta de equidad porque aborda las causas y consecuencias sociales, familiares y económicas de la enfermedad, no solo sus aspectos biológicos."},
+    {q:"¿Cuál es la diferencia principal entre la coordinación sociosanitaria 'ideal' y la 'real' en España?", opts:["En la ideal no existe coordinación","En la real hay débil coordinación, duplicidades y barreras entre el sistema sanitario y los servicios sociales","En la real la coordinación es perfecta","No existen diferencias significativas"], ans:1, exp:"La coordinación sociosanitaria real en España presenta debilidades estructurales: fragmentación, duplicidades, barreras burocráticas entre sanidad y servicios sociales."},
+    {q:"¿Qué implica que la atención a la dependencia sea 'una práctica relacional'?", opts:["Que solo intervienen profesionales sanitarios","Que involucra interacciones entre personas con necesidades, familias, profesionales e instituciones","Que es exclusivamente una relación bilateral entre profesional y usuario","Que no requiere coordinación institucional"], ans:1, exp:"La dependencia como práctica relacional implica que en ella intervienen múltiples actores (persona, familia, profesionales, instituciones) con necesidades y expectativas a veces contrapuestas."},
+    {q:"¿Cuál es el principal debate en torno al modelo residencial de atención a la dependencia tras la COVID-19?", opts:["Si las residencias deben ser privadas o públicas","Si el modelo excesivamente institucionalizado es adecuado o debe evolucionar hacia más domicilio y comunidad","Si el copago debe ser más elevado","Si deben eliminarse los centros de día"], ans:1, exp:"La COVID-19 cuestionó el modelo residencial tradicional (altamente institucionalizado), planteando la necesidad de modelos más orientados al domicilio y a la comunidad."},
+    {q:"¿Qué implica el paso de una 'lógica de ayuda discrecional' a una 'lógica de derechos' en la dependencia?", opts:["Que el Estado decide discrecionalmente a quién ayuda","Que la persona dependiente tiene un derecho exigible, no una gracia otorgada por el Estado","Que las CCAA tienen plena autonomía","Que las ONGs gestionan las ayudas"], ans:1, exp:"El paso a la lógica de derechos implica que la persona puede exigir la atención como titular de un derecho subjetivo, no esperar a que el Estado decida si la ayuda o no."},
+  ],
+
+  hard: [
+    {q:"Desde una perspectiva crítica del Trabajo Social, ¿cuál es el principal reto del sistema de dependencia más allá de la gestión y los recursos?", opts:["Ampliar el número de residencias","Avanzar hacia un modelo que garantice derechos efectivos, promueva autonomía real, reduzca desigualdades y profesionalice los cuidados","Privatizar la gestión del SAAD","Centralizar el sistema en el Estado"], ans:1, exp:"El reto del TS no es solo gestionar mejor, sino avanzar hacia un modelo que garantice derechos, autonomía real, reduzca desigualdades, profesionalice el cuidado e integre tecnología sin perder humanidad."},
+    {q:"¿Cuál es la tensión más profunda que plantea la atención a la dependencia respecto al tipo de sociedad que queremos ser?", opts:["Aumentar o reducir el copago","Si delegamos el cuidado en las familias (especialmente mujeres) o lo reconocemos como responsabilidad colectiva y derecho social","Si las residencias deben ser públicas o privadas","Si el SAAD debe gestionarlo el Estado o los ayuntamientos"], ans:1, exp:"El interrogante de fondo es si la sociedad delega el cuidado en las familias y especialmente en las mujeres, o lo reconoce como responsabilidad colectiva y eje de ciudadanía social."},
+    {q:"¿Cómo se puede relacionar la 'destrucción creativa' de Schumpeter con los riesgos de exclusión social en la era digital?", opts:["No hay relación posible entre ambos conceptos","La destrucción creativa genera nuevos empleos, pero la velocidad del cambio puede excluir a quienes no logran reconvertirse o carecer de habilidades digitales","La destrucción creativa elimina definitivamente el empleo","Solo afecta a sectores industriales tradicionales"], ans:1, exp:"La destrucción creativa implica transformación constante del empleo; el riesgo de exclusión surge cuando la velocidad del cambio supera la capacidad de adaptación de colectivos vulnerables o sin acceso a formación digital."},
+    {q:"¿Por qué la financiación del SAAD se considera una 'condición de posibilidad' y no un mero aspecto técnico?", opts:["Porque la financiación es solo un problema contable","Sin financiación suficiente el derecho reconocido queda debilitado: condiciona la intensidad de servicios, las listas de espera, el copago y el equilibrio entre servicios y prestaciones económicas","Porque la financiación determina quién dirige el sistema","Porque la falta de financiación beneficia al sector privado"], ans:1, exp:"La financiación no es un detalle técnico: sin ella, el derecho reconocido legalmente no puede ejercerse en la práctica, generando desigualdades reales de acceso."},
+    {q:"¿Cómo se articula la tensión entre 'sostenibilidad del sistema de pensiones' y 'adecuación' de las prestaciones?", opts:["Son objetivos totalmente compatibles sin tensión","Mayor sostenibilidad (recortes, retraso de la jubilación) puede comprometer la adecuación de las pensiones, especialmente para personas con carreras intermitentes","La adecuación siempre prevale sobre la sostenibilidad","Solo afecta a las pensiones no contributivas"], ans:1, exp:"La tensión es real: las reformas para garantizar la sostenibilidad financiera (restricciones, retraso de la edad de jubilación) pueden reducir la adecuación de las pensiones para grupos con trayectorias laborales irregulares."},
+    {q:"¿Qué análisis crítico permite el Trabajo Social sobre el concepto de 'activación' en las políticas de empleo?", opts:["La activación es siempre positiva sin crítica posible","La activación puede encubrir la erosión de derechos si se basa en la condicionalidad punitiva más que en servicios de verdadero apoyo a la empleabilidad","La activación no tiene relación con el Trabajo Social","La activación solo es relevante en países nórdicos"], ans:1, exp:"El TS puede identificar cómo la activación laboral, cuando es predominantemente coercitiva (workfare duro), puede erosionar derechos y aumentar la precariedad en lugar de mejorar la inclusión social."},
+    {q:"¿Por qué el debate sobre la 'autonomía vs. paternalismo' es especialmente relevante en la intervención con personas dependientes?", opts:["No es relevante porque las personas dependientes no tienen capacidad de decisión","Porque la condición de vulnerabilidad puede justificar intervenciones paternalistas que, si no se gestionan bien, limitan la capacidad de autodeterminación de la persona","Es relevante solo en el ámbito judicial","Solo se aplica a personas con demencia"], ans:1, exp:"El paternalismo puede surgir con buena intención pero limitar la autonomía real. El TS debe equilibrar la protección necesaria con el respeto a la capacidad de decisión de la persona, incluso en situaciones de alta dependencia."},
+    {q:"¿Cómo impacta la 'brecha digital' en los principios de universalidad y equidad de los Servicios Sociales?", opts:["No tiene impacto porque los SS.SS. son presenciales","La brecha digital puede excluir a personas vulnerables del acceso a servicios digitalizados, contradiciendo los principios de universalidad y equidad","Solo afecta a personas mayores en zonas rurales","La brecha digital mejora la eficiencia del sistema"], ans:1, exp:"Si la digitalización de los SS.SS. no va acompañada de medidas de acceso y alfabetización digital, puede crear nuevas exclusiones contradiciendo los principios de universalidad y equidad."},
+    {q:"¿Cuál es la implicación más profunda de considerar la educación como 'mecanismo de justicia social' desde el Trabajo Social?", opts:["Que la educación debe ser privada y de calidad","Que el TS debe actuar en el sistema educativo para detectar y reducir las desigualdades que impiden el ejercicio real del derecho a la educación","Que la educación formal es suficiente sin intervención social","Que la justicia social se logra exclusivamente con más gasto educativo"], ans:1, exp:"Concebir la educación como justicia social implica que el TS interviene activamente para detectar vulnerabilidades, prevenir el fracaso escolar y garantizar el acceso real en condiciones de igualdad."},
+    {q:"¿Qué significado profundo tiene que la dependencia sea 'un indicador del valor que una sociedad otorga a la dignidad, la vulnerabilidad y el cuidado'?", opts:["Es solo una metáfora retórica sin implicaciones prácticas","La forma en que una sociedad atiende la dependencia revela sus valores fundamentales: si considera el cuidado como responsabilidad colectiva o lo deja al mercado y a las familias","Es una afirmación exclusiva del ámbito filosófico","Solo aplica a sociedades con bajos niveles de desarrollo"], ans:1, exp:"La atención a la dependencia es un test moral de la sociedad: revela si reconoce la vulnerabilidad como condición humana universal y el cuidado como bien colectivo, o si lo trata como problema individual."},
+    {q:"¿Cómo se puede analizar críticamente la afirmación de que 'la COVID-19 no creó los problemas del sistema de dependencia sino que los hizo visibles'?", opts:["Es incorrecta: la pandemia creó problemas nuevos","Es correcta: la pandemia expuso problemas estructurales previos (falta de coordinación, modelo residencial frágil, financiación insuficiente) que ya existían pero estaban invisibilizados","Es parcialmente cierta solo para las residencias","No es una afirmación académicamente válida"], ans:1, exp:"La pandemia fue un catalizador que hizo visibles problemas estructurales preexistentes: modelo residencial excesivamente institucionalizado, débil coordinación sociosanitaria y financiación insuficiente."},
+    {q:"¿Qué diferencia conceptual existe entre 'promover la autonomía' y 'atender la dependencia' como objetivos del SAAD?", opts:["Son exactamente lo mismo","Promover la autonomía es proactivo (prevenir, habilitar, capacitar); atender la dependencia es reactivo (responder a la situación ya consolidada)","La atención a la dependencia incluye siempre la promoción de la autonomía en la práctica","La promoción de la autonomía es menos importante que la atención"], ans:1, exp:"Promover autonomía implica prevenir, habilitar y fortalecer capacidades; atender la dependencia responde a situaciones ya consolidadas. El sistema ideal priorizaría la promoción, aunque en la práctica es más reactivo."},
+    {q:"¿Por qué la 'coordinación sociosanitaria' es especialmente compleja en España y qué implica para el Trabajo Social?", opts:["Es fácil porque sanidad y servicios sociales siempre han colaborado","Es compleja por la fragmentación del sistema, competencias divididas entre administraciones y culturas profesionales distintas; el TS debe ser agente de integración entre sistemas","Solo es difícil en las CCAA sin suficiente financiación","La coordinación no es responsabilidad del Trabajo Social"], ans:1, exp:"La fragmentación del sistema (sanidad estatal/autonómica vs. SS.SS. autonómicos/locales), las culturas profesionales distintas y las barreras burocráticas hacen compleja la coordinación; el TS actúa como articulador."},
+    {q:"¿Cómo articula el Trabajo Social la tensión entre 'innovación tecnológica' y 'deshumanización' en la atención a la dependencia?", opts:["Rechaza la tecnología por deshumanizante","Integra la tecnología como complemento al cuidado humano, evaluando en el PIA su uso y vigilando que no sustituya el contacto personal","Delega en la tecnología toda la intervención","Acepta la tecnología solo si es pública"], ans:1, exp:"El TS integra la tecnología de forma crítica: como herramienta complementaria, no sustitutiva del cuidado humano, evaluando su uso en el PIA y vigilando los riesgos de deshumanización."},
+    {q:"¿Cuál es la implicación más importante del reconocimiento de la dependencia como 'derecho subjetivo' frente a la lógica asistencial?", opts:["Que el Estado decide discrecionalmente a quién ayuda según los recursos disponibles","Que la persona puede exigir judicialmente la prestación y no depende de la voluntad política o la disponibilidad de recursos en cada momento","Que las prestaciones son siempre gratuitas","Que las CCAA pierden competencias"], ans:1, exp:"El derecho subjetivo implica que la persona puede exigirlo judicialmente, independientemente de la voluntad política. Esto transforma radicalmente la relación entre ciudadano y Estado respecto a los cuidados."},
+    {q:"¿Qué implica el concepto de 'corresponsabilidad' como superación del modelo familiarista en la dependencia?", opts:["Que solo el Estado se responsabiliza del cuidado","Que el cuidado es responsabilidad compartida entre Estado, mercado, comunidad y familia, sin recaer exclusivamente en las mujeres de la familia","Que las empresas privadas asumen toda la atención","Que las familias están exentas de toda responsabilidad"], ans:1, exp:"La corresponsabilidad implica distribuir equitativamente la responsabilidad del cuidado entre Estado, mercado, comunidad y familia, superando el modelo que carga ese peso exclusivamente en las mujeres."},
+    {q:"¿En qué medida el 'derecho universal a la dependencia' puede ser paradójicamente una fuente de desigualdad en España?", opts:["No puede serlo porque es un derecho","Aunque sea formalmente universal, su aplicación desigual por CCAA hace que dos personas con igual nivel de dependencia reciban prestaciones muy distintas según donde vivan","Solo genera desigualdad entre ricos y pobres","La desigualdad afecta solo a las prestaciones económicas, no a los servicios"], ans:1, exp:"La paradoja es que un derecho formalmente universal genera desigualdades reales porque su aplicación depende de la CCAA: tiempos, intensidad de prestaciones y calidad varían enormemente."},
+    {q:"¿Cómo se puede analizar desde el Trabajo Social crítico la transformación del 'Estado keynesiano' al 'Estado Schumpeteriano' en términos de justicia social?", opts:["Es un avance positivo sin consecuencias negativas","La transición puede erosionar derechos de bienestar al subordinarlos a criterios de competitividad, generando mayor precariedad e incertidumbre para los colectivos más vulnerables","Es irrelevante para el Trabajo Social","Solo afecta a las políticas de empleo, no al bienestar"], ans:1, exp:"El paso al Estado Schumpeteriano implica subordinar el bienestar a la lógica de la competitividad, lo que desde el TS crítico puede verse como regresión en derechos para los más vulnerables."},
+    {q:"¿Por qué la 'mediación' en dependencia se alinea con los principios éticos del Trabajo Social más que los modelos judiciales o de imposición?", opts:["Porque es más rápida y barata","Porque respeta la autonomía, el diálogo y la autodeterminación de las personas, en coherencia con los valores del TS","Porque evita la intervención profesional","Porque es más eficaz en todos los casos"], ans:1, exp:"La mediación se basa en el diálogo, la voluntariedad y el acuerdo, respetando la autonomía de las personas. Esto es coherente con los valores del TS: dignidad, autodeterminación y participación."},
+    {q:"¿Qué implicaciones tiene para el Trabajo Social el concepto de 'tecnologías de apoyo' integradas en el PIA?", opts:["Las tecnologías sustituyen la intervención social","El TS debe evaluar si la tecnología realmente apoya la autonomía de la persona, integrarla en el PIA de forma personalizada y vigilar riesgos de exclusión digital o deshumanización","Las tecnologías son exclusiva competencia sanitaria","El TS solo interviene cuando fallan las tecnologías"], ans:1, exp:"El TS tiene el rol de integrar la tecnología en el PIA de forma crítica y personalizada, evaluando si realmente potencia la autonomía y vigilando riesgos como la brecha digital o la pérdida de contacto humano."},
+    {q:"¿Cuál es el argumento más sólido para defender la 'reforma estructural' del sistema de dependencia frente a meros 'ajustes puntuales' tras la COVID-19?", opts:["Que es más barata la reforma estructural","Porque la pandemia reveló contradicciones sistémicas (modelo residencial obsoleto, descoordinación, financiación insuficiente) que los ajustes puntuales no pueden resolver","Porque los ajustes puntuales son ilegales","Porque la reforma estructural no afecta a derechos"], ans:1, exp:"La COVID-19 mostró que los problemas del sistema son estructurales (modelo, coordinación, financiación), no coyunturales. Solo una reforma profunda puede abordarlos; los ajustes parciales son insuficientes."},
+    {q:"¿Cómo se relaciona la 'descentralización del SAAD' con el principio de 'igualdad de ciudadanía social'?", opts:["La descentralización siempre garantiza la igualdad","Genera una tensión: la proximidad y adaptación territorial son ventajas, pero la desigualdad territorial vulnera el principio de igualdad de derechos entre ciudadanos de distintas CCAA","La igualdad se garantiza solo con centralización","La descentralización y la igualdad son conceptos incompatibles"], ans:1, exp:"La descentralización ofrece proximidad y adaptación, pero genera una paradoja: el mismo derecho se ejerce de forma muy desigual según la CCAA, lo que vulnera el principio de igualdad de ciudadanía."},
+    {q:"¿Qué reflexión crítica permite el análisis de la brecha de género en las pensiones sobre el diseño del sistema de Seguridad Social?", opts:["El sistema está bien diseñado y no necesita cambios","El sistema contributivo replica en la vejez las desigualdades del mercado laboral, penalizando trayectorias discontinuas (asociadas al cuidado) y reproduciendo la desigualdad de género","Las mujeres simplemente cotizan menos por elección propia","La brecha de género es inevitable en todos los sistemas"], ans:1, exp:"El sistema contributivo penaliza las carreras discontinuas (frecuentes en mujeres por las responsabilidades de cuidado), convirtiendo las desigualdades laborales en desigualdades de pensiones: el sistema amplifica las brechas previas."},
+    {q:"¿Qué valor diferencial aporta el Trabajo Social frente a otros profesionales sanitarios en la intervención con personas enfermas o dependientes?", opts:["Mayor conocimiento biomédico","La perspectiva integral que incorpora las dimensiones sociales, relacionales, económicas y comunitarias de la situación, abordando los determinantes sociales de la salud y la dependencia","Mayor velocidad de intervención","El acceso a prestaciones económicas"], ans:1, exp:"El TS aporta la perspectiva biopsicosocial y comunitaria, abordando los determinantes sociales que los enfoques exclusivamente biomédicos no pueden atender, siendo herramienta esencial de equidad."},
+    {q:"¿Cómo puede el Trabajo Social responder críticamente al riesgo de que la digitalización de los SS.SS. genere exclusión?", opts:["Rechazando la digitalización completamente","Actuando como mediador entre la tecnología y las personas, garantizando accesibilidad, apoyando la alfabetización digital y denunciando cuando la digitalización excluye a colectivos vulnerables","Derivando los casos de brecha digital solo a educación","Ignorando la problemática porque es un tema tecnológico"], ans:1, exp:"El TS puede actuar como mediador crítico entre la tecnología y las personas, garantizando que la digitalización no genere nuevas exclusiones y apoyando la alfabetización digital de colectivos vulnerables."},
+    {q:"¿Por qué se afirma que 'sin intervención social, la tecnología pierde eficacia' en el contexto de la dependencia?", opts:["Porque la tecnología falla siempre sin supervisión técnica","Porque la tecnología no puede adaptar sus respuestas al contexto vital, emocional y social de cada persona: necesita la valoración e integración que aporta el profesional","Porque la tecnología es solo un recurso de ocio","Porque el Trabajo Social gestiona el mantenimiento de los dispositivos"], ans:1, exp:"La tecnología de apoyo solo es eficaz cuando está integrada en un plan de intervención personalizado que responde al contexto vital de la persona; sin ese marco profesional, pierde eficacia y puede resultar inadecuada."},
+    {q:"¿Cuál es la implicación política más profunda de reconocer los cuidados como 'responsabilidad colectiva' y no solo familiar?", opts:["Que las familias dejan de cuidar","Que el Estado debe garantizar recursos públicos, políticas de conciliación, profesionalización del cuidado y reconocimiento social del trabajo de cuidados, como exigencia de ciudadanía","Que el mercado privado asume los cuidados","Que el cuidado deja de tener valor social"], ans:1, exp:"Reconocer el cuidado como responsabilidad colectiva implica que el Estado debe garantizarlo mediante políticas públicas, profesionalización, recursos y reconocimiento del trabajo de cuidados como bien social."},
+    {q:"¿Cuál es el argumento central para afirmar que la dependencia revela el tipo de sociedad que queremos construir?", opts:["Es una afirmación retórica sin fundamento teórico","La forma en que organizamos y financiamos el cuidado de las personas vulnerables refleja nuestros valores colectivos respecto a la dignidad, la solidaridad y los derechos humanos","Es solo relevante en debates políticos electorales","Solo aplica a países sin desarrollo del Estado del Bienestar"], ans:1, exp:"La atención a la dependencia es un espejo de los valores sociales: cómo se trata a los más vulnerables revela si la dignidad, la solidaridad y los derechos son principios reales o solo declarativos."},
+    {q:"¿Cómo puede el Trabajo Social actuar como 'agente de cambio' ante las contradicciones del sistema de dependencia?", opts:["Limitándose a gestionar las prestaciones existentes","Identificando y denunciando las contradicciones sistémicas, promoviendo la participación de los usuarios, innovando en la intervención y contribuyendo a reformas estructurales desde la práctica","Evitando implicarse en debates de política social","Siendo neutral ante las desigualdades del sistema"], ans:1, exp:"El TS como agente de cambio actúa en múltiples niveles: intervención directa, denuncia de injusticias, participación en el diseño de políticas y promoción de los derechos de las personas más vulnerables."},
+    {q:"¿Qué reto plantea la 'intersección entre envejecimiento demográfico y sostenibilidad del Estado del Bienestar' para el Trabajo Social del futuro?", opts:["Solo plantea retos financieros sin implicación para el TS","Requiere repensar los modelos de cuidado, profesionalizar el sector, innovar en servicios comunitarios, integrar tecnología y garantizar que el envejecimiento no se convierta en fuente de desigualdad","Es un problema que resolverá el mercado por sí solo","No afecta al TS porque es un tema de política económica"], ans:1, exp:"El envejecimiento masivo plantea al TS del futuro retos de enorme magnitud: profesionalizar el cuidado, innovar en modelos comunitarios, integrar tecnología humanizadora y garantizar la equidad en el acceso."},
+  ]
+};
+
+// ==========================================
+//  RENDER
+// ==========================================
+let totalAnswered = 0;
+const totalQ = questions.easy.length + questions.medium.length + questions.hard.length;
+
+function buildQuestions(arr, containerId, levelPrefix, startNum) {
+  const cont = document.getElementById(containerId);
+  arr.forEach((q, i) => {
+    const num = startNum + i;
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.id = `q-${levelPrefix}-${i}`;
+    let optsHtml = q.opts.map((o, j) => `
+      <div class="option" id="opt-${levelPrefix}-${i}-${j}" onclick="selectOpt('${levelPrefix}',${i},${j})">
+        <input type="radio" name="q-${levelPrefix}-${i}" id="r-${levelPrefix}-${i}-${j}" value="${j}">
+        <label for="r-${levelPrefix}-${i}-${j}">${o}</label>
+      </div>`).join('');
+    div.innerHTML = `
+      <div class="q-num">Pregunta ${num}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHtml}</div>
+      <div class="explanation" id="exp-${levelPrefix}-${i}">${q.exp}</div>`;
+    cont.appendChild(div);
+  });
+}
+
+function selectOpt(level, qi, oi) {
+  const name = `q-${level}-${qi}`;
+  const wasAnswered = document.querySelector(`input[name="${name}"]:checked`) !== null;
+  document.querySelector(`#r-${level}-${qi}-${oi}`).checked = true;
+  if (!wasAnswered) {
+    totalAnswered++;
+    document.getElementById('ansCount').textContent = `${totalAnswered} de ${totalQ} respondidas`;
+  }
+}
+
+buildQuestions(questions.easy,   'questions-easy',   'e', 1);
+buildQuestions(questions.medium, 'questions-medium', 'm', questions.easy.length + 1);
+buildQuestions(questions.hard,   'questions-hard',   'h', questions.easy.length + questions.medium.length + 1);
+
+// ==========================================
+//  CHECK
+// ==========================================
+function checkAll() {
+  let correct = 0, total = 0;
+  let easyC = 0, easyT = 0, medC = 0, medT = 0, hardC = 0, hardT = 0;
+
+  function checkLevel(arr, prefix, countC, countT) {
+    arr.forEach((q, i) => {
+      const sel = document.querySelector(`input[name="q-${prefix}-${i}"]:checked`);
+      if (!sel) return;
+      total++;
+      countT++;
+      const chosen = parseInt(sel.value);
+      // reset styles
+      q.opts.forEach((_, j) => {
+        const optEl = document.getElementById(`opt-${prefix}-${i}-${j}`);
+        optEl.classList.remove('correct', 'wrong');
+      });
+      // mark correct always
+      document.getElementById(`opt-${prefix}-${i}-${q.ans}`).classList.add('correct');
+      if (chosen === q.ans) { correct++; countC++; }
+      else document.getElementById(`opt-${prefix}-${i}-${chosen}`).classList.add('wrong');
+      // show explanation
+      document.getElementById(`exp-${prefix}-${i}`).classList.add('show');
+    });
+    return [countC, countT];
+  }
+
+  [easyC, easyT]  = checkLevel(questions.easy,   'e', easyC, easyT);
+  [medC,  medT]   = checkLevel(questions.medium,  'm', medC,  medT);
+  [hardC, hardT]  = checkLevel(questions.hard,    'h', hardC, hardT);
+
+  const pct = total > 0 ? Math.round((correct/total)*100) : 0;
+  document.getElementById('scoreBig').textContent = `${pct}%`;
+  document.getElementById('scoreDetail').textContent = `${correct} respuestas correctas de ${total} contestadas (${totalQ} preguntas en total)`;
+  document.getElementById('scoreEasy').textContent = easyT ? `${easyC}/${easyT}` : '—';
+  document.getElementById('scoreMed').textContent  = medT  ? `${medC}/${medT}`   : '—';
+  document.getElementById('scoreHard').textContent = hardT ? `${hardC}/${hardT}` : '—';
+
+  const rb = document.getElementById('resultsBox');
+  rb.classList.add('show');
+  rb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => {
+    document.getElementById('progressFill').style.width = pct + '%';
+  }, 300);
+}
+
+function resetAll() {
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+  document.querySelectorAll('.explanation').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.getElementById('resultsBox').classList.remove('show');
+  document.getElementById('progressFill').style.width = '0';
+  totalAnswered = 0;
+  document.getElementById('ansCount').textContent = `0 de ${totalQ} respondidas`;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ==========================================
+//  NAV
+// ==========================================
+function showSection(id, btn) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
