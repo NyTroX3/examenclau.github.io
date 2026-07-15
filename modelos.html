@@ -1,1 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos de Intervención Social — Guía y Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef0ea;
+  --paper-2:#e4e7de;
+  --ink:#1d2624;
+  --ink-soft:#4b5551;
+  --line:#c9cebd;
+  --accent:#3a6b62;
+  --accent-dark:#254740;
+  --good:#2f7a4f;
+  --bad:#a13d3d;
+
+  --c-sis:#2b6f76;
+  --c-con:#b5651d;
+  --c-psi:#6a4c93;
+  --c-hum:#ab3e5e;
+  --c-cri:#2f5fa8;
+  --c-ges:#3f7d4f;
+  --c-rad:#a13d3d;
+  --c-mix:#4b5551;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.55;
+}
+::selection{background:var(--accent);color:#fff;}
+
+/* ---------- Header ---------- */
+header.site{
+  background:var(--ink);
+  color:var(--paper);
+  padding:48px 24px 40px;
+  position:relative;
+  overflow:hidden;
+}
+header.site::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,0.06) 0, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(255,255,255,0.05) 0, transparent 45%);
+  pointer-events:none;
+}
+.header-inner{max-width:980px;margin:0 auto;position:relative;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:#b9c9c4;
+  margin:0 0 14px;
+}
+h1.site-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.05;
+  margin:0 0 14px;
+  letter-spacing:-0.01em;
+}
+.site-sub{
+  max-width:640px;
+  color:#cdd7d3;
+  font-size:16px;
+  margin:0 0 26px;
+}
+.model-chip-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:6px;
+}
+.model-chip{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.18);
+  color:#eef0ea;
+  white-space:nowrap;
+}
+
+/* ---------- Top nav (sticky) ---------- */
+nav.tabs{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  gap:0;
+  max-width:980px;
+  margin:0 auto;
+}
+nav.tabs button{
+  flex:1;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  background:none;
+  border:none;
+  padding:16px 10px;
+  cursor:pointer;
+  color:var(--ink-soft);
+  border-bottom:3px solid transparent;
+  transition:color .15s, border-color .15s;
+}
+nav.tabs button.active{
+  color:var(--accent-dark);
+  border-bottom-color:var(--accent);
+  font-weight:600;
+}
+nav.tabs button:hover{color:var(--accent-dark);}
+
+main{max-width:980px;margin:0 auto;padding:32px 24px 100px;}
+
+/* ---------- Resumen tab ---------- */
+.model-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:28px;
+}
+.model-btn{
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:13.5px;
+  padding:9px 16px;
+  border-radius:8px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  color:var(--ink-soft);
+  transition:all .15s;
+}
+.model-btn:hover{border-color:var(--m-color,var(--accent));color:var(--ink);}
+.model-btn.active{
+  background:var(--m-color,var(--accent));
+  border-color:var(--m-color,var(--accent));
+  color:#fff;
+}
+
+.model-panel{display:none;}
+.model-panel.active{display:block;animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+.model-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-left:6px solid var(--m-color,var(--accent));
+  border-radius:10px;
+  padding:28px 30px;
+  margin-bottom:20px;
+}
+.model-card h2{
+  font-family:'Fraunces',serif;
+  font-size:28px;
+  margin:0 0 4px;
+  color:var(--ink);
+}
+.model-card .model-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--m-color,var(--accent));
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:18px;
+}
+.model-card h3{
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--m-color,var(--accent));
+  margin:26px 0 10px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+}
+.model-card h3:first-of-type{border-top:none;padding-top:0;margin-top:6px;}
+.model-card p{margin:0 0 10px;color:var(--ink);font-size:15.5px;}
+.model-card ul{margin:0 0 10px;padding-left:20px;}
+.model-card li{margin-bottom:6px;font-size:15.5px;}
+.model-card strong{color:var(--m-color,var(--accent));}
+.mini-table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:14.5px;}
+.mini-table th,.mini-table td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);}
+.mini-table th{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.05em;}
+
+/* ---------- Test tab ---------- */
+.test-intro{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:22px 26px;
+  margin-bottom:28px;
+}
+.test-intro p{margin:0 0 8px;font-size:15px;}
+.test-intro .stat-row{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;}
+.test-stat{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);}
+.test-stat b{color:var(--ink);font-size:16px;display:block;font-family:'Fraunces',serif;}
+
+.level-section{margin-bottom:38px;}
+.level-header{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:16px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--ink);
+}
+.level-header .level-num{
+  font-family:'Fraunces',serif;
+  font-size:34px;
+  font-weight:600;
+  color:var(--ink);
+}
+.level-header .level-name{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ink-soft);
+}
+.level-header .level-desc{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  margin-left:auto;
+  font-style:italic;
+}
+
+.q-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:20px 22px;
+  margin-bottom:14px;
+  transition:box-shadow .15s;
+}
+.q-card.correct-answer{border-color:var(--good);box-shadow:0 0 0 1.5px var(--good) inset;}
+.q-card.wrong-answer{border-color:var(--bad);box-shadow:0 0 0 1.5px var(--bad) inset;}
+.q-card.unanswered{border-color:#d69a3a;box-shadow:0 0 0 1.5px #d69a3a inset;}
+
+.q-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.q-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:#fff;
+  background:var(--ink-soft);
+  border-radius:5px;
+  padding:2px 7px;
+}
+.q-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  padding:2px 8px;
+  border-radius:999px;
+  color:#fff;
+  background:var(--m-color,var(--accent));
+}
+.q-text{font-size:15.5px;font-weight:600;margin:0 0 12px;color:var(--ink);}
+.q-options{display:flex;flex-direction:column;gap:8px;}
+.q-option{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 12px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  cursor:pointer;
+  font-size:14.5px;
+  transition:background .12s, border-color .12s;
+}
+.q-option:hover{background:var(--paper-2);}
+.q-option input{margin-top:3px;accent-color:var(--m-color,var(--accent));flex-shrink:0;}
+.q-option.opt-correct{background:#e6f3e9;border-color:var(--good);}
+.q-option.opt-wrong{background:#f7e7e5;border-color:var(--bad);}
+.q-explain{
+  display:none;
+  margin-top:12px;
+  padding:12px 14px;
+  background:var(--paper-2);
+  border-radius:7px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  border-left:3px solid var(--m-color,var(--accent));
+}
+.q-explain.show{display:block;}
+.q-explain b{color:var(--ink);}
+
+.corregir-bar{
+  position:sticky;
+  bottom:0;
+  background:linear-gradient(to top, var(--paper) 70%, transparent);
+  padding:24px 0 10px;
+  text-align:center;
+  z-index:40;
+}
+#corregirBtn{
+  font-family:'Inter',sans-serif;
+  font-weight:700;
+  font-size:16px;
+  color:#fff;
+  background:var(--accent-dark);
+  border:none;
+  padding:16px 38px;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(29,38,36,0.28);
+  transition:transform .12s, background .12s;
+}
+#corregirBtn:hover{background:var(--ink);transform:translateY(-1px);}
+#corregirBtn:active{transform:translateY(0);}
+
+.score-panel{
+  display:none;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:12px;
+  padding:26px 28px;
+  margin-bottom:30px;
+  text-align:center;
+}
+.score-panel.show{display:block;animation:fadein .3s ease;}
+.score-panel .score-big{
+  font-family:'Fraunces',serif;
+  font-size:52px;
+  font-weight:600;
+}
+.score-panel .score-label{font-family:'JetBrains Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:#b9c9c4;}
+.score-panel .score-bylevel{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#cdd7d3;font-family:'JetBrains Mono',monospace;}
+.score-panel .score-msg{margin-top:14px;font-size:15px;color:#e6ebe4;}
+
+footer.site{
+  text-align:center;
+  padding:30px 20px 50px;
+  color:var(--ink-soft);
+  font-size:12.5px;
+  font-family:'JetBrains Mono',monospace;
+}
+@media (max-width:640px){
+  nav.tabs button{font-size:11px;padding:14px 4px;}
+  .model-card{padding:20px 18px;}
+  .level-header .level-desc{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site">
+  <div class="header-inner">
+    <p class="eyebrow">Modelos de Intervención · Trabajo Social · 2º curso</p>
+    <h1 class="site-title">Modelos de Intervención Social</h1>
+    <p class="site-sub">Guía de estudio y autoevaluación con los siete modelos trabajados en la asignatura: sistémico, conductual, psicodinámico, humanista-existencial, crisis y centrado en la tarea, gestión de casos, y crítico-radical.</p>
+    <div class="model-chip-row">
+      <span class="model-chip">Sistémico</span>
+      <span class="model-chip">Conductual</span>
+      <span class="model-chip">Psicodinámico</span>
+      <span class="model-chip">Humanista-Existencial</span>
+      <span class="model-chip">Crisis y Centrado en la Tarea</span>
+      <span class="model-chip">Gestión de Casos</span>
+      <span class="model-chip">Crítico-Radical</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="resumen">Resumen</button>
+  <button class="tab-btn" data-tab="test">Test (132 preguntas)</button>
+</nav>
+
+<main>
+
+<!-- ============ RESUMEN TAB ============ -->
+<section id="tab-resumen" class="tab-panel active">
+
+  <div class="model-nav">
+    <button class="model-btn active" data-model="sis" style="--m-color:var(--c-sis)">1 · Sistémico</button>
+    <button class="model-btn" data-model="con" style="--m-color:var(--c-con)">2 · Conductual</button>
+    <button class="model-btn" data-model="psi" style="--m-color:var(--c-psi)">3 · Psicodinámico</button>
+    <button class="model-btn" data-model="hum" style="--m-color:var(--c-hum)">4 · Humanista-Existencial</button>
+    <button class="model-btn" data-model="cri" style="--m-color:var(--c-cri)">5 · Crisis / Tarea</button>
+    <button class="model-btn" data-model="ges" style="--m-color:var(--c-ges)">6 · Gestión de Casos</button>
+    <button class="model-btn" data-model="rad" style="--m-color:var(--c-rad)">7 · Crítico-Radical</button>
+  </div>
+
+  <!-- ===== 1. SISTÉMICO ===== -->
+  <div class="model-panel active" id="panel-sis" style="--m-color:var(--c-sis)">
+    <div class="model-card">
+      <h2>Modelo Sistémico</h2>
+      <p class="model-meta">Von Bertalanffy · Watzlawick · Pincus &amp; Minahan (1973) · Germain &amp; Gitterman (1980)</p>
+
+      <h3>Contextualización</h3>
+      <p>Surge en los años 30 como reacción al reduccionismo científico, buscando una visión más amplia de la complejidad social. Se nutre de la Teoría General de los Sistemas (Von Bertalanffy), la cibernética (Wiener), la teoría de la información (Shannon) y la ecología. Las primeras aplicaciones al Trabajo Social son de Hearn (años 50). En 1973 nace el "enfoque unitario" con dos obras clave: <em>Social Work Practice</em> (Goldstein) y <em>Social Work Practice: Model and Method</em> (Pincus y Minahan). En los años 70, Siporin da el salto hacia la ecología, culminando en el "Life Model" de Germain y Gitterman (1980).</p>
+
+      <h3>Teoría General de los Sistemas (TGS)</h3>
+      <p>Bertalanffy propone que <strong>"el todo es más que la suma de sus partes"</strong>: en vez de analizar problemas aislados, se estudian las interacciones. Los sistemas son abiertos e intercambian energía con su entorno. Payne destaca que esta teoría permite manejar situaciones complejas sin caer en análisis simplistas.</p>
+      <p><strong>Tres paradigmas clave:</strong> 1) la totalidad (el sistema no es la suma de sus partes); 2) la variedad de sistemas (tipologías según sus características); 3) el sistema autosuficiente (Luhmann: los sistemas se autoorganizan para no colapsar, filtrando la información útil).</p>
+      <ul>
+        <li><strong>Conceptos clave:</strong> límites, estructura, jerarquía, elementos, transformación, regulación, retroalimentación, diferenciación, reciprocidad.</li>
+        <li><strong>Equifinalidad</strong> (mismo fin, caminos distintos) vs. <strong>multifinalidad</strong> (mismo origen, resultados distintos).</li>
+        <li><strong>Entropía</strong> (tendencia al desorden) frente a <strong>sinergia</strong> y <strong>negentropía</strong> (energía importada para ordenarse).</li>
+        <li><strong>Homeostasis</strong> (equilibrio interno) y <strong>permeabilidad</strong> (sistema abierto o cerrado).</li>
+      </ul>
+
+      <h3>Teoría de la Comunicación</h3>
+      <p>Referente: <strong>Paul Watzlawick</strong>. La comunicación es un proceso circular con retroalimentación: "es imposible no comunicar". Distingue comunicación <strong>digital</strong> (datos) y <strong>analógica</strong> (gestos, emociones, que definen confianza y poder). Las relaciones pueden ser <strong>simétricas</strong> (igualdad) o <strong>complementarias</strong> (diferencia de roles).</p>
+
+      <h3>Modelo de Intervención Social Sistémico (Pincus y Minahan, 1973)</h3>
+      <p>Busca un núcleo común de conceptos y tareas para crear un modelo unitario de la práctica del Trabajo Social, entendiendo que las personas dependen del apoyo de los sistemas sociales.</p>
+      <table class="mini-table">
+        <tr><th>Sistemas básicos</th><th>Ejemplo</th></tr>
+        <tr><td>Recursos informales/naturales</td><td>Familia, amigos</td></tr>
+        <tr><td>Recursos formales</td><td>Organizaciones, sindicatos</td></tr>
+        <tr><td>Recursos sociales</td><td>Escuela, hospital</td></tr>
+      </table>
+      <p><strong>Sistemas de la intervención:</strong> agente de cambio (TS y su organización), cliente (quien demanda ayuda), destinatario/objetivo (sobre quien se busca influir) y acción (con quienes colabora el agente de cambio: colaboracionistas, negociadoras o conflictivas).</p>
+      <p><strong>Fases del proceso de intervención:</strong> evaluación de los problemas → recogida de datos (entrevistas, observación) → contactos iniciales → negociación de un contrato → formación de sistemas de acción → mantenimiento y coordinación → ejercicio de la influencia → finalización de la acción de cambio.</p>
+
+      <h3>"Life Model": modelo sistémico-ecológico (Germain y Gitterman, 1980)</h3>
+      <p>Fundamentación ecológica: las necesidades y problemas surgen de las <strong>transacciones</strong> constantes entre personas y entornos (físico y social). Sustituye al modelo médico tradicional. Los problemas surgen en tres áreas: <strong>cambios vitales</strong>, <strong>falta de apoyo en el entorno</strong> y <strong>dificultades en las relaciones</strong>. Fases: inicial (preparación, entrada, exploración, contrato) → desarrollo (transiciones vitales, medio ambiente, relaciones/comunicación) → final (cierre, evaluación, seguimiento).</p>
+
+      <h3>Valoración y críticas</h3>
+      <ul>
+        <li><strong>Aportaciones:</strong> visión interactiva, reducción del estigma (equifinalidad/multifinalidad), unitario e integrado, no determinista.</li>
+        <li><strong>Críticas prácticas:</strong> no indica qué atender primero (Moix, 1991); exige dominar demasiados saberes; incapacidad de predecir efectos (Chetkow-Yanoov); lenguaje complejo y técnico (Germain).</li>
+        <li><strong>Críticas ideológicas:</strong> tiende a conservar sistemas en vez de cambiarlos, individualizando lo social (Siporin: el "modelo de vida" es un modelo médico disfrazado); falta de universalidad (Devore, especialmente con la raza negra); perspectiva marxista (Leonard, Siporin) señala que ignora las incompatibilidades de clase.</li>
+      </ul>
+      <p><strong>Aplicabilidad:</strong> familiar (el ámbito más significativo), salud mental, escolar, sanitario, organizaciones, mediación. El abordaje sistémico-relacional interviene en el contexto donde aparecen los conflictos.</p>
+    </div>
+  </div>
+
+  <!-- ===== 2. CONDUCTUAL ===== -->
+  <div class="model-panel" id="panel-con" style="--m-color:var(--c-con)">
+    <div class="model-card">
+      <h2>Modelo Conductual</h2>
+      <p class="model-meta">Thorndike · Watson · Skinner · Bandura · Edwin J. Thomas (1967)</p>
+
+      <h3>Contextualización y precursores</h3>
+      <ul>
+        <li><strong>Thorndike:</strong> Ley del efecto (conducta compensada se repite; conducta castigada, no) y Ley de la práctica (repetir es clave para aprender).</li>
+        <li><strong>Watson:</strong> autor más importante del conductismo, busca consolidar científicamente la psicología.</li>
+        <li><strong>Pavlov:</strong> condicionamiento clásico y aprendizaje asociativo (estímulo-respuesta).</li>
+      </ul>
+      <p>A partir de 1920 surge la "Segunda Generación del Conductismo" con tres corrientes: <strong>aprendizaje operante/instrumental</strong> (Skinner), <strong>aprendizaje social</strong> (Bandura) y <strong>aprendizaje cognitivo</strong>.</p>
+
+      <h3>Aprendizaje operante (Skinner)</h3>
+      <p>El sujeto "opera" sobre su ambiente; son las consecuencias del entorno las que permiten o no el aprendizaje (experimento de las ratas y la palanca). La respuesta puede buscar un objetivo positivo, evitar uno negativo, o ambos.</p>
+      <table class="mini-table">
+        <tr><th>Tipo</th><th>Qué ocurre</th><th>Efecto en la conducta</th></tr>
+        <tr><td>Refuerzo positivo</td><td>Te dan algo agradable</td><td>Aumenta</td></tr>
+        <tr><td>Refuerzo negativo</td><td>Te quitan algo desagradable</td><td>Aumenta</td></tr>
+        <tr><td>Castigo positivo</td><td>Te dan algo desagradable</td><td>Disminuye</td></tr>
+        <tr><td>Castigo negativo</td><td>Te quitan algo agradable</td><td>Disminuye</td></tr>
+      </table>
+
+      <h3>Aprendizaje social (Bandura)</h3>
+      <p>La conducta surge de la interacción entre persona, entorno y conducta (no solo estímulos externos o internos). El <strong>aprendizaje vicario</strong> permite aprender observando a otros. Dos vías: <strong>aprendizaje por consecuencias de la respuesta</strong> (función informativa, motivacional y de regulación) y <strong>aprendizaje por medio de modelos</strong>, con cuatro procesos: atención → retención → reproducción → motivación.</p>
+
+      <h3>Aplicación al Trabajo Social</h3>
+      <p>Iniciada por <strong>Edwin J. Thomas</strong> (1967) y, en Inglaterra, por Jehu. El Trabajo Social conductista se centra en la conducta observable, no en el pasado (frente al modelo psicodinámico). Idea central: elegir la <strong>conducta-objetivo</strong>, medir su "línea base", intervenir y comprobar mediante un periodo de reversión.</p>
+      <p><strong>Condicionamiento:</strong> conductas incondicionadas (naturales) vs. condicionadas (asociadas a un estímulo). La <strong>extinción</strong> ocurre cuando la asociación se debilita hasta desaparecer.</p>
+
+      <h3>Fases del tratamiento (varios autores)</h3>
+      <ul>
+        <li><strong>Du Ranquet:</strong> fase inicial y fase de registro/mantenimiento.</li>
+        <li><strong>Howe (5 fases):</strong> identificar la queja, establecer qué cambiar, analizar condicionantes, seleccionar metas, planificar y ejecutar.</li>
+        <li><strong>Jehu (6 fases):</strong> identificación de la conducta problema; identificación de condiciones (biológicas, historia de aprendizaje, circunstancias actuales); evaluación de recursos terapéuticos; selección de metas; planificación del tratamiento; evaluación del tratamiento.</li>
+        <li><strong>Payne — FINDS</strong> para evaluar conductas-problema: Frecuencia, Intensidad, Número, Duración, Sentido.</li>
+      </ul>
+
+      <h3>Técnicas principales</h3>
+      <ul>
+        <li><strong>Aprendizaje instrumental:</strong> refuerzo positivo, concatenación, aproximación sucesiva, sistema de puntos/fichas, contratos, extinción operante, "time out".</li>
+        <li><strong>Respuesta condicionada:</strong> insensibilización (desensibilización sistemática), exposición.</li>
+        <li><strong>Aprendizaje social:</strong> modelamiento, entrenamiento de habilidades sociales, capacitación comunicativa, formación en solución de problemas y en autocontrol.</li>
+      </ul>
+
+      <h3>Valoración y críticas</h3>
+      <p>Payne: primer enfoque alternativo serio en Trabajo Social, "despatologiza" a la persona. Críticas: se sigue centrando en el individuo, ignorando lo estructural (control social, statu quo); objeciones éticas (Payne: riesgo de imponer los deseos del profesional); Moreau: rol de "agente social"; Jehu: riesgo de recaídas/sustitución de síntomas; Lutz: escepticismo por su origen en laboratorio. <strong>Aplicabilidad:</strong> infancia y adolescencia, ansiedad, conductas alimentarias, ámbito familiar y de pareja, habilidades sociales grupales/comunitarias. Suele combinarse con el sistémico, el centrado en la tarea, el de crisis o el existencial.</p>
+    </div>
+  </div>
+
+  <!-- ===== 3. PSICODINÁMICO ===== -->
+  <div class="model-panel" id="panel-psi" style="--m-color:var(--c-psi)">
+    <div class="model-card">
+      <h2>Modelo Psicodinámico</h2>
+      <p class="model-meta">Freud · Mary Richmond (1917) · Rank / Taft / Robinson / Smalley · Perlman (1957)</p>
+
+      <h3>Contextualización</h3>
+      <p>Nace del psicoanálisis freudiano (finales s. XIX): inconsciente, mecanismos de defensa y experiencias infantiles. Mary Richmond (1917) estableció el <em>Social Diagnosis</em>, aunque no introdujo aún el psicodinamismo. Entre 1920-1940 la Escuela de Diagnóstico incorpora técnicas psicoanalíticas. Se consolida entre 1940-1960 con la psicología del yo (Anna Freud, Hartmann) y la teoría de las relaciones objetales (Klein, Fairbairn, Winnicott). Cronología: 1930s psicología del yo → 1940-50s relaciones objetales → 1950-60s apego (Bowlby) → 1970-80s integración plena.</p>
+
+      <h3>Conceptos psicodinámicos clave</h3>
+      <ul>
+        <li><strong>Etapas psicosexuales de Freud:</strong> oral, anal, fálica (Edipo/Electra), latencia, genital.</li>
+        <li><strong>Etapas psicosociales de Erikson (8):</strong> confianza vs. desconfianza, autonomía vs. vergüenza, iniciativa vs. culpa, laboriosidad vs. inferioridad, identidad vs. confusión de rol, intimidad vs. aislamiento, generatividad vs. estancamiento, integridad vs. desesperación.</li>
+        <li><strong>Estructura de la personalidad:</strong> Ello (principio de placer), Yo (principio de realidad, media entre Ello y Superyó) y Superyó (conciencia moral).</li>
+        <li><strong>Mecanismos de defensa:</strong> represión, negación, proyección, racionalización, regresión, sublimación.</li>
+        <li><strong>Transferencia</strong> (el cliente proyecta sentimientos pasados hacia el TS) y <strong>contratransferencia</strong> (respuesta emocional del profesional).</li>
+      </ul>
+
+      <h3>Tres enfoques aplicados (según Viscarret)</h3>
+      <p><strong>1) Enfoque funcional</strong> (Rank, Taft, Robinson, Smalley): "capacidad de acción" y "voluntad" como fuerza creativa de autodeterminación. Smalley: el cliente se implica en el diagnóstico; fases inicial-intermedia-final; el profesional acompaña, no impone.</p>
+      <p><strong>2) Modelo psicosocial: "persona en situación"</strong> — el individuo como organismo biosocial en constante interacción con su entorno (presión interna/externa). <strong>Trabajo Social Directo:</strong> apoyo, influencia directa, liberación de sentimientos, comunicación y discusión reflexiva. <strong>Trabajo Social Indirecto:</strong> interviene sobre el entorno humano y material del cliente (roles de proveedor, localizador, creador de recursos, mediador).</p>
+      <p><strong>3) Modelo de resolución de problemas</strong> (Perlman, 1957): elementos clave Persona, Problema, Lugar y Proceso ("4 P"). Tres operaciones: averiguar los hechos, reflexionar sobre ellos, tomar una decisión. Secuencia: estudio → diagnóstico → tratamiento (proceso circular). Elementos del tratamiento: motivación, capacidad y oportunidad. Técnicas: negociación, mediación, planificación, seguimiento y evaluación.</p>
+
+      <h3>Aportaciones de Howe y Payne</h3>
+      <p>Howe: la relación profesional como herramienta terapéutica central, comprensión emocional, teoría del apego. Payne: valora la dimensión emocional y relacional, pero advierte que el modelo puede "psicologizar" problemas estructurales.</p>
+
+      <h3>Críticas</h3>
+      <ul>
+        <li>Falta de evidencia empírica y determinismo excesivo (foco en la infancia).</li>
+        <li>Intervenciones muy largas, incompatibles con los servicios sociales actuales.</li>
+        <li>Sesgo cultural (contexto europeo burgués del s. XIX).</li>
+        <li>Riesgo de patologizar problemas de origen social o económico (Payne, Howe).</li>
+      </ul>
+      <p><strong>Aplicabilidad actual:</strong> salud mental, protección de menores, intervención familiar, acogimiento y adopción.</p>
+    </div>
+  </div>
+
+  <!-- ===== 4. HUMANISTA-EXISTENCIAL ===== -->
+  <div class="model-panel" id="panel-hum" style="--m-color:var(--c-hum)">
+    <div class="model-card">
+      <h2>Modelo Humanista y Existencial</h2>
+      <p class="model-meta">Carl Rogers · Fritz Perls · Donald F. Krill · Eric Berne</p>
+
+      <h3>Contextualización</h3>
+      <p>Surge en EE.UU. en los años 60-70, en un contexto de posguerra, incertidumbre y crisis del Estado de Bienestar. Frente al modelo psicodinámico (paciente) y el conductista (estímulo-respuesta), el humanismo se presenta como <strong>"Tercera Fuerza"</strong>: la persona es un ser libre, digno, capaz de elegir y autodesarrollarse. Se pasa de "paciente" a "cliente" protagonista.</p>
+
+      <h3>Humanismo vs. Existencialismo</h3>
+      <p><strong>Humanismo:</strong> corriente holística centrada en el crecimiento personal y la autorrealización; relación horizontal profesional-usuario; agencia activa del ser humano. <strong>Existencialismo</strong> (integrado en el humanismo): la persona como "ser en su situación"; "la existencia precede a la esencia"; libertad y responsabilidad; intencionalidad y significado.</p>
+
+      <h3>Enfoque centrado en el cliente (Carl Rogers)</h3>
+      <p>Base fenomenológica: importa el "campo fenoménico" del cliente (cómo experimenta su mundo). El profesional debe ser sincero/congruente, mostrar interés positivo incondicional y empatizar. Carkhuff aportó escalas para medir la calidad de la relación de ayuda. <strong>Proceso terapéutico (7 fases):</strong> consecución y empatía → vínculo terapéutico → colaboración en tareas → procesamiento vivencial → fomento de la autodeterminación → aceptación terapéutica plena → final del proceso.</p>
+
+      <h3>Gestalt (Fritz Perls)</h3>
+      <p>El ser humano es un todo unificado (holístico). Ideas clave: neurosis por represión de deseos; "aquí y ahora"; terapia vivencial (cómo se experimenta, no el porqué); "darse cuenta" y "autoapoyo". <strong>Conceptos:</strong> figura y fondo, homeostasis, diálogo existencial, polaridades, sueños, Prägnanz (tensión por tarea no resuelta). <strong>Técnicas (Naranjo, "triple actitud"):</strong> silla vacía, puesta en acción, expresión metafórica.</p>
+
+      <h3>Trabajo Social Existencial (Donald F. Krill)</h3>
+      <p>Surge en los años 60 tras una crisis social en EE.UU. Modelo ecléctico (combina Rogers y Gestalt) con base filosófica existencial. Cuatro temas: <strong>libertad, sufrimiento, presente y compromiso</strong>. Conceptos: desilusión/alienación, significado del sufrimiento, libertad de elección, necesidad de diálogo, compromiso del terapeuta. <strong>S-O-S (Significant Other System):</strong> conjunto de personas significativas cuyo sistema de relaciones se analiza.</p>
+
+      <h3>Enfoque Transaccional (Eric Berne)</h3>
+      <p>Analiza cómo piensan, se relacionan y comunican las personas. Estructura del yo <strong>PAN</strong>: Padre (patrones aprendidos), Adulto (pensamiento lógico) y Niño (parte emocional). Conceptos: transacción (unidad de intercambio), guión o argumento de vida (plan inconsciente de la infancia). Principios: las personas pueden pensar, decidir, cambiar; la conducta se aprende.</p>
+
+      <h3>Críticas y aportaciones</h3>
+      <p><strong>Críticas:</strong> colapso ante la burocracia institucional, acusaciones de ser "poco científico" o vago, inadecuación ante crisis severas o necesidades básicas urgentes. <strong>Aportaciones (Payne):</strong> gran importancia a la relación de ayuda (empatía, autenticidad, respeto); defiende la autodeterminación; humaniza la intervención. Se aplica especialmente en atención individual/familiar, intervención en crisis y situaciones de pérdida o ansiedad, aunque suele combinarse con otros modelos para abordar factores estructurales.</p>
+    </div>
+  </div>
+
+  <!-- ===== 5. CRISIS Y CENTRADO EN LA TAREA ===== -->
+  <div class="model-panel" id="panel-cri" style="--m-color:var(--c-cri)">
+    <div class="model-card">
+      <h2>Modelo de Intervención en Crisis y Centrado en la Tarea</h2>
+      <p class="model-meta">Lindemann (1944) · Caplan (1964) · Rapoport · Golan · Reid &amp; Epstein</p>
+
+      <h3>Origen del modelo de crisis</h3>
+      <p>Surge en la psiquiatría estadounidense. <strong>Lindemann</strong> (informe sobre el incendio de Coconut Grove) observó reacciones de culpa, tristeza, shock y dolores corporales tras sucesos traumáticos. <strong>Caplan</strong>, junto con la observación de soldados en la II GM (mejor evolución con ayuda inmediata cerca del frente) y estudios sobre niños judíos inmigrados a Israel (1954), reforzó la idea de que el apoyo inmediato es más eficaz que la institucionalización prolongada. Otros autores: Rapoport (visión psicodinámica), Golan (enfoque cognitivo), Parad (crisis como oportunidad), O'Hagan (urgencias y salud mental).</p>
+
+      <h3>Concepto de crisis</h3>
+      <p>Estado temporal de inestabilidad emocional cuando la persona no puede afrontar una situación con sus habilidades habituales; es un <strong>desequilibrio</strong> entre individuo y entorno, no necesariamente un hecho catastrófico. La gravedad depende de la <strong>percepción subjetiva</strong>, no de la magnitud objetiva. Duración aproximada: <strong>4-6 semanas</strong> (Golan: 4-8 semanas), periodo en que las defensas están debilitadas y la persona es más receptiva a la ayuda.</p>
+      <p><strong>Tipos de incidentes desencadenantes:</strong> previstos/evolutivos (matrimonio, jubilación, adolescencia) e imprevistos/accidentales (muerte, divorcio, pérdida de empleo).</p>
+      <p><strong>Tipos de crisis:</strong> de pérdida, de amenaza, de cambio, de desarrollo/maduración, accidentales/situacionales.</p>
+
+      <h3>Fases de la crisis</h3>
+      <p><strong>Caplan:</strong> 1) impacto (confusión, tensión), 2) aumento de tensión (habilidades de emergencia), 3) desesperación (fracasan las estrategias, riesgo de conductas de riesgo), 4) desenlace (positivo o negativo).</p>
+      <p><strong>Golan:</strong> ruptura del equilibrio → mecanismos de defensa fallan → vivencia como amenaza/pérdida/desafío → crisis temporal (4-8 semanas) → reintegración (nuevas formas de afrontamiento o respuestas inadaptadas).</p>
+
+      <h3>Fases de la intervención en crisis</h3>
+      <p><strong>Formulación:</strong> evaluación, línea base, definición de objetivos, contrato (problemas prioritarios, resultados esperados, tareas iniciales, número de sesiones). <strong>Intervención:</strong> desarrollo de tareas (unitarias/complejas, individuales/recíprocas), planificación, seguimiento, refuerzo de habilidades. <strong>Terminación:</strong> evaluación de resultados, revisión de objetivos, preparación para mantener cambios.</p>
+      <p><strong>Golan</strong> distingue tareas <strong>instrumentales</strong> (soluciones, recursos) y <strong>psicosociales</strong> (adaptación emocional).</p>
+
+      <h3>Modelo Centrado en la Tarea (Reid y Epstein)</h3>
+      <p>Creado específicamente desde el Trabajo Social; influido por la teoría del aprendizaje, la comunicación, la teoría de roles y el conductismo. Objetivo: resolver problemas concretos, reconocidos por el propio cliente, y fortalecer su autonomía. Problemas que afronta: conflictos interpersonales, insatisfacción social, dificultades con organizaciones, problemas de rol, estrés emocional.</p>
+      <p><strong>"Problema diana":</strong> debe ser elegido por el usuario (no por el profesional) para garantizar su implicación. <strong>Fases:</strong> inicial (identificación, límites temporales de 6-12 meses) → intermedia (planificación y desarrollo de tareas) → final (revisión de resultados y habilidades adquiridas). Duración habitual: <strong>6-12 sesiones, no más de 3 meses</strong>. Técnicas: clarificación, aireación, información y consejo, acompañamiento y alianza, aprendizaje de conductas, refuerzo positivo.</p>
+
+      <h3>Ventajas y limitaciones (centrado en la tarea)</h3>
+      <ul>
+        <li><strong>Ventajas:</strong> menor abandono, eficacia empírica demostrada (equipos urbanos, libertad condicional, suicidas potenciales), alta aplicabilidad práctica, fomento de la autodirección.</li>
+        <li><strong>Limitaciones:</strong> ignora causas subyacentes/históricas, carece de base teórica propia, depende totalmente de la voluntad del usuario.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 6. GESTIÓN DE CASOS ===== -->
+  <div class="model-panel" id="panel-ges" style="--m-color:var(--c-ges)">
+    <div class="model-card">
+      <h2>Modelo de Gestión de Casos</h2>
+      <p class="model-meta">Rubin (1992) · Anne Minahan · NASW · Greene (1992)</p>
+
+      <h3>Introducción y contexto</h3>
+      <p>Según Rubin (1992), es un modelo de atención cuyo objetivo es garantizar que las personas con problemas o discapacidades reciban <strong>todos los servicios que necesitan</strong>, en el momento y con la calidad adecuados, con una figura responsable del proceso global. Tiene raíces en prácticas clásicas (Mary Richmond, Settlements, Charity Organization Societies), aunque el término es nuevo. Surge en los <strong>años 70</strong> en el ámbito anglosajón (servicios sociales y salud). <strong>Anne Minahan</strong> fue clave en consolidar el "case management" como modelo estructurado, defendiendo la coordinación para evitar la fragmentación de la atención.</p>
+      <p><strong>Por qué surge:</strong> fragmentación y falta de coordinación, duplicación de recursos, dificultad de acceso, aumento de la complejidad de necesidades. Busca una intervención <strong>eficiente, eficaz y económica</strong> ("las 3 ees"), influida por enfoques empresariales (agencias → proveedoras; usuarios → consumidores).</p>
+
+      <h3>Funciones principales</h3>
+      <p>Coordinar los distintos servicios, asegurar la continuidad de la atención, facilitar el acceso eliminando barreras, adaptar los servicios a necesidades cambiantes, garantizar que se presten de forma adecuada y oportuna.</p>
+
+      <h3>Elementos clave</h3>
+      <ul>
+        <li><strong>Integración de métodos:</strong> combina los métodos tradicionales del Trabajo Social.</li>
+        <li><strong>Rol del gestor de casos:</strong> ayudar al cliente a tratar con los sistemas de problemas, en tres niveles de actuación: atención directa, planificación de programas y desarrollo de políticas.</li>
+        <li><strong>Enfoque multinivel:</strong> micro (individuo/familia), meso (mediación con recursos comunitarios), macro (estructuras, legislación).</li>
+        <li><strong>Los 11 principios de Greene (1992):</strong> individualidad, adaptabilidad, autonomía, relación, continuidad, intervención clínica, intermediación, orientación comunitaria, entorno no restrictivo, evaluación funcional y valores.</li>
+      </ul>
+
+      <h3>Proceso de intervención</h3>
+      <p>Acercamiento al cliente → evaluación biopsicosocial → plan de intervención → puesta en marcha del plan → coordinación y seguimiento → defensa del cliente → reevaluación → finalización del caso.</p>
+      <p><strong>Nivel organizativo y de gestión:</strong> gestión por objetivos (asignación de casos, valoración de la actuación profesional), adecuación entre personas y puestos de trabajo, toma de decisiones (árbol de decisiones, libre asociación de ideas, método Delfos, técnica del grupo nominal).</p>
+
+      <h3>Modelo NASW</h3>
+      <p>No existe un único modelo de gestión de casos; el más relevante es el de la NASW. Características: centralidad del cliente, enfoque holístico, coordinación intersectorial, continuidad del cuidado, abogacía y defensa, relación basada en la confianza, evaluación continua, trabajo en red, perspectiva de justicia social. Principio clave: intervenir <strong>con</strong> el cliente, no <strong>para</strong> el cliente. Derechos del cliente: prioridad, participación, derecho a decidir, información clara y confidencialidad.</p>
+
+      <h3>Evaluación, cierre y críticas</h3>
+      <p>La evaluación permite valorar resultados, detectar errores, modificar estrategias y mejorar futuras intervenciones (entrevistas, informes, observación, registros). El cierre se produce si se alcanzan los objetivos, si el usuario puede continuar autónomamente o si necesita otros recursos.</p>
+      <p><strong>Críticas:</strong> riesgo de burocratización (modelo administrativo centrado en costes), riesgo de control social, dependencia del sistema de recursos disponible, posible intervención impersonal.</p>
+      <p><strong>Aplicabilidad:</strong> salud mental, dependencia, mayores, exclusión social, discapacidad, violencia de género, sinhogarismo, ámbito sociosanitario.</p>
+    </div>
+  </div>
+
+  <!-- ===== 7. CRÍTICO-RADICAL ===== -->
+  <div class="model-panel" id="panel-rad" style="--m-color:var(--c-rad)">
+    <div class="model-card">
+      <h2>Modelo Crítico-Radical</h2>
+      <p class="model-meta">McIntyre · Marxismo · Dominelli &amp; McLeod · Paulo Freire · Faleiros</p>
+
+      <h3>Idea central</h3>
+      <p>Busca la <strong>transformación de las estructuras sociales y económicas</strong> que constriñen al individuo, no su adaptación a la sociedad. El "cliente" no es totalmente responsable de sus circunstancias: se opone a las teorías psicodinámicas y se aproxima a personas "marginadas" y "desposeídas". Se desarrolla en los años 60-70; en el ámbito anglosajón supone crítica institucional, y en América Latina da lugar a la <strong>Reconceptualización</strong>.</p>
+
+      <h3>Crítica al Trabajo Social tradicional</h3>
+      <p>El TS tradicional culpabiliza individualmente a la víctima (problemas psicológicos), ignorando el origen social. El trabajador social actúa como <strong>"agente de control"</strong>, buscando que el usuario "se porte bien" y acepte su realidad. Se critica también la relación jerárquica vertical del modelo psicodinámico frente a la relación horizontal que exige el modelo crítico.</p>
+
+      <h3>Cuatro ejes de la práctica crítica</h3>
+      <ul>
+        <li><strong>Análisis macro-social:</strong> el problema individual se sitúa en la estructura social (racismo, machismo, pobreza comparten una misma lógica de dominación).</li>
+        <li><strong>Democratización del proceso:</strong> relación de iguales, lealtad del profesional con el cliente, no con la institución.</li>
+        <li><strong>Fuerza de lo colectivo:</strong> redes entre personas en la misma situación, movilización.</li>
+        <li><strong>Praxis de la concienciación:</strong> de lo personal a lo político; el usuario entiende su malestar como injusticia social.</li>
+      </ul>
+
+      <h3>Tres enfoques principales</h3>
+      <table class="mini-table">
+        <tr><th>Enfoque</th><th>Fuente de opresión</th><th>Meta</th></tr>
+        <tr><td><strong>Marxista</strong></td><td>Sistema capitalista y división de clases</td><td>Acción colectiva, sindicación, lucha de clases</td></tr>
+        <tr><td><strong>Feminista</strong> (Dominelli, McLeod)</td><td>Patriarcado y sexismo</td><td>Igualdad de género, empoderamiento</td></tr>
+        <tr><td><strong>Problematizador</strong> (Paulo Freire)</td><td>Deshumanización, "educación bancaria"</td><td>Liberación mediante diálogo y alfabetización crítica</td></tr>
+      </table>
+      <p><strong>Concienciación</strong> (Freire): proceso de aprendizaje crítico por el que la persona descubre que sus problemas tienen raíces sociales y políticas, y actúa en consecuencia. Se diferencia del <strong>insight</strong> psicodinámico (foco en el individuo y su pasado) porque la concienciación tiene foco estructural.</p>
+
+      <h3>Investigación-Acción Participativa (IAP)</h3>
+      <p>Metodología del modelo crítico-radical: rompe la distinción entre "el que investiga" y "el que es investigado". Se basa en investigación (conocimiento colectivo), acción (transformar la realidad de forma inmediata) y participación (la comunidad decide qué problemas priorizar).</p>
+
+      <h3>Potenciación (empowerment) y defensa</h3>
+      <p>La potenciación es un proceso que el usuario <strong>desarrolla</strong>, no que el TS "da". <strong>Payne</strong> distingue tres niveles: personal, interpersonal y político. <strong>Viscarret</strong> la define como el paso de "objeto" a "sujeto de derechos". La <strong>defensa</strong> puede ser de caso (un usuario concreto) o de clase/sistémica (cambiar leyes o políticas).</p>
+
+      <h3>Las cuatro posiciones del trabajador social (Faleiros)</h3>
+      <p>1) Conservativa (sin compromiso político); 2) Negativa (populismo sin cambio real); 3) Contrainstitucional (desprofesionalización, poder de decisión del usuario); 4) Transformación (acción política real).</p>
+
+      <h3>Críticas (Payne y Rojek)</h3>
+      <ul>
+        <li>Olvida las necesidades personales de los clientes en favor de la concienciación.</li>
+        <li>Debilidades para abordar problemas emocionales y personales.</li>
+        <li>Falta de procedimiento metodológico claro; más ideología que teoría comprobable empíricamente.</li>
+        <li>Concepto limitado de poder, equiparado en exceso al control.</li>
+        <li>Difícil aunar los intereses de todos los grupos implicados.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+<!-- END RESUMEN TAB -->
+
+<!-- ============ TEST TAB ============ -->
+<section id="tab-test" class="tab-panel" style="display:none;">
+
+  <div class="test-intro">
+    <p><strong>Test de autoevaluación</strong> con 132 preguntas sobre los siete modelos, organizadas en cuatro niveles de dificultad crecientes. Responde todas las que puedas y pulsa <strong>"Corregir test"</strong> al final para ver tu puntuación y la explicación de cada respuesta.</p>
+    <p>El color de cada pregunta indica el modelo al que pertenece (coincide con los colores del apartado Resumen). Las preguntas <span style="color:var(--ink-soft);font-family:'JetBrains Mono',monospace;">MIX</span> combinan varios modelos.</p>
+    <div class="stat-row">
+      <div class="test-stat"><b>132</b>preguntas totales</div>
+      <div class="test-stat"><b>4</b>niveles de dificultad</div>
+      <div class="test-stat"><b id="answeredCount">0</b>respondidas</div>
+    </div>
+  </div>
+
+  <div class="score-panel" id="scorePanel">
+    <div class="score-label">Resultado</div>
+    <div class="score-big" id="scoreBig">0 / 132</div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <div class="score-bylevel" id="scoreByLevel"></div>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="corregir-bar">
+    <button id="corregirBtn">Corregir test</button>
+  </div>
+
+</section>
+
+</main>
+
+<footer class="site">
+  Modelos de Intervención Social — Trabajo Social, 2º curso · Material de estudio generado a partir de los apuntes de la asignatura.
+</footer>
+
+<script>
+const QUESTIONS = [{"model": "rad", "level": 1, "q": "¿Cuál es el objetivo central del modelo crítico-radical?", "options": ["La adaptación del individuo a la sociedad", "La modificación de la conducta observable", "La transformación de las estructuras sociales y económicas que constriñen al individuo", "El análisis del inconsciente del cliente"], "correct": 2, "exp": "El modelo crítico-radical busca la transformación de las estructuras sociales y económicas, no la adaptación del individuo a la sociedad.", "id": 1}, {"model": "cri", "level": 1, "q": "¿Quiénes desarrollaron el modelo centrado en la tarea?", "options": ["Reid y Epstein", "Golan y Rapoport", "Lindemann y Caplan", "Payne y Viscarret"], "correct": 0, "exp": "El modelo centrado en la tarea surge de los trabajos de Reid y Epstein, para dar respuesta a intervenciones más breves y eficaces.", "id": 2}, {"model": "con", "level": 1, "q": "¿Quién aplicó por primera vez los modelos conductistas al Trabajo Social en 1967?", "options": ["Malcolm Payne", "Fischer y Gochros", "Edwin J. Thomas", "Reid y Epstein"], "correct": 2, "exp": "Edwin J. Thomas inició la aplicación del conductismo al Trabajo Social en 1967 con 'Socio-Behavioural Approach and Application to Social Work'.", "id": 3}, {"model": "sis", "level": 1, "q": "Según la TGS, ¿qué principio resume la idea de que un sistema no es solo la suma de sus partes?", "options": ["La entropía negativa", "La equifinalidad", "La homeostasis", "El todo es más que la suma de sus partes"], "correct": 3, "exp": "Von Bertalanffy planteó que 'el todo es más que la suma de sus partes', analizando las interacciones y no los elementos aislados.", "id": 4}, {"model": "ges", "level": 1, "q": "¿Qué autora es mencionada como clave en el desarrollo del modelo moderno de gestión de casos?", "options": ["Mary Richmond", "Ruth Smalley", "Naomi Golan", "Anne Minahan"], "correct": 3, "exp": "Anne Minahan contribuyó a consolidar el 'case management' dentro del Trabajo Social como modelo estructurado de intervención.", "id": 5}, {"model": "ges", "level": 1, "q": "Según Rubin (1992), ¿cuál es el objetivo principal de la gestión de casos?", "options": ["Reducir el número de servicios sociales disponibles", "Garantizar que las personas reciban todos los servicios que necesitan, en el momento y con la calidad adecuados", "Sustituir al trabajador social por un gestor administrativo", "Centrarse solo en la intervención individual clínica"], "correct": 1, "exp": "Rubin (1992) define la gestión de casos como un modelo que garantiza que las personas reciban todos los servicios necesarios, en el momento y con la calidad adecuados.", "id": 6}, {"model": "con", "level": 1, "q": "¿Quién propuso la Teoría del aprendizaje operante o instrumental en 1930?", "options": ["Pavlov", "Thorndike", "Skinner", "Bandura"], "correct": 2, "exp": "Skinner propuso la teoría del aprendizaje operante en 1930, denominada así porque el sujeto opera sobre su ambiente.", "id": 7}, {"model": "cri", "level": 1, "q": "¿A partir de qué suceso Lindemann estableció un punto de referencia sobre el comportamiento en emergencias?", "options": ["La inmigración de niños judíos a Israel", "El incendio de Coconut Grove", "La Gran Depresión", "La Segunda Guerra Mundial"], "correct": 1, "exp": "El informe de Lindemann surge del incendio en Coconut Grove, observando reacciones de culpa, tristeza, shock y otros síntomas.", "id": 8}, {"model": "psi", "level": 1, "q": "¿Quién desarrolló la teoría psicosocial con ocho etapas del ciclo vital?", "options": ["Donald Winnicott", "Erik Erikson", "Melanie Klein", "Sigmund Freud"], "correct": 1, "exp": "Erikson amplió la teoría freudiana con ocho etapas psicosociales que incorporan dimensiones sociales y culturales.", "id": 9}, {"model": "psi", "level": 1, "q": "¿Quién estableció el 'Social Diagnosis' en 1917?", "options": ["Anna Freud", "Mary Richmond", "Ruth Smalley", "Virginia Robinson"], "correct": 1, "exp": "Mary Richmond (1917) estableció el 'Social Diagnosis', integrando la comprensión del individuo con su contexto social.", "id": 10}, {"model": "ges", "level": 1, "q": "¿En qué década surge la gestión de casos en los servicios sociales y de salud del ámbito anglosajón?", "options": ["Años 90", "Años 50", "Años 30", "Años 70"], "correct": 3, "exp": "La gestión de casos surge en los años 70 en los servicios sociales y de salud del ámbito anglosajón.", "id": 11}, {"model": "cri", "level": 1, "q": "¿Quiénes son los pioneros del modelo de intervención en crisis?", "options": ["Perlman y Richmond", "Erich Lindemann y Gerald Caplan", "Rogers y Perls", "Reid y Epstein"], "correct": 1, "exp": "Erich Lindemann (1944) y Gerald Caplan (1964) son los pioneros del modelo de intervención en crisis, desde la psiquiatría estadounidense.", "id": 12}, {"model": "rad", "level": 1, "q": "¿Quién es un autor fundamental en la articulación de la crítica al modelo tradicional psicodinámico?", "options": ["Carl Rogers", "McIntyre", "B.F. Skinner", "Erik Erikson"], "correct": 1, "exp": "McIntyre articula la visión radical, junto con Malcolm Payne y Juan Jesús Viscarret, en su crítica al modelo tradicional o psicodinámico.", "id": 13}, {"model": "psi", "level": 1, "q": "¿Quién desarrolló el modelo de resolución de problemas en Trabajo Social?", "options": ["David Howe", "Otto Rank", "Jessie Taft", "Helen Harris Perlman"], "correct": 3, "exp": "Helen Harris Perlman (1957) desarrolló el modelo de resolución de problemas ('Social Casework: A Problem-Solving Process').", "id": 14}, {"model": "sis", "level": 1, "q": "¿En qué década surge el enfoque sistémico como reacción al reduccionismo científico?", "options": ["Años 70", "Años 50", "Años 90", "Años 30"], "correct": 3, "exp": "El enfoque sistémico surge en los años 30 como reacción al reduccionismo científico, buscando una visión más amplia de la complejidad social.", "id": 15}, {"model": "hum", "level": 1, "q": "¿Quién desarrolló la Terapia Gestalt?", "options": ["Eric Berne", "Fritz Perls", "Claudio Naranjo", "Carl Rogers"], "correct": 1, "exp": "Fritz Perls desarrolló la terapia Gestalt, entendiendo al ser humano como un todo unificado.", "id": 16}, {"model": "ges", "level": 1, "q": "¿Cuáles son las 'tres ees' que busca la intervención en gestión de casos?", "options": ["Ecológica, ética y equitativa", "Empática, ética y experta", "Eficiente, eficaz y económica", "Estructural, esencial y estable"], "correct": 2, "exp": "La gestión de casos busca una intervención eficiente, eficaz y económica, ante la fragmentación de servicios.", "id": 17}, {"model": "con", "level": 1, "q": "¿Quién es considerado el autor más importante asociado al conductismo?", "options": ["Carl Rogers", "John B. Watson", "Sigmund Freud", "Eric Berne"], "correct": 1, "exp": "John B. Watson es el autor más importante asociado al conductismo, buscando consolidar científicamente la psicología.", "id": 18}, {"model": "hum", "level": 1, "q": "¿Quién es el autor del Análisis Transaccional?", "options": ["Carl Rogers", "Fritz Perls", "Eric Berne", "Donald Krill"], "correct": 2, "exp": "Eric Berne desarrolló el Análisis Transaccional, centrado en cómo piensan, se relacionan y comunican las personas.", "id": 19}, {"model": "rad", "level": 1, "q": "¿Quién es el autor de referencia del enfoque 'problematizador'?", "options": ["Karl Marx", "Dominelli", "Corrigan y Leonard", "Paulo Freire"], "correct": 3, "exp": "Paulo Freire, filósofo y educador brasileño, es la referencia del enfoque problematizador, centrado en la alfabetización crítica de adultos.", "id": 20}, {"model": "psi", "level": 1, "q": "¿Cuáles son las tres instancias de la estructura de la personalidad según Freud?", "options": ["Padre, Adulto y Niño", "Ello, Yo y Superyó", "Id, Ego y Alter", "Persona, Problema y Proceso"], "correct": 1, "exp": "Freud distingue el Ello (Id), el Yo (Ego) y el Superyó (Superego) como estructura de la personalidad.", "id": 21}, {"model": "sis", "level": 1, "q": "¿Qué autores publicaron en 1973 las obras emblemáticas del 'enfoque unitario'?", "options": ["Freud y Erikson", "Reid y Epstein", "Rogers y Perls", "Goldstein, y Pincus y Minahan"], "correct": 3, "exp": "En 1973 aparecen 'Social Work Practice' de Goldstein y 'Social Work Practice: Model and Method' de Pincus y Minahan.", "id": 22}, {"model": "rad", "level": 1, "q": "¿Cómo se denomina el movimiento crítico-radical desarrollado en América Latina?", "options": ["Reconceptualización", "Potenciación social", "Praxis colectiva", "Concienciación"], "correct": 0, "exp": "En América Latina, el modelo crítico-radical dio lugar al movimiento de la Reconceptualización.", "id": 23}, {"model": "con", "level": 1, "q": "¿Quién propuso la 'Ley del efecto' y la 'Ley de la práctica' experimentando con animales?", "options": ["Skinner", "Bandura", "Thorndike", "Watson"], "correct": 2, "exp": "Thorndike experimentó con animales y formuló la Ley del efecto (si hay compensación, la conducta se repite) y la Ley de la práctica.", "id": 24}, {"model": "hum", "level": 1, "q": "¿En qué década y país surge el modelo humanista-existencial?", "options": ["Alemania, años 30", "España, años 80", "Estados Unidos, años 60 y 70", "Reino Unido, años 40"], "correct": 2, "exp": "El modelo surge en Estados Unidos en los años 60 y 70, en un contexto de posguerra y crisis del Estado de Bienestar.", "id": 25}, {"model": "sis", "level": 1, "q": "¿Quién desarrolló la Teoría General de los Sistemas (TGS)?", "options": ["Paul Watzlawick", "Claude Shannon", "Ludwig von Bertalanffy", "Norbert Wiener"], "correct": 2, "exp": "La TGS fue desarrollada por Ludwig von Bertalanffy, cambiando la forma de investigar los problemas como un todo interconectado.", "id": 26}, {"model": "hum", "level": 1, "q": "¿Quién es el referente principal del Enfoque Centrado en el Cliente?", "options": ["Carl Rogers", "Fritz Perls", "Donald Krill", "Eric Berne"], "correct": 0, "exp": "Carl Rogers es el creador del enfoque centrado en el cliente, basado en la fenomenología y el campo fenoménico del cliente.", "id": 27}, {"model": "psi", "level": 1, "q": "¿En qué corriente tiene sus raíces el modelo psicodinámico?", "options": ["El existencialismo", "El conductismo", "La teoría de sistemas", "El psicoanálisis freudiano"], "correct": 3, "exp": "El modelo psicodinámico tiene sus raíces en el psicoanálisis freudiano de finales del siglo XIX.", "id": 28}, {"model": "rad", "level": 1, "q": "¿En qué décadas se desarrolla el modelo crítico-radical?", "options": ["Años 40 y 50", "Años 20 y 30", "Años 60 y 70", "Años 90 y 2000"], "correct": 2, "exp": "El modelo crítico-radical se desarrolla en los años 60 y 70, con crítica a las instituciones en el ámbito anglosajón.", "id": 29}, {"model": "hum", "level": 1, "q": "¿Cómo se conoce al humanismo frente al psicoanálisis y el conductismo?", "options": ["La Cuarta Ola", "La Escuela Radical", "La Tercera Fuerza", "El Nuevo Paradigma"], "correct": 2, "exp": "El humanismo surge como 'Tercera Fuerza' frente a los modelos que veían a la persona como caso clínico (psicodinámico) o máquina de estímulo-respuesta (conductista).", "id": 30}, {"model": "cri", "level": 1, "q": "¿Qué autora desarrolló un enfoque cognitivo orientado a la resolución de problemas en la intervención en crisis?", "options": ["H. J. Parad", "Kieran O'Hagan", "Naomi Golan", "Lydia Rapoport"], "correct": 2, "exp": "Naomi Golan desarrolló un enfoque cognitivo-conductual orientado a la resolución de problemas dentro del modelo de crisis.", "id": 31}, {"model": "sis", "level": 1, "q": "El 'Life Model' o modelo sistémico-ecológico fue desarrollado por:", "options": ["Pincus y Minahan", "Hearn y Siporin", "Von Bertalanffy y Wiener", "Germain y Gitterman"], "correct": 3, "exp": "Germain y Gitterman desarrollaron en 1980 el 'Life Model', de fundamentación ecológica.", "id": 32}, {"model": "sis", "level": 1, "q": "¿Quién es el referente principal de la Teoría de la Comunicación aplicada al Trabajo Social?", "options": ["Sigmund Freud", "Carl Rogers", "Paul Watzlawick", "B.F. Skinner"], "correct": 2, "exp": "Paul Watzlawick es el referente principal de la teoría de la comunicación, con su célebre idea de que 'es imposible no comunicar'.", "id": 33}, {"model": "cri", "level": 1, "q": "Según el modelo de crisis, ¿cuánto suele durar aproximadamente una crisis?", "options": ["Entre 4 y 6 semanas", "Varios años", "Entre 6 y 12 meses", "Un día"], "correct": 0, "exp": "Las crisis suelen ser procesos autolimitados, con una duración aproximada de entre 4 y 6 semanas.", "id": 34}, {"model": "con", "level": 1, "q": "¿Quién propuso la Teoría del aprendizaje social o por observación?", "options": ["Pavlov", "Skinner", "Watson", "Bandura"], "correct": 3, "exp": "Bandura propuso la teoría del aprendizaje social, señalando que la conducta surge de la interacción entre persona, entorno y conducta.", "id": 35}, {"model": "hum", "level": 1, "q": "¿Quién estructuró el Trabajo Social Existencial en un modelo práctico?", "options": ["Eric Berne", "Carl Rogers", "Donald F. Krill", "Fritz Perls"], "correct": 2, "exp": "Donald F. Krill estructuró el Trabajo Social Existencial en un modelo práctico y aplicable, de carácter ecléctico.", "id": 36}, {"model": "rad", "level": 2, "q": "¿Qué diferencia hay entre 'defensa de caso' y 'defensa de clase o sistémica'?", "options": ["La de caso se aplica solo a nivel macro", "La de clase es exclusiva del modelo psicodinámico", "Son sinónimos", "La de caso se centra en un único usuario; la de clase busca cambiar estructuras, leyes o políticas"], "correct": 3, "exp": "La defensa de caso asegura los servicios o derechos de un único usuario o familia; la defensa de clase o sistémica busca cambiar las estructuras, leyes o políticas que generan la opresión.", "id": 37}, {"model": "sis", "level": 2, "q": "¿Qué concepto sistémico se refiere a que se puede llegar al mismo resultado final por caminos diferentes?", "options": ["Homeostasis", "Multifinalidad", "Equifinalidad", "Entropía"], "correct": 2, "exp": "La equifinalidad indica que se puede llegar al mismo fin por caminos diferentes, mientras que la multifinalidad es lo contrario (mismo origen, distintos resultados).", "id": 38}, {"model": "con", "level": 2, "q": "Cuando 'te dan algo que te gusta' y la conducta aumenta, se trata de:", "options": ["Castigo negativo", "Refuerzo negativo", "Refuerzo positivo", "Castigo positivo"], "correct": 2, "exp": "El refuerzo positivo consiste en dar algo agradable, lo que hace que la conducta aumente.", "id": 39}, {"model": "ges", "level": 2, "q": "¿Cuáles son los tres niveles de actuación en la gestión de casos según Howe y Viscarret?", "options": ["Inicial, intermedio y final", "Fácil, medio y difícil", "Individual, grupal y comunitario", "Micro, meso y macro"], "correct": 3, "exp": "Se distinguen tres niveles: micro (intervención directa con el individuo), meso (mediación con recursos comunitarios) y macro (intervención sobre estructuras e instituciones).", "id": 40}, {"model": "cri", "level": 2, "q": "Según Caplan, ¿cuáles son las cuatro fases de la crisis?", "options": ["Contacto, contrato y acción", "Inicial, media y final", "Impacto, aumento de tensión, desesperación y desenlace", "Formulación, intervención y terminación"], "correct": 2, "exp": "Caplan distingue: 1) fase de impacto, 2) fase de aumento de tensión, 3) fase de desesperación y 4) fase de desenlace.", "id": 41}, {"model": "sis", "level": 2, "q": "Según Watzlawick, ¿qué diferencia existe entre comunicación digital y analógica?", "options": ["La analógica solo se da en grupos", "Ambas son iguales", "La digital es no verbal y la analógica es verbal", "La digital transmite datos y la analógica transmite gestos/emociones"], "correct": 3, "exp": "El lenguaje digital se usa para dar datos, mientras que el analógico (gestos y emociones) sirve para conectar y define confianza o poder.", "id": 42}, {"model": "cri", "level": 2, "q": "¿Cómo se llama el 'problema principal' elegido por el usuario en el modelo centrado en la tarea?", "options": ["Problema base", "Problema diana", "Foco terapéutico", "Objetivo prioritario"], "correct": 1, "exp": "El 'Problema Diana' debe ser elegido por el usuario, no por el profesional, para garantizar su implicación en el proceso.", "id": 43}, {"model": "rad", "level": 2, "q": "¿Qué es la Investigación-Acción Participativa (IAP)?", "options": ["Una fase del modelo de crisis", "La metodología del modelo crítico-radical que rompe la distinción entre investigador e investigado", "Una técnica exclusiva del modelo conductual", "El proceso de evaluación de la NASW"], "correct": 1, "exp": "La IAP es la metodología del modelo crítico-radical, basada en romper la distinción entre 'el que investiga' y 'el que es investigado', construyendo conocimiento colectivamente.", "id": 44}, {"model": "psi", "level": 2, "q": "¿Qué autores desarrollaron la Teoría de las Relaciones Objetales?", "options": ["Freud, Erikson y Bowlby", "Rank, Taft y Smalley", "Perlman, Howe y Payne", "Melanie Klein, Fairbairn y Winnicott"], "correct": 3, "exp": "Melanie Klein, Ronald Fairbairn y Donald Winnicott desarrollaron la teoría de relaciones objetales, centrada en cómo las relaciones tempranas configuran la personalidad.", "id": 45}, {"model": "hum", "level": 2, "q": "¿Qué significa el concepto S-O-S en el Trabajo Social Existencial?", "options": ["Servicio de Orientación Social", "Sistema Operativo Social", "Significant Other System (sistema de personas significativas)", "Sistema de Objetivos Sociales"], "correct": 2, "exp": "El S-O-S ('significant other system') se refiere al conjunto de personas importantes en la vida del usuario, como familia, pareja o amigos.", "id": 46}, {"model": "hum", "level": 2, "q": "En el Trabajo Social Existencial de Krill, ¿en qué cuatro temas se basa el modelo?", "options": ["Ello, yo, superyó y libido", "Individualidad, adaptabilidad, autonomía y relación", "Libertad, sufrimiento, presente y compromiso", "Concienciación, praxis, IAP y potenciación"], "correct": 2, "exp": "El modelo existencial de Krill se basa en cuatro temas: libertad, sufrimiento, presente y compromiso.", "id": 47}, {"model": "cri", "level": 2, "q": "¿Cuáles son los tipos de crisis mencionados en el modelo (según Naomi Golan)?", "options": ["Micro, meso y macro", "Personales y colectivas", "Previsibles/evolutivas e imprevisibles/accidentales", "Internas y externas exclusivamente"], "correct": 2, "exp": "Golan distingue crisis previsibles o evolutivas (adolescencia, matrimonio, jubilación) e imprevisibles o accidentales (muerte, divorcio, desempleo).", "id": 48}, {"model": "ges", "level": 2, "q": "¿Cuántos principios fundamentales propone Greene (1992) para la gestión de casos?", "options": ["Tres", "Cinco", "Once", "Ocho"], "correct": 2, "exp": "Greene (1992) propone 11 principios fundamentales, entre ellos individualidad, adaptabilidad, autonomía, relación y continuidad.", "id": 49}, {"model": "cri", "level": 2, "q": "¿Qué distingue Naomi Golan entre 'tareas instrumentales' y 'tareas psicosociales' en la intervención en crisis?", "options": ["Las psicosociales son exclusivas de niños", "Son sinónimos", "Las instrumentales buscan soluciones y uso de recursos; las psicosociales trabajan la adaptación emocional", "Las instrumentales son grupales y las psicosociales individuales"], "correct": 2, "exp": "Las tareas instrumentales se centran en la búsqueda de soluciones y uso de recursos, mientras que las psicosociales trabajan la adaptación emocional y manejo del estrés.", "id": 50}, {"model": "sis", "level": 2, "q": "¿Qué tipo de relación se da entre trabajador social y sistemas cuando existe intereses encontrados?", "options": ["Negociadora", "Colaboracionista", "Complementaria", "Conflictiva"], "correct": 3, "exp": "Las relaciones conflictivas se dan cuando hay intereses encontrados entre el agente de cambio y otros sistemas de acción.", "id": 51}, {"model": "rad", "level": 2, "q": "¿Cuáles son los tres niveles de la potenciación (empowerment) según Payne?", "options": ["Micro, meso y macro", "Inicial, intermedio y final", "Personal, interpersonal y político", "Individual, familiar y comunitario"], "correct": 2, "exp": "Payne distingue tres niveles de potenciación: personal (influir en la propia vida), interpersonal (influir en los demás) y político (cambiar instituciones sociales).", "id": 52}, {"model": "hum", "level": 2, "q": "Según Rogers, ¿qué tres actitudes debe mostrar el profesional hacia el cliente?", "options": ["Silencio, análisis y juicio", "Autoridad, distancia y neutralidad", "Interpretación, consejo y dirección", "Sinceridad/congruencia, interés positivo incondicional y empatía"], "correct": 3, "exp": "Rogers formula que el cliente debe percibir al profesional como sincero y congruente, con interés positivo incondicional y capacidad de empatizar.", "id": 53}, {"model": "psi", "level": 2, "q": "¿Qué mecanismo de defensa consiste en atribuir a otros los propios impulsos inaceptables?", "options": ["Represión", "Sublimación", "Proyección", "Regresión"], "correct": 2, "exp": "La proyección atribuye a otros los propios impulsos inaceptables, mientras que la racionalización justifica conductas con argumentos lógicos.", "id": 54}, {"model": "con", "level": 2, "q": "¿Qué técnica consiste en enseñar técnicas de relajación e introducir gradualmente el estímulo no deseado?", "options": ["Extinción operante", "Desensibilización sistemática", "Modelamiento", "Entrenamiento asertivo"], "correct": 1, "exp": "La desensibilización sistemática (contracondicionamiento) introduce gradualmente el estímulo mientras se usan técnicas de relajación.", "id": 55}, {"model": "con", "level": 2, "q": "Según Jehu, ¿cuáles son las tres condiciones que explican los problemas de conducta?", "options": ["Ello, yo y superyó", "Micro, meso y macro", "Biológicas/genéticas, secuencia histórica de aprendizaje y circunstancias actuales", "Cognitivas, afectivas y sociales"], "correct": 2, "exp": "Jehu distingue condiciones biológicas o genéticas, la secuencia histórica de aprendizaje y las circunstancias actuales del cliente.", "id": 56}, {"model": "cri", "level": 2, "q": "¿Cuánto suele durar la intervención centrada en la tarea?", "options": ["Entre 4 y 6 semanas", "Una única sesión", "Toda la vida del cliente", "Entre 6 y 12 sesiones, no más de tres meses"], "correct": 3, "exp": "La intervención centrada en la tarea se desarrolla habitualmente entre 6 y 12 sesiones, sin superar los tres meses.", "id": 57}, {"model": "hum", "level": 2, "q": "En la Gestalt, ¿qué concepto se refiere al equilibrio o adaptación que gobierna las conductas?", "options": ["Homeostasis", "Polaridades", "Figura y fondo", "Prägnanz"], "correct": 0, "exp": "La homeostasis es el principio de equilibrio (adaptación) que gobierna todas las conductas según la Gestalt.", "id": 58}, {"model": "psi", "level": 2, "q": "¿Qué se entiende por 'transferencia' en el modelo psicodinámico?", "options": ["La reflexión sobre los hechos", "El proceso por el cual el cliente proyecta sentimientos de relaciones pasadas hacia el trabajador social", "La respuesta emocional del profesional hacia el cliente", "El cambio de conducta observable"], "correct": 1, "exp": "La transferencia es el proceso inconsciente por el que el cliente proyecta sentimientos y expectativas de relaciones pasadas significativas hacia el trabajador social.", "id": 59}, {"model": "ges", "level": 2, "q": "¿Cuál es la misión principal del gestor de casos?", "options": ["Sustituir completamente al usuario en la toma de decisiones", "Ayudar al cliente a tratar con los sistemas de problemas", "Evaluar solo el rendimiento de otros profesionales", "Realizar únicamente tareas administrativas"], "correct": 1, "exp": "La misión principal del gestor de casos es ayudar al cliente a tratar con los sistemas de problemas, actuando en distintos niveles.", "id": 60}, {"model": "rad", "level": 2, "q": "Según el modelo crítico-radical, ¿cómo actúa tradicionalmente el trabajador social frente al usuario?", "options": ["Como investigador colectivo", "Como facilitador neutral sin ningún rol", "Como aliado en la lucha contra la opresión", "Como 'agente de control' que busca que el usuario acepte su realidad sin protestar"], "correct": 3, "exp": "El modelo crítico-radical critica que el trabajador social tradicional actúa como 'agente de control', enfocándose en que el usuario se adapte y acepte su realidad.", "id": 61}, {"model": "sis", "level": 2, "q": "¿Qué concepto describe la tendencia natural de un sistema al desorden o desgaste?", "options": ["Sinergia", "Retroalimentación", "Entropía", "Homeostasis"], "correct": 2, "exp": "La entropía es la tendencia natural al desorden o consumo de la propia energía del sistema.", "id": 62}, {"model": "psi", "level": 2, "q": "¿Cuáles son las tres operaciones esenciales en el modelo de resolución de problemas de Perlman?", "options": ["Apoyo, influencia directa y liberación de sentimientos", "Concienciación, praxis y potenciación", "Estudio, diagnóstico y elaboración", "Averiguar los hechos, reflexionar sobre ellos y tomar una decisión"], "correct": 3, "exp": "Las tres operaciones son: a) averiguar y captar los hechos, b) reflexionar sobre los hechos, c) tomar una decisión o hacer una elección.", "id": 63}, {"model": "sis", "level": 2, "q": "Según Pincus y Minahan, ¿cuáles son las tres clases de sistemas de recursos básicos?", "options": ["Informales/naturales, formales y sociales", "Digital, analógico y relacional", "Micro, meso y macro", "Cliente, agente de cambio y acción"], "correct": 0, "exp": "Distinguen sistemas de recursos informales o naturales (familia, amigos), formales (organizaciones, sindicatos) y sociales (escuela, hospital).", "id": 64}, {"model": "hum", "level": 2, "q": "¿Qué técnica de la Gestalt consiste en imaginar a otra persona en una silla frente al cliente para expresar sentimientos?", "options": ["Puesta en acción", "La silla vacía", "Expresión metafórica", "Reflejo de sentimientos"], "correct": 1, "exp": "La técnica de la silla vacía permite al cliente expresar sentimientos hacia una persona imaginada, cambiando de silla para representarla.", "id": 65}, {"model": "psi", "level": 2, "q": "En el enfoque funcional, ¿qué representa 'la Voluntad' según Otto Rank?", "options": ["El mecanismo de defensa principal", "El principio de placer", "La energía libidinal", "El impulso hacia el crecimiento y la autodeterminación"], "correct": 3, "exp": "La Voluntad es el impulso hacia el crecimiento y la autodeterminación, un deseo genuino de cambio que emerge del propio usuario, no una imposición externa.", "id": 66}, {"model": "sis", "level": 2, "q": "En el modelo de Pincus y Minahan, ¿qué sistema está formado por el trabajador social, la organización y los servicios sociales?", "options": ["Sistema de acción", "Sistema destinatario", "Sistema de agente de cambio", "Sistema de clientes"], "correct": 2, "exp": "El sistema de agente de cambio lo compone el trabajador social, su organización y los servicios sociales en los que está empleado.", "id": 67}, {"model": "hum", "level": 2, "q": "En el Análisis Transaccional de Berne, ¿qué significan las siglas PAN?", "options": ["Potencial, Autonomía y Naturaleza", "Persona, Acción y Necesidad", "Praxis, Acción y Negociación", "Padre, Adulto y Niño"], "correct": 3, "exp": "PAN se refiere a los tres estados del yo: Padre (patrones aprendidos), Adulto (pensamiento lógico) y Niño (parte emocional).", "id": 68}, {"model": "con", "level": 2, "q": "¿Cuáles son los cuatro procesos del aprendizaje por observación según Bandura?", "options": ["Atención, retención, reproducción y motivación", "Estudio, diagnóstico, tratamiento y evaluación", "Impacto, tensión, desesperación y desenlace", "Contacto, contrato, acción y finalización"], "correct": 0, "exp": "Los cuatro procesos son: atención (qué modelo se selecciona), retención, reproducción y motivación.", "id": 69}, {"model": "sis", "level": 2, "q": "¿Qué tipo de relación se da quando hay igualdad entre las partes en la teoría de la comunicación?", "options": ["Transaccional", "Complementaria", "Simétrica", "Jerárquica"], "correct": 2, "exp": "Las relaciones simétricas se dan cuando hay igualdad, frente a las complementarias, que implican diferencias de roles.", "id": 70}, {"model": "con", "level": 2, "q": "Según Bandura, ¿cuáles son los dos modos principales para adquirir nuevas conductas?", "options": ["Por consecuencias de la respuesta y por modelos", "Por concienciación y praxis", "Por transferencia y contratransferencia", "Por refuerzo positivo y castigo negativo"], "correct": 0, "exp": "Bandura señala que las nuevas pautas se adquieren a través del aprendizaje por consecuencias de la respuesta y por medio de modelos (observación).", "id": 71}, {"model": "psi", "level": 2, "q": "¿Qué elementos componen el modelo de resolución de problemas (las '4 P')?", "options": ["Persona, Problema, Lugar y Proceso", "Prevención, Protección, Participación y Proceso", "Presión interna, externa, holística y dinámica", "Padre, Adulto, Niño y Persona"], "correct": 0, "exp": "El modelo se centra en Persona, Problema, Lugar (place) y Proceso como elementos clave de la intervención.", "id": 72}, {"model": "rad", "level": 2, "q": "¿Qué es la 'concienciación' según Freire?", "options": ["Un mecanismo de defensa del Yo", "Una técnica de relajación conductual", "Un proceso de aprendizaje crítico donde la persona descubre que sus problemas tienen raíces sociales y políticas", "La fase final del proceso de crisis"], "correct": 2, "exp": "La concienciación, según Freire, es un proceso de aprendizaje crítico en el que la persona descubre que sus problemas personales tienen raíces sociales y políticas, llevando a la acción.", "id": 73}, {"model": "sis", "level": 2, "q": "En el 'Life Model' de Germain y Gitterman, ¿qué sustituye este enfoque respecto al modelo médico tradicional?", "options": ["El psicoanálisis", "La teoría de roles", "La teoría del aprendizaje", "La visión que separa al individuo de su entorno"], "correct": 3, "exp": "La ecología sustituye al modelo médico porque no solo ve a la persona, sino también su contexto social, superando el antropocentrismo.", "id": 74}, {"model": "ges", "level": 2, "q": "¿Qué técnicas se mencionan para la toma de decisiones en gestión de casos?", "options": ["FINDS, PAN y SOS", "Árbol de decisiones, libre asociación de ideas, método Delfos y técnica del grupo nominal", "Silla vacía y puesta en acción", "Estudio, diagnóstico y tratamiento"], "correct": 1, "exp": "Se mencionan el árbol de decisiones, la libre asociación de ideas, el método Delfos y la técnica del grupo nominal para analizar alternativas.", "id": 75}, {"model": "con", "level": 2, "q": "Cuando 'te quitan algo que no te gusta' y la conducta aumenta, se trata de:", "options": ["Refuerzo negativo", "Refuerzo positivo", "Castigo positivo", "Extinción"], "correct": 0, "exp": "El refuerzo negativo consiste en quitar algo desagradable, lo que también aumenta la conducta.", "id": 76}, {"model": "con", "level": 3, "q": "¿Qué técnica conductual consiste en apartar temporalmente a un niño con conducta problemática, sin distracciones?", "options": ["Insensibilización", "Descanso (Time out)", "Extinción operante", "Concatenación"], "correct": 1, "exp": "El 'time out' o descanso se usa en niños, apartando temporalmente a quien presenta la conducta problemática.", "id": 77}, {"model": "con", "level": 3, "q": "¿Qué técnica basada en el aprendizaje instrumental consiste en enseñar la cadena de comportamiento paso a paso?", "options": ["Concatenación", "Sistema de puntos/fichas", "Aproximación sucesiva", "Extinción operante"], "correct": 0, "exp": "La concatenación enseña la cadena del comportamiento paso a paso, útil para adquirir nuevas habilidades.", "id": 78}, {"model": "con", "level": 3, "q": "¿Qué siglas utiliza Payne para evaluar las conductas-problema en el modelo conductista?", "options": ["PACE", "NASW", "FINDS", "SOS"], "correct": 2, "exp": "FINDS: Frecuencia, Intensidad, Número, Duración y Sentido (significado para los involucrados).", "id": 79}, {"model": "cri", "level": 3, "q": "¿Qué ventaja del modelo centrado en la tarea ha sido demostrada empíricamente en estudios británicos?", "options": ["Su aplicación exclusiva en contextos rurales", "Su superioridad sobre todos los demás modelos", "Su capacidad de resolver traumas profundos", "Su eficacia en equipos urbanos de admisión, libertad condicional y con suicidas potenciales"], "correct": 3, "exp": "Estudios británicos comprobaron el éxito del modelo centrado en la tarea en equipos urbanos de admisión de clientes, libertad condicional y con suicidas potenciales.", "id": 80}, {"model": "sis", "level": 3, "q": "Según las críticas prácticas de Moix (1991), ¿cuál es una limitación del modelo sistémico?", "options": ["Es demasiado simple para casos complejos", "Se centra solo en el pasado del cliente", "No ofrece instrucciones claras de qué partes atender primero", "Ignora la comunicación no verbal"], "correct": 2, "exp": "Moix (1991) critica que el modelo no ofrece instrucciones claras sobre qué partes del sistema deben atenderse primero, dificultando el trabajo con medios limitados.", "id": 81}, {"model": "cri", "level": 3, "q": "Según Rapoport, ¿qué concepto orienta la definición de objetivos en la intervención en crisis?", "options": ["La 'línea base'", "El 'useful next step'", "La 'praxis'", "El 'problema diana'"], "correct": 1, "exp": "Rapoport plantea que la definición de objetivos depende del denominado 'useful next step' (siguiente paso útil), orientado por el profesional.", "id": 82}, {"model": "rad", "level": 3, "q": "¿Con qué autoras se consolidó el enfoque feminista en Trabajo Social en los años 80?", "options": ["Dominelli y McLeod", "Golan y Rapoport", "Rogers y Perls", "Klein y Winnicott"], "correct": 0, "exp": "El enfoque feminista se consolidó en los años 80 con Dominelli y McLeod, tras iniciarse en los años 60-70.", "id": 83}, {"model": "cri", "level": 3, "q": "¿Cuál es una de las principales limitaciones del modelo centrado en la tarea?", "options": ["Ignora la voluntad del usuario", "Es excesivamente largo en el tiempo", "Ignora las causas subyacentes e históricas del problema", "No tiene aplicabilidad práctica"], "correct": 2, "exp": "Una limitación es que ignora las causas subyacentes e históricas, por lo que si el problema viene de un trauma profundo, no se trata adecuadamente.", "id": 84}, {"model": "sis", "level": 3, "q": "¿Cuáles son las tres áreas conectadas donde surgen los problemas según el 'Life Model'?", "options": ["Cambios vitales, falta de apoyo en el entorno y dificultades en las relaciones", "Ello, yo y superyó", "Estímulo, respuesta y refuerzo", "Transferencia, contratransferencia y resistencia"], "correct": 0, "exp": "El Life Model señala tres áreas conectadas: los cambios vitales, la falta de apoyo en el entorno y las dificultades en las relaciones.", "id": 85}, {"model": "psi", "level": 3, "q": "Según Ruth Smalley, ¿cuáles son las tres fases del proceso de ayuda en el enfoque funcional?", "options": ["Formulación, intervención y terminación", "Inicial, intermedia y final", "Estudio, diagnóstico y tratamiento", "Impacto, tensión y desenlace"], "correct": 1, "exp": "Smalley entiende la ayuda como un proceso de tres fases: inicial (exploración y clarificación), intermedia (diagnóstico y planificación) y final (evaluación y cierre).", "id": 86}, {"model": "rad", "level": 3, "q": "¿Qué crítica se hace al modelo ortodoxo (tradicional/psicodinámico) desde la perspectiva crítico-radical?", "options": ["Es demasiado colectivista", "Se basa exclusivamente en la conducta observable", "Su carácter individualista limita los problemas del cliente a defectos de su desarrollo de personalidad", "Ignora completamente al individuo"], "correct": 2, "exp": "Se critica el carácter individualista del modelo ortodoxo, que limita los problemas del cliente a defectos del desarrollo de su personalidad, ignorando factores estructurales.", "id": 87}, {"model": "ges", "level": 3, "q": "En la 'gestión por objetivos' (nivel organizativo), ¿qué se evalúa en la valoración de la actuación profesional?", "options": ["La cantidad de casos cerrados", "Solo los resultados económicos del servicio", "Conocimientos, capacidad de juicio, relaciones interpersonales e iniciativa", "Únicamente la antigüedad del profesional"], "correct": 2, "exp": "En la valoración de la actuación profesional se evalúan conocimientos, capacidad de juicio, relaciones interpersonales, iniciativa y calidad del trabajo.", "id": 88}, {"model": "hum", "level": 3, "q": "Según Naranjo, ¿en qué consiste la 'triple actitud' en la terapia Gestalt?", "options": ["Estudio, diagnóstico y tratamiento", "Concienciar la experiencia personal, vivir en el presente y desarrollar responsabilidad personal", "Atención, retención y reproducción", "Apoyo, influencia y liberación de sentimientos"], "correct": 1, "exp": "Claudio Naranjo denomina 'triple actitud' al desarrollo de la capacidad de concienciar la experiencia, vivir en el presente y asumir responsabilidad personal.", "id": 89}, {"model": "ges", "level": 3, "q": "¿Cuáles son las fases del proceso de intervención en gestión de casos?", "options": ["Impacto, tensión y desenlace", "Inicial, intermedia y final únicamente", "Estudio, diagnóstico y tratamiento", "Evaluación, planificación, vinculación, implementación, seguimiento y defensa de derechos"], "correct": 3, "exp": "Las fases incluyen: evaluación y diagnóstico, planificación del servicio, vinculación del cliente con los servicios, implementación y coordinación, seguimiento y defensa de derechos.", "id": 90}, {"model": "rad", "level": 3, "q": "En la comparación de enfoques críticos, ¿cuál es la 'fuente de opresión' según el enfoque marxista?", "options": ["La deshumanización y la educación bancaria", "El sistema capitalista y la división de clases", "Las instituciones religiosas", "El patriarcado y el sexismo"], "correct": 1, "exp": "En el enfoque marxista, la fuente de opresión es el sistema capitalista y la división de clases (Corrigan y Leonard).", "id": 91}, {"model": "psi", "level": 3, "q": "¿Cuáles son los tres elementos clave del tratamiento en el modelo de resolución de problemas de Perlman?", "options": ["Motivación, capacidad y oportunidad", "Ello, yo y superyó", "Persona, problema y proceso", "Apoyo, influencia y liberación"], "correct": 0, "exp": "Motivación (impulso interno para el cambio), capacidad (recursos personales) y oportunidad (recursos y condiciones del entorno).", "id": 92}, {"model": "rad", "level": 3, "q": "Según las críticas de Payne y Rojek, ¿qué se le reprocha al modelo crítico-radical respecto a los problemas emocionales?", "options": ["Se centra exclusivamente en los problemas emocionales, ignorando lo social", "Muestra debilidades para abordar problemas emocionales, ignorando el aspecto humano y personal", "No tiene ninguna crítica relevante", "Es idéntico al modelo psicodinámico en este aspecto"], "correct": 1, "exp": "Payne y Rojek critican que el modelo crítico-radical muestra debilidades a la hora de abordar problemas emocionales, ignorando el aspecto humano y los problemas personales del cliente.", "id": 93}, {"model": "psi", "level": 3, "q": "En el Trabajo Social Directo de Perlman, ¿qué procedimiento se centra en validar, contener y fortalecer al cliente?", "options": ["Apoyo (sustentación)", "Liberación de sentimientos", "Comunicación y discusión reflexiva", "Influencia directa"], "correct": 0, "exp": "El apoyo o sustentación incluye aceptación, seguridad, estímulo y reconocimiento de logros para validar y fortalecer al cliente.", "id": 94}, {"model": "hum", "level": 3, "q": "¿Qué crítica principal se hace al modelo humanista-existencial en situaciones de crisis severa?", "options": ["Excesiva rigidez metodológica", "Exceso de directividad", "Falta de empatía profesional", "Inadecuación ante situaciones de crisis severa o necesidades básicas urgentes"], "correct": 3, "exp": "Se critica que el modelo colapsa ante la burocracia institucional y resulta inadecuado ante situaciones de crisis severa o necesidades básicas urgentes.", "id": 95}, {"model": "rad", "level": 3, "q": "¿Cuáles son las cuatro posiciones del trabajador social según Faleiros?", "options": ["Inicial, media, final y de cierre", "Fácil, medio, difícil y experto", "Conservativa, negativa, contrainstitucional y de transformación", "Micro, meso, macro y global"], "correct": 2, "exp": "Faleiros distingue: 1) Conservativa (sin compromiso político), 2) Negativa (populismo sin cambio real), 3) Contrainstitucional (desprofesionalización) y 4) Transformación (acción política real).", "id": 96}, {"model": "hum", "level": 3, "q": "¿Cuáles son las fases del proceso terapéutico rogeriano relacionadas con el fomento de la autodeterminación del cliente?", "options": ["Impacto, tensión y desenlace", "Concienciación y praxis", "Apoyo, influencia directa y comunicación reflexiva", "Aumento de flexibilidad, libertad y flujo de expresiones, conductas y experiencias"], "correct": 3, "exp": "En la fase de fomento del crecimiento de la autodeterminación, aumenta la flexibilidad, la libertad y el flujo de expresiones, conductas y experiencias del cliente.", "id": 97}, {"model": "hum", "level": 3, "q": "¿Qué es el 'guión o argumento de vida' en el Análisis Transaccional?", "options": ["Una técnica de intervención grupal", "Un plan inconsciente de vida diseñado en la primera infancia como estrategia de adaptación", "La estructura PAN del individuo", "El proceso de reflexión dinámica"], "correct": 1, "exp": "El guión de vida es un plan inconsciente que el individuo diseña en la primera infancia como estrategia de adaptación y supervivencia emocional.", "id": 98}, {"model": "sis", "level": 3, "q": "¿Qué crítica ideológica se hace al modelo sistémico según Siporin sobre el 'modelo de vida'?", "options": ["Que ignora la biología humana", "Que no tiene en cuenta la comunicación", "Que es demasiado conductista", "Que en realidad es un modelo médico disfrazado de ecológico"], "correct": 3, "exp": "Siporin critica que el modelo de vida es en realidad un modelo médico disfrazado de ecológico, sin interés real por la reforma social.", "id": 99}, {"model": "cri", "level": 3, "q": "En las fases de la intervención centrada en la tarea, ¿qué ocurre en la 'fase de formulación'?", "options": ["Se produce el impacto inicial de la crisis", "Se evalúa la situación, se define el problema y se crea un contrato de intervención", "Se revisan resultados y se prepara el cierre", "Se ejecutan las tareas acordadas"], "correct": 1, "exp": "En la fase de formulación se evalúa la situación, se define el problema, se establece una línea base y se crea un contrato con problemas prioritarios, resultados esperados y tareas iniciales.", "id": 100}, {"model": "sis", "level": 3, "q": "En el proceso de intervención de Pincus y Minahan, ¿qué fase implica el primer encuentro con el sistema cliente, acción o destinatario?", "options": ["Ejercicio de la influencia", "Establecer contactos iniciales", "Evaluación de los problemas", "Negociación de un contrato"], "correct": 1, "exp": "El establecimiento de contactos iniciales es la fase de primer encuentro, marcada por la ambivalencia entre resistencia y motivación al cambio.", "id": 101}, {"model": "psi", "level": 3, "q": "¿Qué diferencia clave señala el modelo de resolución de problemas respecto a la relación cliente-especialista?", "options": ["El cliente no queda subordinado al especialista, hay entrega simultánea desde el comienzo", "No existe relación profesional", "El cliente siempre es pasivo", "El especialista decide unilateralmente"], "correct": 0, "exp": "A diferencia de otros modelos, la resolución de problemas implica que cliente y trabajador social se entregan simultáneamente y de forma consciente desde el inicio, sin subordinación.", "id": 102}, {"model": "psi", "level": 3, "q": "¿Qué crítica hace Malcolm Payne al modelo psicodinámico en Trabajo Social?", "options": ["Que carece de técnicas de intervención", "Que es incompatible con la teoría del apego", "Que no reconoce la transferencia", "Que puede 'psicologizar' problemas estructurales, desviando la atención de causas socioeconómicas"], "correct": 3, "exp": "Payne señala que el modelo psicodinámico puede 'psicologizar' problemas estructurales, desviando la atención de las causas socioeconómicas de las dificultades.", "id": 103}, {"model": "sis", "level": 3, "q": "¿Qué autor introdujo la idea de que la sociedad actual está formada por sistemas 'autosuficientes' que se organizan para no colapsar?", "options": ["Siporin", "Watzlawick", "Bertalanffy", "Luhmann"], "correct": 3, "exp": "Luhmann explica que los sistemas actuales son autosuficientes, organizándose solos y usando filtros de información para sobrevivir al caos exterior.", "id": 104}, {"model": "con", "level": 3, "q": "Según Jehu, ¿qué ocurre cuando se eliminan los síntomas en una intervención conductista sin abordar la causa?", "options": ["La conducta desaparece definitivamente", "Los síntomas retornan, produciendo recaídas o sustitución de síntomas", "Se produce una crisis", "El cliente pierde la motivación"], "correct": 1, "exp": "Jehu afirma que los síntomas retornarán una vez eliminados si no se trata la causa, produciendo recaídas o sustitución de síntomas.", "id": 105}, {"model": "ges", "level": 3, "q": "Según la NASW, ¿cuál es uno de los principios clave del modelo de gestión de casos?", "options": ["Priorizar siempre la institución sobre el cliente", "Intervenir con el cliente, no para el cliente", "Evitar la coordinación entre servicios", "Actuar exclusivamente a nivel macro"], "correct": 1, "exp": "Un principio clave de la NASW es la intervención con el cliente, no para el cliente, reconociendo su participación activa.", "id": 106}, {"model": "sis", "level": 3, "q": "¿Qué crítica marxista hace Siporin (1980) a la teoría de sistemas?", "options": ["Que no tiene en cuenta las incompatibilidades de intereses de clase en sociedades capitalistas", "Que es demasiado individualista", "Que ignora la comunicación digital", "Que no aplica la retroalimentación"], "correct": 0, "exp": "Siporin (1980) señala que la teoría de sistemas no considera las incompatibilidades de los intereses de clase en las sociedades capitalistas, obstaculizando la integración social.", "id": 107}, {"model": "ges", "level": 3, "q": "¿Qué riesgo se señala como una de las principales críticas al modelo de gestión de casos?", "options": ["Ausencia de evaluación de resultados", "Riesgo de burocratización y de control social", "Falta total de coordinación entre servicios", "Exceso de intervención clínica individual"], "correct": 1, "exp": "Se critica el riesgo de burocratización (modelo demasiado administrativo centrado en costes) y de asociarse a modelos de control social conservadores.", "id": 108}, {"model": "con", "level": 3, "q": "En la programación de refuerzos intermitentes, ¿qué diferencia hay entre programación de ratios y de intervalos?", "options": ["Son sinónimos", "La de intervalos solo aplica en niños", "La de ratios es exclusiva del castigo", "La de ratios refuerza según número de ocurrencias; la de intervalos según el tiempo transcurrido"], "correct": 3, "exp": "La programación de ratios refuerza tras un número determinado de ocurrencias de la conducta; la de intervalos refuerza tras un periodo de tiempo, sin importar la cantidad de veces.", "id": 109}, {"model": "mix", "level": 4, "q": "¿Qué modelos comparten la crítica de 'psicologizar' o individualizar problemas de origen estructural o social?", "options": ["Ninguno de los modelos recibe esta crítica", "El crítico-radical y el humanista", "El psicodinámico y, en menor medida, el sistémico", "El conductual y el de gestión de casos"], "correct": 2, "exp": "Tanto el modelo psicodinámico (según Payne) como el sistémico (crítica ideológica) han sido acusados de individualizar lo social y mantener el statu quo en lugar de atender causas estructurales.", "id": 110}, {"model": "hum", "level": 4, "q": "En la Gestalt, ¿qué representa el concepto de 'Prägnanz'?", "options": ["Un problema no resuelto o tarea no aprendida que genera tensión interna", "La relación entre figura y fondo", "El equilibrio homeostático permanente", "Un mecanismo de defensa del Yo"], "correct": 0, "exp": "Prägnanz se refiere a un problema no resuelto completamente o tarea no aprendida que origina tensión interna; al resolverse, se recobra el equilibrio.", "id": 111}, {"model": "mix", "level": 4, "q": "¿Qué modelo entiende la intervención como un 'cambio planificado' consistente en plan, cambio y proceso dirigidos hacia un objetivo?", "options": ["El modelo crítico-radical", "El modelo sistémico (Pincus y Minahan)", "El modelo conductual", "El modelo psicodinámico"], "correct": 1, "exp": "El modelo sistémico de Pincus y Minahan concibe la intervención como un proceso de 'cambio planificado': plan, cambio y proceso dirigidos a un objetivo.", "id": 112}, {"model": "sis", "level": 4, "q": "¿Cuál es la diferencia clave entre 'perspectiva evolutiva' y 'perspectiva sistémica' en el mantenimiento del sistema de acción según Pincus y Minahan?", "options": ["La evolutiva prevé el desarrollo futuro del sistema; la sistémica observa el funcionamiento interno en un momento dado", "La evolutiva se aplica solo a sistemas cerrados", "La sistémica es exclusiva del 'Life Model'", "Son sinónimos"], "correct": 0, "exp": "La perspectiva evolutiva prevé cómo se desarrollará el sistema, mientras que la perspectiva sistémica interpreta el funcionamiento interno del sistema de acción en un momento concreto de su 'vida', ambas usadas para evitar la entropía.", "id": 113}, {"model": "mix", "level": 4, "q": "¿Qué modelos priorizan explícitamente el 'aquí y ahora' frente al análisis del pasado del cliente?", "options": ["El conductual y la Gestalt (dentro del humanista-existencial)", "El crítico-radical y el sistémico", "El psicodinámico y la gestión de casos", "Ninguno de los modelos"], "correct": 0, "exp": "Tanto el modelo conductual (centrado en el presente, no en la historia clínica) como la Gestalt ('aquí y ahora') priorizan el presente frente al análisis retrospectivo.", "id": 114}, {"model": "hum", "level": 4, "q": "¿Qué diferencia existe entre 'insight' (psicodinámico) y 'concienciación' (crítico-radical) tal como se compara en la crítica al modelo tradicional?", "options": ["Son sinónimos que describen el mismo proceso", "El insight es colectivo y la concienciación individual", "La concienciación es exclusiva del modelo conductual", "El insight busca comprender el pasado individual; la concienciación revela raíces sociales y políticas del problema"], "correct": 3, "exp": "El insight (psicodinámico) responde a '¿por qué actúo así?' centrado en el individuo; la concienciación (crítico-radical) responde a '¿cómo me oprime el sistema?', centrada en la estructura social.", "id": 115}, {"model": "psi", "level": 4, "q": "Según Erikson, ¿qué crisis psicosocial corresponde a la adolescencia?", "options": ["Iniciativa vs. Culpa", "Identidad vs. Confusión de rol", "Generatividad vs. Estancamiento", "Intimidad vs. Aislamiento"], "correct": 1, "exp": "En la adolescencia, Erikson sitúa la crisis de Identidad vs. Confusión de rol dentro de sus ocho etapas psicosociales.", "id": 116}, {"model": "psi", "level": 4, "q": "Dentro del Trabajo Social Directo de Perlman, ¿qué distingue a la 'reflexión dinámica' de la 'reflexión persona-situación'?", "options": ["Son idénticas", "La reflexión dinámica es exclusiva del trabajo indirecto", "La persona-situación se centra solo en el futuro", "La reflexión dinámica explora conexiones entre el pasado y el presente; la persona-situación analiza interacciones actuales con el entorno"], "correct": 3, "exp": "La reflexión persona-situación analiza el comportamiento en relación con el entorno actual, mientras que la reflexión dinámica explora las conexiones entre experiencias pasadas y comportamientos presentes.", "id": 117}, {"model": "psi", "level": 4, "q": "¿En qué etapa psicosexual de Freud se sitúa el Complejo de Edipo/Electra?", "options": ["Etapa de latencia (6-pubertad)", "Etapa genital (pubertad en adelante)", "Etapa oral (0-1 año)", "Etapa fálica (3-6 años)"], "correct": 3, "exp": "En la etapa fálica (3-6 años) se sitúa el Complejo de Edipo/Electra, con la identificación con las figuras parentales.", "id": 118}, {"model": "ges", "level": 4, "q": "¿Cómo relaciona Howe (1992) la base teórica del modelo de gestión de casos con los 11 principios de Greene?", "options": ["Howe rechaza totalmente los principios de Greene", "Vincula el diagnóstico experto, la restauración del equilibrio y la teoría de sistemas con principios como individualidad, adaptabilidad e intermediación", "No existe relación entre ambos autores", "Los principios de Greene sustituyen la teoría de Howe"], "correct": 1, "exp": "Howe conecta conceptos como diagnóstico experto y teoría de sistemas (mediación entre familia, servicios e instituciones) con los principios de Greene: individualidad, relación, adaptabilidad, autonomía e intermediación.", "id": 119}, {"model": "sis", "level": 4, "q": "Devore critica la falta de universalidad del 'modelo de vida' especialmente en relación con:", "options": ["El género femenino", "Los menores de edad", "Las personas mayores", "La raza negra"], "correct": 3, "exp": "Devore señala la falta de universalidad del modelo de vida, sobre todo en cuanto a su aplicabilidad a la raza negra.", "id": 120}, {"model": "con", "level": 4, "q": "Según Lutz, ¿por qué se muestra escéptico respecto al modelo conductista aplicado al Trabajo Social?", "options": ["Porque solo aplica a niños", "Porque contradice al psicoanálisis", "Porque la teoría fue desarrollada en laboratorios y no se sostiene igual en servicios sociales", "Porque no usa refuerzos positivos"], "correct": 2, "exp": "Lutz es escéptico sobre la precisión del modelo porque la teoría del aprendizaje conductista y sus procedimientos se desarrollaron en laboratorios, algo difícil de mantener en un servicio social real.", "id": 121}, {"model": "cri", "level": 4, "q": "¿Qué teorías influyeron en el desarrollo del modelo centrado en la tarea?", "options": ["La teoría del aprendizaje, la comunicación, la de roles y el conductismo", "El marxismo y el feminismo", "La teoría de sistemas únicamente", "El psicoanálisis y la Gestalt exclusivamente"], "correct": 0, "exp": "El modelo centrado en la tarea, creado específicamente desde el Trabajo Social, se vio influido por la teoría del aprendizaje, la comunicación, la teoría de roles y el conductismo.", "id": 122}, {"model": "rad", "level": 4, "q": "Según Iannatelli y Mestres sobre la Reconceptualización, ¿cómo se concibe al hombre oprimido?", "options": ["Como responsable único de sus circunstancias", "Como un caso clínico a diagnosticar", "Como objeto y sujeto de la intervención, debiendo ser protagonista de su mejora", "Como mero receptor pasivo de ayuda"], "correct": 2, "exp": "Según Iannatelli y Mestres, el hombre oprimido es objeto y sujeto de la intervención, proponiéndose su conversión de sujeto oprimido a persona consciente, protagonista de su mejora.", "id": 123}, {"model": "mix", "level": 4, "q": "¿Qué tienen en común el modelo centrado en la tarea y el modelo de intervención en crisis?", "options": ["Ambos se centran únicamente en el nivel macro", "Ambos rechazan la participación activa del usuario", "Ambos se basan exclusivamente en el psicoanálisis", "Ambos son intervenciones breves, estructuradas y con límites temporales claros"], "correct": 3, "exp": "Ambos modelos ofrecen intervenciones breves, prácticas y estructuradas, con una participación activa del usuario y límites temporales definidos.", "id": 124}, {"model": "rad", "level": 4, "q": "¿Qué distingue la pregunta que responde el 'insight' de la que responde la 'concienciación'?", "options": ["El insight se centra en el sistema y la concienciación en el individuo", "Ambas preguntas son idénticas", "El insight pregunta '¿por qué actúo así?' centrado en el individuo; la concienciación pregunta '¿cómo me oprime el sistema?'", "Ninguna de las dos formula preguntas"], "correct": 2, "exp": "El insight (modelo psicodinámico) responde a por qué actúa así el individuo (foco en la persona); la concienciación (modelo crítico-radical) responde a cómo le oprime el sistema (foco estructural).", "id": 125}, {"model": "con", "level": 4, "q": "¿Qué crítica realiza Moreau siguiendo la línea de Payne sobre el rol del trabajador social en el modelo conductual?", "options": ["Que es incompatible con el trabajo grupal", "Que el modelo carece de técnicas suficientes", "Que ignora el aprendizaje social", "Que se coloca al trabajador social en el rol de agente social por seguir pautas normativas"], "correct": 3, "exp": "Moreau añade a la crítica de Payne que este modelo coloca al trabajador social en un rol de agente social, ya que sigue pautas normativas.", "id": 126}, {"model": "con", "level": 4, "q": "¿Con qué otros modelos suele combinarse el modelo conductista según el texto?", "options": ["Gestión de casos únicamente", "Psicodinámico y crítico-radical exclusivamente", "Sistémico, centrado en la tarea, intervención en crisis y existencial", "Ninguno, es autosuficiente"], "correct": 2, "exp": "El modelo conductista suele combinarse con el sistémico, el centrado en la tarea, el de intervención en crisis o el modelo existencial.", "id": 127}, {"model": "mix", "level": 4, "q": "¿Qué modelos utilizan explícitamente el término 'contrato' entre trabajador social y usuario como herramienta metodológica?", "options": ["Únicamente el modelo crítico-radical", "Únicamente el modelo psicodinámico", "Ninguno de los modelos revisados", "El sistémico, el de crisis y el centrado en la tarea"], "correct": 3, "exp": "El modelo sistémico (negociación de un contrato), el de crisis (contrato de intervención) y el centrado en la tarea (contrato explícito con límites temporales) utilizan el contrato como herramienta metodológica compartida.", "id": 128}, {"model": "ges", "level": 4, "q": "¿Cuál es una diferencia clave entre el modelo de gestión de casos y el modelo influido por enfoques empresariales mencionado en el texto?", "options": ["Es idéntico al modelo psicodinámico", "No existe influencia empresarial en absoluto", "El modelo rechaza cualquier evaluación de eficiencia", "Las agencias pasan a ser 'proveedoras' y los usuarios 'consumidores'"], "correct": 3, "exp": "El modelo está influido por enfoques empresariales donde las agencias se convierten en proveedoras y los usuarios en consumidores, buscando eficiencia y evitar duplicidades.", "id": 129}, {"model": "sis", "level": 4, "q": "En el marco de Pincus y Minahan, cuando el 'sistema cliente' y el 'sistema destinatario/objetivo' no coinciden, ¿qué implica esto para el trabajador social?", "options": ["Debe realizar un diagnóstico colaborativo definiendo objetivos y determinando qué personas deben cambiar", "No es posible intervenir", "Se aplica automáticamente el modelo conductual", "El caso debe cerrarse inmediatamente"], "correct": 0, "exp": "Cuando cliente y destinatario no son la misma persona, la tarea de diagnóstico en colaboración con el sistema cliente implica definir objetivos y determinar qué personas deben cambiar.", "id": 130}, {"model": "cri", "level": 4, "q": "Según Swanson y Carbón, ¿qué permite la resolución de las crisis?", "options": ["Dominar la situación actual, elaborar conflictos del pasado y aprender nuevas estrategias", "Evitar cualquier contacto futuro con el trabajador social", "Sustituir la personalidad del cliente", "Solo aliviar los síntomas inmediatos"], "correct": 0, "exp": "Según Swanson y Carbón, la resolución de crisis permite dominar la situación actual, elaborar conflictos del pasado y aprender nuevas estrategias de afrontamiento futuro.", "id": 131}, {"model": "mix", "level": 4, "q": "¿Qué modelo comparte con el crítico-radical la idea de una relación profesional 'horizontal' entre trabajador social y usuario, aunque parte de fundamentos filosóficos distintos?", "options": ["El modelo humanista-existencial", "El modelo conductual", "El modelo psicodinámico", "El modelo de gestión de casos (NASW)"], "correct": 0, "exp": "El modelo humanista-existencial también rompe con la relación vertical 'profesional-paciente', proponiendo una relación horizontal, aunque su fundamento es filosófico (dignidad, autodeterminación) y no estructural como en el crítico-radical.", "id": 132}];
+const LEVELS = {
+  1: {name:"Nivel 1 · Fácil", desc:"Definiciones y autores principales"},
+  2: {name:"Nivel 2 · Medio", desc:"Conceptos y fases del proceso"},
+  3: {name:"Nivel 3 · Difícil", desc:"Detalles, técnicas y críticas específicas"},
+  4: {name:"Nivel 4 · Avanzado", desc:"Matices, comparaciones y preguntas de examen"}
+};
+const MODEL_NAMES = {
+  sis:"Sistémico", con:"Conductual", psi:"Psicodinámico", hum:"Humanista-Exist.",
+  cri:"Crisis/Tarea", ges:"Gestión Casos", rad:"Crítico-Radical", mix:"Mixta"
+};
+
+/* ===== TABS ===== */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    document.getElementById('tab-resumen').style.display = target==='resumen' ? 'block':'none';
+    document.getElementById('tab-test').style.display = target==='test' ? 'block':'none';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ===== MODEL SUB-NAV (Resumen) ===== */
+document.querySelectorAll('.model-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.model-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.model-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.model).classList.add('active');
+  });
+});
+
+/* ===== BUILD QUIZ ===== */
+const quizContainer = document.getElementById('quizContainer');
+let byLevel = {1:[],2:[],3:[],4:[]};
+QUESTIONS.forEach(q=> byLevel[q.level].push(q));
+
+[1,2,3,4].forEach(lvl=>{
+  const section = document.createElement('div');
+  section.className='level-section';
+  section.innerHTML = `<div class="level-header">
+      <span class="level-num">${String(lvl).padStart(2,'0')}</span>
+      <span class="level-name">${LEVELS[lvl].name}</span>
+      <span class="level-desc">${LEVELS[lvl].desc}</span>
+    </div>`;
+  byLevel[lvl].forEach(q=>{
+    const card = document.createElement('div');
+    card.className='q-card';
+    card.id = 'qcard-'+q.id;
+    card.style.setProperty('--m-color', `var(--c-${q.model})`);
+    let optsHtml = q.options.map((opt,i)=>`
+      <label class="q-option" data-idx="${i}">
+        <input type="radio" name="q${q.id}" value="${i}">
+        <span>${opt}</span>
+      </label>`).join('');
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-num">#${q.id}</span>
+        <span class="q-tag">${MODEL_NAMES[q.model]}</span>
+      </div>
+      <p class="q-text">${q.q}</p>
+      <div class="q-options">${optsHtml}</div>
+      <div class="q-explain" id="exp-${q.id}"></div>
+    `;
+    section.appendChild(card);
+  });
+  quizContainer.appendChild(section);
+});
+
+/* track answered count */
+function updateAnsweredCount(){
+  const answered = new Set();
+  document.querySelectorAll('#quizContainer input[type=radio]:checked').forEach(inp=>{
+    answered.add(inp.name);
+  });
+  document.getElementById('answeredCount').textContent = answered.size;
+}
+quizContainer.addEventListener('change', updateAnsweredCount);
+
+/* ===== CORREGIR ===== */
+document.getElementById('corregirBtn').addEventListener('click', ()=>{
+  let correctCount = 0;
+  let levelScore = {1:{c:0,t:0},2:{c:0,t:0},3:{c:0,t:0},4:{c:0,t:0}};
+
+  QUESTIONS.forEach(q=>{
+    levelScore[q.level].t++;
+    const card = document.getElementById('qcard-'+q.id);
+    const options = card.querySelectorAll('.q-option');
+    const checked = card.querySelector(`input[name="q${q.id}"]:checked`);
+    const explainDiv = document.getElementById('exp-'+q.id);
+
+    card.querySelectorAll('input[type=radio]').forEach(inp=> inp.disabled = true);
+
+    options.forEach((optEl, idx)=>{
+      if(idx === q.correct){ optEl.classList.add('opt-correct'); }
+    });
+
+    if(checked){
+      const chosenIdx = parseInt(checked.value,10);
+      if(chosenIdx === q.correct){
+        correctCount++;
+        levelScore[q.level].c++;
+        card.classList.add('correct-answer');
+      } else {
+        card.classList.add('wrong-answer');
+        options[chosenIdx].classList.add('opt-wrong');
+      }
+    } else {
+      card.classList.add('unanswered');
+    }
+
+    explainDiv.innerHTML = `<b>Respuesta correcta:</b> ${q.options[q.correct]}<br>${q.exp}`;
+    explainDiv.classList.add('show');
+  });
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((correctCount/total)*100);
+  document.getElementById('scoreBig').textContent = `${correctCount} / ${total}`;
+  let msg;
+  if(pct>=90) msg = "¡Excelente! Dominas los siete modelos con soltura.";
+  else if(pct>=75) msg = "Muy buen nivel. Repasa las preguntas falladas para redondearlo.";
+  else if(pct>=50) msg = "Vas por buen camino. Conviene repasar los modelos con más fallos.";
+  else msg = "Te falta repasar bastante todavía. Vuelve al resumen y prueba de nuevo.";
+  document.getElementById('scoreMsg').textContent = `${pct}% de aciertos. ${msg}`;
+
+  const byLevelHtml = [1,2,3,4].map(l=>
+    `<span>${LEVELS[l].name}: <b style="color:#fff;">${levelScore[l].c}/${levelScore[l].t}</b></span>`
+  ).join('');
+  document.getElementById('scoreByLevel').innerHTML = byLevelHtml;
+
+  document.getElementById('scorePanel').classList.add('show');
+  document.getElementById('scorePanel').scrollIntoView({behavior:'smooth', block:'start'});
+
+  document.getElementById('corregirBtn').textContent = 'Volver a intentarlo';
+  document.getElementById('corregirBtn').onclick = ()=> window.location.reload();
+});
+</script>
+
+</body>
+</html>
 
